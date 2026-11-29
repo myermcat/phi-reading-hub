@@ -28,13 +28,14 @@ FROM_M1 = [('a',
   'Stratification &middot; what Bacon expected',
   "What did Francis Bacon expect the inductive method to do to the differences between people's "
   'intellectual abilities, and how did it turn out?',
-  (('He expected it to level the differences amongst intellectual abilities.',
-    'In practice a small number of scientists dominate: 10 per cent of authors produce half of all papers, '
-    "and 80 per cent of citations go to 20 per cent of papers. Bacon's method works by piling up "
-    'particular cases and reasoning upward to a general law, which is called <b>induction</b>. This is why '
-    'he is in this lecture. His promise was that a method anyone can follow makes genius unnecessary, so '
-    'ordinary people working carefully would do the work. The distribution of output says something else '
-    'happened.'),
+  (('He expected it to level them, and the citation distributions show it did not.',
+    'Roughly 10 per cent of authors produce half the papers and 20 per cent of papers take 80 per cent of '
+    'citations. In practice a small number of scientists dominate: 10 per cent of authors produce half of '
+    "all papers, and 80 per cent of citations go to 20 per cent of papers. Bacon's method works by piling "
+    'up particular cases and reasoning upward to a general law, which is called <b>induction</b>. This is '
+    'why he is in this lecture. His promise was that a method anyone can follow makes genius unnecessary, '
+    'so ordinary people working carefully would do the work. The distribution of output says something '
+    'else happened.'),
    ('He expected science to be the preserve of a gifted few, which is what occurred.',
     'The opposite of his claim. His whole pitch was that method replaces genius.'),
    ('He expected it to make science profitable, which it did.', 'Not the claim in these notes.'),
@@ -84,10 +85,11 @@ FROM_M1 = [('a',
   'Scientific output peaks at one age and falls afterwards. What age, and what explains the fall?',
   (('In their late twenties, and the decline is explained by family responsibilities.',
     'Neither the age nor the explanation given.'),
-   ('In their mid-forties, after which it decreases.',
-    'And the reason for the decline is unclear. That admission is the thing to remember. She said the '
-    'reason is unclear, which means a question on this wants the fact and not an explanation. Note how '
-    'oddly it reads beside the laureates who won at 44.'),
+   ('In the mid-forties, and nobody knows what causes the fall.',
+    'Sismondo says the reason productivity decreases with age is unclear. And the reason for the decline '
+    'is unclear. That admission is the thing to remember. She said the reason is unclear, which means a '
+    'question on this wants the fact and not an explanation. Note how oddly it reads beside the laureates '
+    'who won at 44.'),
    ('Output is flat across a career.', 'She described a peak and a decline.'),
    ('In their sixties, once they have institutional backing.', 'Not the pattern given.')),
   2,
@@ -118,13 +120,14 @@ FROM_M1 = [('a',
   'Stratification &middot; cumulative advantage',
   'What is the cumulative advantage hypothesis, and what does it do to the picture of science as a '
   'meritocracy?',
-  (('Success breeds success, so a small early advantage compounds.',
-    'Which makes scientific success look elitist and idiosyncratic where it had looked merit based. A '
-    'system where who gets ahead tracks how good they are is called a <b>meritocracy</b>, and this '
-    'hypothesis is what puts that description of science in doubt. The loop in concrete terms: a good '
-    'first post means a bigger lab, a bigger lab means more results, more results means a stronger grant, '
-    'a stronger grant means a bigger lab again. Nobody in the loop is doing anything unfair, and the gap '
-    'widens anyway. This is the week 4 idea most likely to carry a question.'),
+  (("Success breeds success, which makes a meritocracy hard to tell from an old boys' network.",
+    'A small early advantage compounds through mentor, school, department and visibility. Which makes '
+    'scientific success look elitist and idiosyncratic where it had looked merit based. A system where who '
+    'gets ahead tracks how good they are is called a <b>meritocracy</b>, and this hypothesis is what puts '
+    'that description of science in doubt. The loop in concrete terms: a good first post means a bigger '
+    'lab, a bigger lab means more results, more results means a stronger grant, a stronger grant means a '
+    'bigger lab again. Nobody in the loop is doing anything unfair, and the gap widens anyway. This is the '
+    'week 4 idea most likely to carry a question.'),
    ('Advantages accumulate across a lifetime but even out between generations.',
     'No such evening out is claimed.'),
    ('Scientists who publish early in a career are penalised for it later.',
@@ -215,13 +218,15 @@ FROM_M1 = [('a',
   'How are young female scientists discriminated against in practice, and why do small differences matter?',
   (('Through open refusal of appointments, which is rare and so has little effect.',
     'She described something that works without anyone refusing anything.'),
-   ('Smaller labs and worse starting conditions, negotiated one at a time.',
-    'Lower start-up grants, lower salary, and more teaching in place of research. And exclusion from '
-    'informal networks. Where competition is strong, cumulative advantage turns small irritants into '
-    'enough to keep women from getting on. Cole and Singer 1991. The mechanism is the one from the first '
-    'half of the lecture, applied: each difference looks trivial and is shrugged off, and because '
-    'advantage compounds, trivial differences at the start produce large gaps later. The doctoral student '
-    'quoted on the slide gives the network version: nobody ever thought to ask her a technical question.'),
+   ('Smaller labs and worse starting conditions, each one small enough to shrug off.',
+    'Lower start-up grants, lower salary, and more teaching in place of research, negotiated one at a '
+    'time. They matter because advantage compounds. Lower start-up grants, lower salary, and more teaching '
+    'in place of research. And exclusion from informal networks. Where competition is strong, cumulative '
+    'advantage turns small irritants into enough to keep women from getting on. Cole and Singer 1991. The '
+    'mechanism is the one from the first half of the lecture, applied: each difference looks trivial and '
+    'is shrugged off, and because advantage compounds, trivial differences at the start produce large gaps '
+    'later. The doctoral student quoted on the slide gives the network version: nobody ever thought to ask '
+    'her a technical question.'),
    ('Through formal quotas that cap the number of women hired.', 'No such quotas are described.'),
    ('Through supervisors who are explicitly hostile to women in the field.',
     'Her examples are structural and not about individual hostility.')),
@@ -425,13 +430,14 @@ FROM_M1 = [('a',
   'Science and social order are said to be co-produced. What does that mean, and what was the example?',
   (('Science is produced by society, so social forces fully determine its content.',
     'A one-way claim, and co-production runs both ways.'),
-   ('Scientific knowledge and social arrangements make each other.',
-    'Good climate science depends on policies that fund it, and ideas of health and disease are defined by '
-    'classifications of disease, so ADHD can be framed as a mental disorder or as extreme procrastination. '
-    'Both directions at once. Researchers need funding to study climate change, so the policy produces the '
-    'science, and the science is then used to justify the policy. The ADHD case shows the same loop in a '
-    'classification: the category decides who counts as ill, and who counts as ill is then evidence that '
-    'the category tracks something.'),
+   ('Scientific knowledge and social arrangements shape each other, as with climate science and policy.',
+    'The criteria for good climate science are shaped by policy concerns while the criteria for good '
+    'policy are shaped by climate science. Good climate science depends on policies that fund it, and '
+    'ideas of health and disease are defined by classifications of disease, so ADHD can be framed as a '
+    'mental disorder or as extreme procrastination. Both directions at once. Researchers need funding to '
+    'study climate change, so the policy produces the science, and the science is then used to justify the '
+    'policy. The ADHD case shows the same loop in a classification: the category decides who counts as '
+    'ill, and who counts as ill is then evidence that the category tracks something.'),
    ('Two laboratories producing the same result independently.', 'Replication, and a different idea.'),
    ('Scientists and engineers collaborating on a shared product.',
     'Not the sense of co-production used here.')),
@@ -446,9 +452,11 @@ FROM_M1 = [('a',
     'Both sides think classification works. They disagree about why.'),
    ('The nominalist studies names and the realist studies things, so they are doing different jobs.',
     'They are answering one question, about whether the categories were found or made.'),
-   ('The nominalist says kinds are human impositions, even where we share classifications easily.',
-    'So the objects of classification are mental and linguistic. The realist says kinds are real features '
-    "of the world. Kevin flagged this one as examinable while it was being taught. The nominalist's hard "
+   ("The nominalist says kinds are ours; the realist says some of them are the world's.",
+    'Nominalists hold that only individual objects are real, even where classifying is easy and everyone '
+    'agrees. Realists hold that kinds are real features of the world, even where their edges are fuzzy. So '
+    'the objects of classification are mental and linguistic. The realist says kinds are real features of '
+    "the world. Kevin flagged this one as examinable while it was being taught. The nominalist's hard "
     'problem is that we agree on classifications so easily, which looks like evidence of tracking '
     'something real; the answer is that shared training explains the agreement. Behind it is Hacking: '
     'another theory could have been established, so success is not proof.'),
