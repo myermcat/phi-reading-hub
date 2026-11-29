@@ -17,7 +17,7 @@ EXTRA = [
  2, 'The claim divides the mental abilities into two lists. Ask whose list matches the social expectations of 1912.', 'lecture'),
 
 ('a','mcq','The three ways gender influences knowledge',
- 'Her notes open with three ways gender can influence knowledge production. Which set?',
+ 'Feminist epistemology claims that gender bears on knowledge production in three distinct places. Which three?',
  [('Who counts as part of an epistemic community; what counts as evidence; and how the community is organised.',
    'What counts as evidence and how claims get evaluated; and how epistemic communities are organised. The second one carries Longino 1995: people who value protecting the status quo weight claims that cohere with accepted views, while people who value transformational change weight novelty. So the standard for evidence itself moves with the values.'),
   ('Who funds the science, who publishes it, and who ends up reading the results.',
@@ -29,7 +29,7 @@ EXTRA = [
  1, 'One is about people, one is about what counts as evidence, and one is about how the community is built.', 'lecture'),
 
 ('a','mcq','Methodological and agent objectivity',
- 'Her notes separate two kinds of objectivity, both of them legacies of the value-free ideal. Which pair?',
+ 'Two older notions of objectivity are both legacies of the value-free ideal, and feminist critiques go after each of them separately. Which pair?',
  [('Strong objectivity, and the weak objectivity it was built to replace.',
    'Strong objectivity is Harding’s replacement, and arrives later in the lecture.'),
   ('Methodological objectivity, that knowledge comes through reliable methods anyone could use.',
@@ -65,7 +65,7 @@ EXTRA = [
  2, 'Longino’s claim is that evidence is evidence only relative to background assumptions. What assumption was doing the limiting here?', 'lecture'),
 
 ('a','mcq','Inductive risk, in her words',
- 'Her notes define inductive risk under the heading &#8220;when to stop collecting data&#8221;. What is the definition?',
+ 'A researcher has to decide when the evidence collected is enough to justify a conclusion. The name for what makes that decision more than a matter of statistics is inductive risk. What does the term mean?',
  [('The risk that an inductive argument turns out to be invalid after all.',
    'Inductive arguments are never valid, so this is not a risk but a permanent feature.'),
   ('That how much evidence is enough depends on the cost of being wrong.',
@@ -77,7 +77,7 @@ EXTRA = [
  2, 'The definition has two halves and the second one is about the world outside the experiment.', 'lecture'),
 
 ('a','mcq','What Fausto-Sterling’s critique does to the conclusion',
- 'The rod and frame results were taken to show that men have superior visual-spatial ability, and her notes list the assumptions that conclusion rests on. Which assumption does Fausto-Sterling attack?',
+ 'The rod and frame results were taken to show that men have superior visual-spatial ability, and that conclusion rests on the assumption that the test measures spatial ability at all. Which assumption does Anne Fausto-Sterling attack, and how?',
  [('That the test may be measuring a willingness to keep making demands of a stranger.',
    'And calling the result spatial ability. And her notes add two more problems: the design reinforces the two sex model, and the difference in the original test was statistically small and was emphasised to prove a point. Later tests showed much less difference.'),
   ('That the sample included enough women for the comparison to mean anything.',
@@ -89,7 +89,7 @@ EXTRA = [
  1, 'The attack is on what the apparatus measures, and it survives everybody having acted in good faith.', 'lecture'),
 
 ('a','mcq','Harding and Wylie &middot; whether the advantage is automatic',
- 'The inversion thesis says that people in subordinated positions may be better able to see the assumptions of researchers in dominant positions. Her notes add a qualification. What is it?',
+ 'The inversion thesis says that people in subordinated positions may be better able to see the assumptions of researchers in dominant positions. Stated baldly it would hand anybody from a marginalised group an automatic advantage in knowing. What qualification stops that?',
  [('That the advantage applies only in the social sciences.',
    'No such restriction appears.'),
   ('That the epistemic advantage is not automatic.',
