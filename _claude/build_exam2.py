@@ -1,8 +1,7 @@
 """Practice sets for exam 2: one page per week, split into parts, with short answers.
 
 Differences from the exam 1 builder, all of them things she asked for:
-  - a week is one page, cut into parts with a visible break, so it is obvious where
-    the reading for one class stops
+  - a week is one page, cut into parts with a visible break at each chapter
   - short-answer questions alongside the multiple choice, with a model answer and a
     self-mark that feeds the score
   - every question carries its source. "reading" means it was written from the chapter
