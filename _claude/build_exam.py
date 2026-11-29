@@ -4,7 +4,6 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from bank_week2 import WEEK2
 from bank_week3 import WEEK3
-from bank_week4 import WEEK4
 from bank_mixed import MIXED
 from hint_terms import GLOSS
 import re as _re
@@ -399,11 +398,8 @@ if __name__ == "__main__":
          "Week 3: Foucault and Kuhn",
          "Twenty-five questions on the circular prison and what discipline does to a body, then on "
          "how Kuhn says a science changes shape.", "phi2394-practice-w3-v1"),
-        (WEEK4, "exam-1/week-4.html", "PHI2394 Week 4 Practice",
-         "Week 4", "PHI 2394 B00 &middot; exam 1 practice &middot; week 4",
-         "Week 4: the social construction of scientific knowledge",
-         "Twenty-five questions on stratification and discrimination, then on what it means to say "
-         "a fact is constructed.", "phi2394-practice-w4-v1"),
+        # Week 4 moved to exam-2/week-4.html once exam 2's scope settled the question of
+        # whether it was ever on midterm 1. One copy, built by build_exam2.
         (MIXED, "exam-1/mixed.html", "PHI2394 Mixed Practice", "Mixed 25",
          "PHI 2394 B00 &middot; exam 1 practice &middot; all four lectures",
          "All four lectures at once",

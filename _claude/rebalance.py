@@ -25,7 +25,7 @@ def split_once(t):
 def rebalance(modname, limit=1.6, target=1.35):
     sys.path.insert(0, ".")
     m = importlib.import_module(modname)
-    items = getattr(m, "ITEMS", None) or m.EXTRA
+    items = next(getattr(m, n) for n in ("ITEMS","EXTRA","FROM_M1") if hasattr(m, n))
     path = modname + ".py"
     src = io.open(path, encoding="utf8").read()
     done = []

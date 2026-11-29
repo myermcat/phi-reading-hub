@@ -50,7 +50,7 @@ if __name__ == "__main__":
     loaded = []
     for m in mods:
         mod = importlib.import_module(m)
-        items = getattr(mod, "ITEMS", None) or getattr(mod, "EXTRA")
+        items = next(getattr(mod, n) for n in ("ITEMS","EXTRA","FROM_M1") if hasattr(mod, n))
         loaded.append((m, items))
     for name, items in loaded:
         bad, dup = check(items, name, [(n, i) for n, i in loaded if n != name])
