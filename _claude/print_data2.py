@@ -36,7 +36,7 @@ MAP = [
 ],"Granted a position, where in a piece of research does it get in?",False),
 (6,"The nine phases","week 6","Where exactly does a value enter?",[
  "Subject, questions, relevance, collecting, interpreting, when to stop, concluding, alternatives, robustness. A person decides at each.",
- "<b>Inductive risk</b> (Rudner, Douglas): deciding the evidence is enough is a judgment about the cost of being wrong.",
+ "<b>Inductive risk</b> (Douglas): deciding what evidence is sufficient is a judgment about the cost of being wrong.",
  "<b>Rod and frame:</b> twenty years of a sex difference. Fausto-Sterling: it may measure willingness to keep making demands of a man in a dark room. Controlled for, the difference went.",
  "<b>Methodological</b> objectivity trusts the procedure, <b>agent</b> objectivity the detached person. Hacking: objective is an <b>elevator word</b>.",
 ],"No individual escapes her own assumptions, so the fix has to be somebody else.",False),
