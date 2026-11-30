@@ -4,6 +4,31 @@ from bank2_week6 import ITEMS as W6, PARTS as W6P
 from bank2_week6_extra import EXTRA
 order={p[0]:i for i,p in enumerate(W6P)}
 items=sorted(W6+EXTRA, key=lambda it: order[it[0]])
+
+# Cut to thirty, 30 November. The drops are the repeats, the bookkeeping, and the items that
+# hang on a name her notes never say. The rod and frame had two questions where one carries the
+# apparatus; inductive risk had four places; Longino's housework case is the Brines question in
+# other words; standpoint had seven items across Harding, Wylie and the short answers; and the
+# two questions about how the chapter handles itself test the chapter rather than the argument.
+DROP = {
+ 'The rod and frame test &middot; what you actually have to do',
+ 'The nine phases &middot; the two warnings',
+ 'The nine phases &middot; which ones this chapter is about',
+ 'Inductive risk &middot; both directions',
+ 'Inductive risk, in her words',
+ 'Longino &middot; the housework case',
+ 'Longino &middot; what diversity is for',
+ 'Wylie &middot; where standpoint gets in',
+ 'Wylie &middot; a purpose specific epistemic stance',
+ 'What standpoint theory does to objectivity',
+ 'How values get into research',
+ 'Ignorance &middot; the thing most people get wrong',
+ 'The two quotations put side by side',
+ 'The fifth kind &middot; loving ignorance',
+ 'The difficulty the chapter raises against itself',
+ 'Chapter 5 &middot; why not knowing needs explaining',
+}
+items=[it for it in items if it[2] not in DROP]
 # three items were swapped for new ones at the same positions, so an answer stored
 # against one of them belongs to a question that no longer exists and is dropped
 WAS={'The social value management ideal': 'Methodological and agent objectivity',
