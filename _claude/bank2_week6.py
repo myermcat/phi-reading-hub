@@ -123,7 +123,7 @@ ITEMS = [
  3, 'If the problem were carelessness, the remedy would be care. Ask why that remedy is not on offer.', 'reading'),
 
 ('a','mcq','Two things called objectivity',
- 'The chapter uses two older notions of objectivity constantly. What is the difference between them?',
+ 'Objectivity in this debate splits into two older notions, and almost every argument uses both. What is the difference between them?',
  [('<b>Methodological:</b> the procedure makes it trustworthy. <b>Agent:</b> the person does.',
    'Anyone could run the procedure and get the same answer, and the agent is trustworthy because detached and with no stake. Both come from the value-free ideal, the view that good science carries no social, political or moral commitment anywhere inside it. Every feminist position in the chapter rejects that ideal, and almost none of them gives up objectivity, which is the combination to be able to state.'),
   ('<b>Methodological:</b> a property of experiments. <b>Agent:</b> a property of theories.',
@@ -207,7 +207,7 @@ ITEMS = [
  2, 'The word inversion points at who is usually assumed to be best placed to know.', 'reading'),
 
 ('a','mcq','Harding &middot; the guard rail',
- 'The obvious objection to standpoint theory is that it hands anybody from a marginalised group an automatic advantage in knowing. What does the chapter say to that?',
+ 'The obvious objection to standpoint theory is that it hands anybody from a marginalised group an automatic advantage in knowing. What answer does Harding give?',
  [('It accepts the consequence, since that advantage is what the theory was built on.',
    'The chapter is explicit that this is not the claim.'),
   ('It says the epistemic advantage is not automatic and has to be achieved.',
@@ -255,7 +255,7 @@ ITEMS = [
  3, 'Ask what happens when two good-making properties of a theory pull against each other.', 'reading'),
 
 ('a','short','Chapter 4 &middot; the whole argument in six sentences',
- 'A friend who has not done the reading asks why a chapter about the nine phases is in a course on scientific method. Answer in about six sentences.',
+ 'A friend asks why the nine phases of research belong in a course on scientific method. Answer in about six sentences.',
  'A strong answer has these moves, in roughly this order.<br><br><b>1. The defence being attacked.</b> Grant that scientists are ordinary people with ordinary opinions. The usual reply is that it does not matter, because method washes the person out.<br><b>2. The counter-question.</b> Where is the method, exactly? There is no single procedure, only a long chain of decisions, which the chapter cuts into nine phases.<br><b>3. The claim.</b> A human decides every one of them and nothing in nature decides them, so there is no stage at which the person stops mattering.<br><b>4. The case.</b> Run the rod and frame test down the chain: somebody decided the apparatus measures spatial ability, somebody read the score as a brain difference, somebody felt that was enough evidence because it was the expected result, and nobody thought of the assertiveness explanation, so nobody ruled it out.<br><b>5. The refusal to blame.</b> These were peer-reviewed studies and the entry points look inherent to knowledge production, so the remedy cannot be to try harder.<br><b>6. What follows.</b> Objectivity can no longer mean a method anyone could run with the same result, nor a researcher with no commitments. Longino, Harding and Wylie are three attempts to say what it could mean instead, and all three move it off the individual.',
  None, 'Start with the position the chapter is arguing against, and finish with what is left standing.', 'reading'),
 

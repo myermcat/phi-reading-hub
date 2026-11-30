@@ -103,7 +103,7 @@ ITEMS = [
  1, "The field's whole complaint is that an old account said something false. Ask what has to exist for false to mean anything.", 'reading'),
 
 ('a','mcq','The reply the rest of the book is built on',
- 'One sentence carries the answer to the relativism objection, and the whole book is six chapters of working it out. Which sentence?',
+ 'One sentence carries their answer to the relativism objection. Which sentence?',
  [("Seeing the world from somewhere means you are not seeing all of it, and a partial view is still a view of something real.",
    "So the job becomes building reliable knowledge out of many partial views, given that nobody has a complete one. The authors add that this is hardly a controversial claim: nobody ever thought one study saw everything."),
   ("Scientific method is reliable enough that the differences between individual knowers wash out over a large enough number of studies.",
@@ -415,7 +415,7 @@ ITEMS = [
  1, "One half nearly everybody already accepts. Ask which half would still give a reason to end the exclusion to somebody who cares nothing about justice.", 'reading'),
 
 ('a','short','The langur case &middot; what it is doing in a philosophy course',
- 'Somebody asks why a course in philosophy of science opens a chapter with monkeys. Answer in about six sentences.',
+ 'Somebody asks why a course in philosophy of science starts with monkeys. Answer in about six sentences.',
  'A strong answer has these moves.<br><br><b>1. The settled view.</b> Primatology before the 1970s held that males are promiscuous and females coy, supported by the arithmetic that a female can carry one infant at a time, so extra matings cost her and buy her nothing.<br><b>2. What the women found.</b> Female langurs leave their troop and mate with several males, and the female often starts the relationship.<br><b>3. The payoff Hrdy identified.</b> Males taking over a troop kill the previous male\'s infants, and a male who might be the father does not, so several matings means several males with a reason not to kill. The old account counted conceptions and Hrdy counted survival.<br><b>4. The awkward fact.</b> Earlier fieldworkers had seen the behaviour and written it down as a stray event too rare to count.<br><b>5. Why that is the philosophical part.</b> If the men had never seen it, new people looking and finding new things is science working normally. Both groups watched the same animals, and one recorded a fact where the other recorded noise, so the difference was in what counted as worth writing down.<br><b>6. What it costs the traditional picture.</b> Philosophy had held for three centuries that who you are has nothing to do with what you can know, and method exists to strip out whatever is peculiar to the person. The case says otherwise, and the rest of the book is what to put in its place.',
  None, 'Build it from the two accounts, then the thing both groups saw, then what that rules out.', 'reading'),
 
@@ -430,7 +430,7 @@ ITEMS = [
  None, 'The fourth commitment needs two reasons, one about who women are and one about how sexism varies.', 'reading'),
 
 ('c','short','The six questions, and what changes in each',
- 'Crasnow and Intemann close chapter 1 by setting out six questions, one for each of chapters 2 to 7, and the book is built on them. Set out the six, with the traditional answer and the feminist shift for each. One line per question is enough.',
+ 'Crasnow and Intemann set out six questions, and the rest of the book answers them one at a time. Set out the six, with the traditional answer and the feminist shift for each. One line per question is enough.',
  'A strong answer gives six pairs.<br><br><b>1. Who knows?</b> Rarely asked at all: anybody with working senses and reason, the knower written as a letter with no other features. Against: knowers are real people in a time and place, and they know in company.<br><b>2. What do we have knowledge of?</b> The world as it is without us, with all truths counting the same. Against: we study what matters to somebody, so interests pick the subject before any work starts.<br><b>3. How do we know?</b> By the right method, which cancels out whoever is using it. Against: there is no one method, and research is a chain of phases each of which takes a decision.<br><b>4. What don\'t we know?</b> Never asked; ignorance is the empty space knowledge has not reached yet. Against: ignorance gets manufactured, and somebody profits.<br><b>5. Why does it matter what we know?</b> Because knowledge is good in itself. Against: because knowing badly harms people, in nameable ways.<br><b>6. How can we know better?</b> Follow the method more carefully. Against: change who is in the room, because excluding people damages the knowledge too.<br><br>The last pair is the one with a recommendation in it, and a recommendation is what the authors are finally after. Chapters 2 to 7 are these six in order.',
  None, 'The first asks who the knower is and the last asks what to do about it. The four in between run through what we know of, how, what we fail to know, and why any of it matters.', 'reading'),
 
