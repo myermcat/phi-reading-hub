@@ -163,16 +163,16 @@ ITEMS = [
  1, "Essentialism means holding that a thing has a defining property which makes it what it is. Ask what the authors say about that for women.", 'reading'),
 
 ('b','mcq','The two fields, and where the objection fell',
- 'Epistemology and philosophy of science overlap, and the objection to feminist work fell on a particular part of the overlap. Which part, and why there?',
+ 'Epistemology asks what knowledge is and when a belief counts as justified. Philosophy of science asks how research works, what counts as evidence, and what makes a theory objective. Feminist work in some areas of the two drew no objection, and in one area it drew a great deal. Which area, and why there?',
  [("Evidence, confirmation and objectivity, shared by both fields, which were supposed to be beyond the reach of any political movement.",
-   "Nobody much minded feminists working on research ethics and science policy, where everyone agrees politics belongs. The claim being made is that the shared middle looks different once you stop pretending the knower is nobody in particular."),
+   "Nobody objected to feminists working on research ethics or on advice to governments, since everybody agrees that values belong there. The objection fell here, because evidence, confirmation and objectivity were supposed to be the part of science no political movement could touch. What feminists claim is that those three concepts change once the knower is a particular person in a particular place, and philosophy had treated the knower as anybody at all."),
   ("Research ethics and expert advice to governments, where a political movement has an obvious stake in the outcomes.",
    "That is the part nobody objected to. An objection there would have been a complaint about which politics, and not about whether politics belongs."),
   ("The concepts particular sciences use, such as what a species is in biology, where feminists were taken to lack the technical training.",
    "Competence was not the charge. The charge was that politics had nothing to contribute to questions of evidence and justification."),
   ("The aims of science, where the disagreement is openly about values and so was expected to be political from the start.",
    "Aims are discussed in the chapter and are one of the places feminists welcomed a plural account. An area already understood as evaluative is a poor candidate for the objection.")],
- 1, "Three columns: one field's own questions, the other field's own questions, and the pair they share. Ask which column the objection defended.", 'reading'),
+ 1, "Some questions belong to one of the two fields, some to the other, and some to both. Ask which of those an objection would defend hardest, and what it was supposed to protect them from.", 'reading'),
 
 ('b','mcq','How the field came about &middot; the two directions',
  'The authors say the shift that made this field possible came from two directions at once. What were they?',
@@ -367,7 +367,7 @@ ITEMS = [
  1, "A playbook is a set of moves written down and reused. Four different industries ran these campaigns, so the money came from four places. Ask what else could have been the same in all four.", 'reading'),
 
 ('c','mcq','The four words from the tobacco memo',
- 'An internal tobacco industry memo from 1969 states the strategy in four words, and the title of Oreskes and Conway\'s book comes from them. What are the four words, and what do they tell you about what the campaign was for?',
+ 'From the 1950s the tobacco companies ran a campaign against the evidence that smoking causes lung cancer, and an internal memo of 1969 states what they were doing in four words. Oreskes and Conway took their title, Merchants of Doubt, from those words. What are they, and what do they tell you about what the campaign was for?',
  [("Doubt is our product, which shows the ignorance was the thing being manufactured and paid for.",
    "The industry worked out in the 1950s that it did not have to show smoking was safe. It only had to make the science look unsettled, because a public that thinks the experts disagree will not support regulation yet."),
   ("Science is our business, which shows the industry presented itself as a producer of research and not as an interested party.",
@@ -430,9 +430,9 @@ ITEMS = [
  None, 'The fourth commitment needs two reasons, one about who women are and one about how sexism varies.', 'reading'),
 
 ('c','short','The six questions, and what changes in each',
- 'Set out the six questions the book asks, with the traditional answer and the feminist shift for each. One line per question is enough.',
+ 'Crasnow and Intemann close chapter 1 by setting out six questions, one for each of chapters 2 to 7, and the book is built on them. Set out the six, with the traditional answer and the feminist shift for each. One line per question is enough.',
  'A strong answer gives six pairs.<br><br><b>1. Who knows?</b> Rarely asked at all: anybody with working senses and reason, the knower written as a letter with no other features. Against: knowers are real people in a time and place, and they know in company.<br><b>2. What do we have knowledge of?</b> The world as it is without us, with all truths counting the same. Against: we study what matters to somebody, so interests pick the subject before any work starts.<br><b>3. How do we know?</b> By the right method, which cancels out whoever is using it. Against: there is no one method, and research is a chain of phases each of which takes a decision.<br><b>4. What don\'t we know?</b> Never asked; ignorance is the empty space knowledge has not reached yet. Against: ignorance gets manufactured, and somebody profits.<br><b>5. Why does it matter what we know?</b> Because knowledge is good in itself. Against: because knowing badly harms people, in nameable ways.<br><b>6. How can we know better?</b> Follow the method more carefully. Against: change who is in the room, because excluding people damages the knowledge too.<br><br>The last pair is the one with a recommendation in it, and a recommendation is what the authors are finally after. Chapters 2 to 7 are these six in order.',
- None, 'Six questions, six chapters, and the order runs from who is knowing to what to do about it.', 'reading'),
+ None, 'The first asks who the knower is and the last asks what to do about it. The four in between run through what we know of, how, what we fail to know, and why any of it matters.', 'reading'),
 
 ('c','short','Heart disease, as a worked case',
  'Use the heart disease example to show why interests picking the subject is more than a question of fairness. About five sentences.',
