@@ -51,8 +51,8 @@ def hilite(run, hexfill):
     run._r.get_or_add_rPr().append(el)
 
 def runs(p, html, size, colour=SOFT, base_bold=False, base_ital=False, chip=None):
-    html = (html.replace("&middot;", "·").replace("&ldquo;", "“")
-                .replace("&rdquo;", "”").replace("&nbsp;", " ").replace("&amp;", "&"))
+    import html as _h
+    html = _h.unescape(html.replace("&nbsp;", " "))
     html = re.sub(r"<br\s*/?>", "  ", html)
     bold, ital = base_bold, base_ital
     for part in TOKEN.split(html):
