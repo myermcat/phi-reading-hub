@@ -78,7 +78,8 @@ def render(items, parts):
             out.append(
                 '<li class="q" id="q%d" data-k="%s" data-part="%s" data-a="%d">%s'
                 '<p class="stem"><span class="n">%d</span> %s</p><ol class="opts">%s</ol>'
-                '<div class="tools"><button type="button" class="tool t-hint">%sHint</button></div>'
+                '<div class="tools"><button type="button" class="tool t-hint">%sHint</button>'
+                '<button type="button" class="tool t-clear">Clear</button></div>'
                 '<div class="panel hint">%s</div><div class="verdict"></div></li>'
                 % (n, qkey(topic), part, a, topline, n, stem, o, HINT_SVG,
                    hint_block(topic, stem, opts, hint)))
@@ -89,7 +90,8 @@ def render(items, parts):
                 '<p class="write">Write your answer out before you open anything. '
                 'Reading a model answer you have not attempted teaches almost nothing.</p>'
                 '<div class="tools"><button type="button" class="tool t-hint">%sHint</button>'
-                '<button type="button" class="tool t-model">%sModel answer</button></div>'
+                '<button type="button" class="tool t-model">%sModel answer</button>'
+                '<button type="button" class="tool t-clear">Clear</button></div>'
                 '<div class="panel hint">%s</div><div class="panel model">%s</div>'
                 '<div class="mark"><span class="q2">Compare it with yours.</span>'
                 '<button type="button" class="mk" data-v="1">I had the core of it</button>'
@@ -181,6 +183,8 @@ CSS = """
               background:none;border:1px solid var(--rule);padding:6px 11px;cursor:pointer}
   button.tool:hover{color:var(--ink)} button.tool svg{width:14px;height:14px;flex:none}
   button.tool.on{color:var(--accent);border-color:var(--accent)}
+  button.t-clear{display:none}
+  li.q.done button.t-clear,li.q.ok button.t-clear,li.q.no button.t-clear{display:inline-flex}
   .panel{display:none;font-size:15.5px;line-height:1.5;padding:12px 15px;max-width:72ch}
   .panel.open{display:block}
   .panel ul.terms{margin:0 0 9px;padding-left:17px;display:flex;flex-direction:column;gap:5px;font-size:15px}
@@ -246,7 +250,7 @@ CSS = """
 
 JS = r"""
 (function(){
-  var KEY='__KEY__', L='ABCD', OLD=__OLDKEYS__;
+  var KEY='__KEY__', L='ABCD', OLD=__OLDKEYS__, CLEAR=__CLEAR__;
   var qs=[].slice.call(document.querySelectorAll('li.q'));
   var state={};
   try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
@@ -267,9 +271,25 @@ JS = r"""
     state=out;
     try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
   })();
+  // questions named for a one-time clear, where an edit left an answer that cannot be trusted
+  (function clearOnce(){
+    if(!CLEAR.length) return;
+    var tag='_c:'+CLEAR.join(',');
+    if(state[tag]) return;
+    CLEAR.forEach(function(k){ delete state[k]; });
+    state[tag]=1;
+    try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+  })();
   function kof(q){return q.dataset.k;}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
   function answered(){var n=0;qs.forEach(function(q){if(state[kof(q)]!=null)n++;});return n;}
+  function clearOne(q,i){
+    delete state[kof(q)]; save();
+    q.classList.remove('shown','ok','no','done');
+    q.querySelectorAll('.panel').forEach(function(p){p.classList.remove('open');});
+    q.querySelectorAll('.tool').forEach(function(t){t.classList.remove('on');});
+    paint(q,i); tick();
+  }
   function correct(){var n=0;qs.forEach(function(q){var v=state[kof(q)];
     if(v==null)return;
     if(q.classList.contains('sa')){ if(v===1)n++; }
@@ -348,6 +368,8 @@ JS = r"""
     if(hb) hb.addEventListener('click',function(){
       h.classList.toggle('open'); this.classList.toggle('on',h.classList.contains('open'));
     });
+    var cb=q.querySelector('.t-clear');
+    if(cb) cb.addEventListener('click',function(){ clearOne(q,i); });
     var mb=q.querySelector('.t-model');
     if(mb) mb.addEventListener('click',function(){
       m.classList.toggle('open'); this.classList.toggle('on',m.classList.contains('open'));
@@ -431,11 +453,12 @@ PAGE = """<!doctype html>
 </html>
 """
 
-def build(items, parts, out, title, crumb, eyebrow, h1, stand, when, key, old_topics=None):
+def build(items, parts, out, title, crumb, eyebrow, h1, stand, when, key, old_topics=None, clear_topics=()):
     ordered = balance(items, key)
     body = render(ordered, parts)
     old = [qkey(t) for t in (old_topics if old_topics is not None else [i[2] for i in ordered])]
-    page = (PAGE.replace("__CSS__", CSS).replace("__JS__", JS.replace("__KEY__", key).replace("__OLDKEYS__", json.dumps(old)))
+    clear = [qkey(t) for t in clear_topics]
+    page = (PAGE.replace("__CSS__", CSS).replace("__JS__", JS.replace("__KEY__", key).replace("__OLDKEYS__", json.dumps(old)).replace("__CLEAR__", json.dumps(clear)))
                 .replace("__TITLE__", title).replace("__CRUMB__", crumb)
                 .replace("__EYEBROW__", eyebrow).replace("__H1__", h1)
                 .replace("__STAND__", stand).replace("__WHEN__", when).replace("__BODY__", body))
