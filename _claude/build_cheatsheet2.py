@@ -7,11 +7,11 @@ HERE=os.path.dirname(os.path.abspath(__file__)); REPO=os.path.dirname(HERE)
 sys.path.insert(0,HERE)
 from glossary2 import GROUPS
 
-PEOPLE=[("p-merton","Merton and the Matthew Effect"),("p-construction","Social construction"),
-        ("p-six","The six questions"),("p-hrdy","Hrdy and the langurs"),
+PEOPLE=[("p-merton","Stratification"),("p-construction","Social construction"),
+        ("p-six","The six questions"),("p-hrdy","The coy female"),
         ("p-haraway","Haraway and situated knowledge"),("p-phases","The nine phases"),
         ("p-longino","Longino"),("p-harding","Harding and Wylie"),("p-agnotology","Agnotology"),
-        ("p-duchatelet","Du Ch&acirc;telet"),("p-biology","Darwin and the baboons"),
+        ("p-duchatelet","Du Ch&acirc;telet"),("p-biology","Darwin and sexual selection"),
         ("p-intemann","Intemann")]
 
 def nav():
