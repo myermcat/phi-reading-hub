@@ -16,5 +16,8 @@ p,m,s=build(items, PARTS, "exam-2/week-5.html", "PHI2394 Week 5 Practice", "Week
  "<b>Her posted notes for 5 October run the whole chapter.</b> Questions marked <i>from the lecture</i> "
  "are the places where she chose the emphasis or the wording. Everything marked <i>from the reading</i> "
  "was written from the chapter itself.",
- "phi2394-e2-w5-v1", old_topics=OLD)
+ "phi2394-e2-w5-v1", old_topics=OLD,
+ clear_topics=['Why they call the definition minimalist',
+               'Who was allowed to count as a knower',
+               'Heart disease &middot; the reason given at the time'])
 print(m,"multiple choice,",s,"short answer")
