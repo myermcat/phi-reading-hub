@@ -63,13 +63,13 @@ ITEMS = [
 
 ('a','mcq','The unofficial PhD programme',
  'Sismondo gives a name to the second curriculum a doctoral student has to get into, alongside the courses and the exams. What does the name cover?',
- [('The courses a doctoral student takes outside their own department.',
+ [('The courses a doctoral student takes outside their own department, picked up for breadth.',
    'Those are official courses, just elsewhere.'),
   ('Study groups, informal mentoring, and the everyday consultation of a department.',
    'Pick-up basketball belongs on the list too. The woman quoted on page 43 is the illustration: invited to everything social, and never asked which drying agent to use for THF. Consulted about nothing technical.'),
-  ('The unpaid teaching work doctoral students do.',
+  ('The unpaid teaching and marking that doctoral students take on alongside their own research.',
    'Not what the term covers.'),
-  ('The period after the doctorate and before a permanent job.',
+  ('The years after the doctorate is finished and before a permanent academic job arrives.',
    'That is the postdoc, and it comes up in the Swedish peer review study.')],
  2, 'The quotation on page 43 separates two kinds of inclusion. Which one was she getting?', 'reading'),
 
@@ -143,7 +143,7 @@ ITEMS = [
  2, 'How many lines can you draw through twenty fixed points?', 'reading'),
 
 ('b','mcq','Sense 4 &middot; the surprising allies',
- 'One group in this course wanted to throw out every claim that could not be checked by observation or worked out by logic, so that science alone would be left standing. They also accepted that for any good theory you can build rivals which fit the data equally well. Who were they?',
+ 'One group of philosophers wanted to throw out every claim that could not be checked by observation or worked out by logic, so that science alone would be left standing. They also accepted that for any good theory you can build rivals which fit the data equally well. Who were they?',
  [('The Vienna Circle, and their modern heir Bas van Fraassen.',
    'Van Fraassen puts it in the plainest terms: scientific activity is construction and never discovery. Scientists build models that must match what can be observed, and they do not discover truths about the unobservable parts. They held that a sentence means nothing unless you could check it by observation or work it out by logic. They accepted that for any good theory you can build rivals accounting for the data just as well. Sismondo parts from them over how much a fixed logical framework can settle, because the problem of induction does not go away.'),
   ('The Royal Society of the seventeenth century, with its programme of collective experiment.',
