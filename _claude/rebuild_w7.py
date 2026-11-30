@@ -6,13 +6,11 @@ items=sorted(ITEMS, key=lambda it: order[it[0]])
 p,m,s=build(items, PARTS, "exam-2/week-7.html", "PHI2394 Week 7 Practice", "Week 7",
  "PHI 2394 B00 &middot; exam 2 practice &middot; week 7",
  "Week 7: which values belong in science, and who decides",
- "Four chapters of the Routledge Handbook. Multiple choice and short answer, with the source of every question marked.",
+ "Three chapters of the Routledge Handbook, the three her posted notes cover. Multiple choice and short answer, with the source of every question marked.",
  "<b>Two classes this week, Monday 19 October and Wednesday 21 October</b>, the last before reading week. "
- "The reading list gives the four chapters together without saying which class takes which, so the parts below "
- "follow the split the reading guide uses: Du Ch&acirc;telet and Nelson on the Monday, Intemann and Giordano "
- "on the Wednesday.<br>"
- "<b>Her posted notes cover three of the four.</b> Questions marked <i>from the lecture</i> come from the notes "
- "for 19 and 21 October, which run chapter 3, then chapters 20 and 15. Chapter 19 is in no lecture note, so every "
- "Giordano question was written from the chapter itself.",
+ "Du Ch&acirc;telet is the Monday, and Nelson on biology runs across both. Intemann is the Wednesday.<br>"
+ "<b>Chapter 19, Giordano on science for the people, is not in here.</b> Her posted notes for 19 and 21 October "
+ "cover the other three chapters and say nothing about that one, so the questions follow the notes. "
+ "Questions marked <i>from the lecture</i> are the places where the notes chose the emphasis or the wording.",
  "phi2394-e2-w7-v1")
 print(m,"multiple choice,",s,"short answer")
