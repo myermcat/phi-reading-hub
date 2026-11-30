@@ -15,7 +15,7 @@ PARTS = [
 # (part, type, topic, question, options|model, answer index|None, hint, source)
 ITEMS = [
 ('a','mcq','The rod and frame test &middot; what it was built for',
- 'Witkin and Asch built the rod and frame apparatus in 1948. What were they originally using it to tell apart?',
+ 'In the rod and frame test you sit in a dark room in front of a glowing rod inside a glowing rectangular frame, both of which can be tilted independently, and your job is to say when the rod is upright. Witkin and Asch built the apparatus in 1948. What were they using it to tell apart?',
  [('People who judge how things are oriented by using their surroundings, from people who can judge it without them.',
    'Field-dependent against field-independent. The spatial-ability reading came later, and the apparatus was never designed to test that.'),
   ('People with good eyesight from people whose vision is impaired in some way.',
@@ -39,7 +39,7 @@ ITEMS = [
  2, 'Ask what the task requires of you socially, and whether a brain difference would explain that part.', 'reading'),
 
 ('a','mcq','The nine phases &middot; why cut it up at all',
- 'School teaches that the scientific method is: form a hypothesis, test it, draw a conclusion. The chapter replaces that with nine phases. What is wrong with the school version?',
+ 'School teaches that the scientific method is: form a hypothesis, test it, draw a conclusion. Crasnow and Intemann replace that with nine phases. What is wrong with the school version?',
  [('It is false, because science does not in fact proceed by forming and testing hypotheses at all.',
    'Hypotheses are real and phase 2 is where they come from. The complaint is different.'),
   ('It is too long, and the nine phases compress it into something manageable.',
@@ -54,16 +54,16 @@ ITEMS = [
  'The authors attach two warnings to the list of nine phases. Which two?',
  [('They are not a sequence, since research loops back; and they interact, since the framing decides what counts as relevant later.',
    'Both matter for an exam. A decision at phase 7 can send you back to revise phase 3, so the list is a tool for looking at inquiry, and no part of it is a timetable. And because phase 1 feeds phase 3 which feeds phase 5, you cannot quarantine values in the early phases.'),
-  ('The phases apply only to experimental sciences; and they were devised in the nineteenth century.',
+  ('They apply only to the experimental sciences; and the list of them was drawn up in the nineteenth century.',
    'Neither claim appears, and the examples run across fields.'),
-  ('The phases must be done in order; and skipping one invalidates the research.',
+  ('They must be worked through in the order given; and skipping one of them invalidates whatever comes out at the end.',
    'The first warning says the opposite of this.'),
-  ('The phases are value-free; and only the researcher can introduce values.',
+  ('The phases themselves are value-free; and the only way a value gets in is if a researcher puts it there deliberately.',
    'The chapter exists to deny the first half.')],
  1, 'One warning is about the order they happen in. The other is about whether they can be kept apart.', 'reading'),
 
 ('a','mcq','The nine phases &middot; which ones this chapter is about',
- 'Chapter 3 dealt with phases 1 to 3. This chapter takes phases 4 to 9. Why does the split fall there?',
+ 'The nine phases get split in two, with 1 to 3 on one side and 4 to 9 on the other. Why does the line fall there?',
  [('Because phases 1 to 3 are where the values are, and 4 to 9 are value-free.',
    "The reverse of the chapter's argument, which is that values reach into all of them."),
   ('Because 4 to 9 are the controversial ones.',
@@ -75,7 +75,7 @@ ITEMS = [
  2, 'Ask which half a sceptic would concede without much argument.', 'reading'),
 
 ('a','mcq','Inductive risk',
- 'Deciding you have collected enough evidence is phase 6. The chapter says that decision is never purely factual. Why?',
+ 'Deciding you have collected enough evidence is phase 6, and that decision is never purely factual. Why?',
  [('Because more data is always better than less, so wherever you stop the choice is arbitrary.',
    'The chapter does not treat the decision as arbitrary. It treats it as a judgment with a shape.'),
   ('Because how much is enough depends on what it would cost to be wrong.',
@@ -87,7 +87,7 @@ ITEMS = [
  2, 'Two things feed the decision. One of them is about the world and the other is about what a mistake would do.', 'reading'),
 
 ('a','mcq','Inductive risk &middot; both directions',
- 'The authors run the rod and frame case both ways, which is the move that turns it into an argument. What does wrongly <b>accepting</b> that spatial ability is fixed by biology cost?',
+ 'An error about the rod and frame results can run in either direction. What does wrongly <b>accepting</b> that spatial ability is fixed by biology cost?',
  [("It reinforces a stereotype that bears on who is encouraged into mathematics.",
    'Engineering and architecture are well-paid fields, so the cost appears in women’s earnings. And the error spreads easily, because the stereotype is already everywhere and people weight evidence that agrees with what they already believe. The other direction has a cost too: wrongly rejecting a real difference loses the chance to understand it and may back policies that cannot work.'),
   ('It wastes research funding that could have gone to more promising projects.',
@@ -99,7 +99,7 @@ ITEMS = [
  1, 'Follow it out of the laboratory. Who hears the conclusion, and what do they do differently afterwards?', 'reading'),
 
 ('a','mcq','Phase 8 &middot; the one that does the damage',
- 'Social and environmental explanations for the rod and frame results existed, and so did the possibility that the test measures assertiveness. Neither was ruled out. Why does the chapter treat that as the most serious failure?',
+ 'Social and environmental explanations for the rod and frame results existed, and so did the possibility that the test measures assertiveness. Neither was ruled out. Why is that the most serious of the failures?',
  [('Because the researchers knew about the alternatives and suppressed them.',
    'The chapter says the opposite, and is careful about it. These were respected studies and the alternatives simply did not come to mind.'),
   ('Because you can only compare the explanations somebody has thought of.',
@@ -111,7 +111,7 @@ ITEMS = [
  2, 'Inference to the best explanation needs a list to pick from. Ask who writes the list.', 'reading'),
 
 ('a','mcq','Why the authors refuse to call it bad science',
- 'In hindsight the rod and frame research looks like sloppy design and hasty conclusions. The authors will not describe it that way. What is their reason?',
+ 'In hindsight the rod and frame research looks like sloppy design and hasty conclusions. Crasnow and Intemann will not describe it that way. What is their reason?',
  [('That the researchers were working to the standards of their time and cannot be judged by ours.',
    'A reasonable principle and not the one they use. Theirs is about the present, since the conclusion is still being drawn.'),
   ('That calling it bad science would be impolite to a respected field.',
@@ -135,7 +135,7 @@ ITEMS = [
  1, 'One locates the trustworthiness in the procedure and the other in the person running it.', 'reading'),
 
 ('a','mcq','Spontaneous feminist empiricism',
- 'One response to sexist results is that the standard methods are fine and were simply applied badly, so following the procedures properly will filter the values out. Why does the chapter reject it?',
+ 'One response to sexist results is that the standard methods are fine and were simply applied badly, so following the procedures properly will filter the values out. Why does that response fail?',
  [('Because the standard methods of the sciences have been shown to be unreliable in general.',
    'No such general claim is made, and the chapter keeps empirical standards.'),
   ('Because practices thought to be good science can carry values inside them where nobody sees them.',
@@ -160,13 +160,13 @@ ITEMS = [
 
 ('a','mcq','Longino &middot; the housework case',
  "The standard economic account says women earn less, so they have less bargaining power, so they do more housework. It predicts that as a woman's earnings rise her share falls. Julie Brines found in 1994 that when women out-earn their male partners, the men do even <b>less</b> housework than before. What does the case show?",
- [('That the bargaining account is confirmed by a surprising result.',
+ [('That the bargaining account is confirmed, by a result nobody expected it to predict.',
    'The finding runs against what that account predicts.'),
-  ('That the data were collected badly.',
+  ('That the data were collected badly, since no survey finding should reverse that sharply.',
    'The chapter treats the finding as sound and asks what to make of it.'),
   ('That the number is not evidence either way until the background assumptions change.',
    'On the bargaining account it is not evidence for or against anything. Only once a marriage is also treated as somewhere people perform gender does it become the central thing to be explained. Same number, two contexts, evidence in only one of them. A man who is out-earned has failed at the breadwinner part, so he refuses the part coded female. The feminist commitment that gender is relevant is what made the fact visible, and the displaced assumption had been shared across the field, which is why nobody had been troubled by the anomaly.'),
-  ('That economic explanations should be abandoned in favour of cultural ones.',
+  ('That economic explanations of housework should give way to cultural ones altogether.',
    'Her point is that the second assumption is added to the first, and the bargaining mechanism is not denied.')],
  3, 'Ask what the number is evidence of under the first assumption, before you add the second.', 'reading'),
 
@@ -270,7 +270,7 @@ ITEMS = [
  None, 'Name the two things that feed the decision, then price the mistake in each direction.', 'reading'),
 
 ('b','mcq','Agnotology &middot; what the field studies',
- 'Chapter 5 turns the question round. Epistemology asks how knowledge gets made. What does agnotology ask?',
+ 'Epistemology asks how knowledge gets made. Agnotology turns the question round. What does it ask?',
  [('How ignorance gets produced and maintained.',
    "It got going in the 1990s with Robert Proctor. Feminists, critical race theorists and decolonial theorists developed a related line called <b>epistemologies of ignorance</b>. Sullivan and Tuana's definition: identifying the forms of ignorance, examining how they are produced and sustained, and asking what role they play in knowledge practices."),
   ('How to measure what a population does not know.',
@@ -282,7 +282,7 @@ ITEMS = [
  1, 'The prefix is the Greek for not knowing. Ask what a field with that name would be a study of.', 'reading'),
 
 ('b','mcq','Ignorance &middot; the thing most people get wrong',
- 'Some accounts treat ignorance as simply the absence of knowledge, or the lack of true beliefs. The chapter rejects that. What is its position?',
+ 'Some accounts treat ignorance as simply the absence of knowledge, or the lack of true beliefs. What is the position that replaces it?',
  [('That ignorance is always deliberate, and somebody has always chosen it.',
    'The five kinds include ones nobody chose, and the fifth is not a failing at all.'),
   ('That ignorance is always harmful to whoever is in that condition.',
@@ -306,7 +306,7 @@ ITEMS = [
  2, 'One was put on the table and taken off again. The other never reached the table.', 'reading'),
 
 ('b','mcq','Willful ignorance against self-deception',
- 'The chapter draws a careful line between self-deception and willful ignorance. What is it?',
+ 'Self-deception and willful ignorance are two different things, and the line between them is drawn carefully. What is it?',
  [('Self-deception is unconscious and willful ignorance is deliberate.',
    'Both involve something the person is doing, and the difference is in what they do with the question.'),
   ('Self-deception concerns oneself and willful ignorance concerns others.',
@@ -330,7 +330,7 @@ ITEMS = [
  2, 'Ask what the not-knowing is doing for the person who does not know.', 'reading'),
 
 ('b','mcq','The two quotations put side by side',
- 'In 2017 Kate Winslet called the women speaking out about Weinstein incredibly brave and said it was deeply shocking to hear. In the same year, starring in a Woody Allen film, she said she did not know him or anything about that family, that you step away and say you do not know whether any of it is true or false, and that he is an incredible director. What does the chapter draw from the pair?',
+ 'In 2017 Kate Winslet called the women speaking out about Weinstein incredibly brave and said it was deeply shocking to hear. In the same year, starring in a Woody Allen film, she said she did not know him or anything about that family, that you step away and say you do not know whether any of it is true or false, and that he is an incredible director. What do the two statements together show?',
  [('That she changed her mind between the two interviews.',
    'The two were given in the same year, which is why they are printed together.'),
   ('That the Allen allegations are weaker than the Weinstein ones.',
@@ -354,7 +354,7 @@ ITEMS = [
  3, 'They accept the limit and then say what it does not permit you to do.', 'reading'),
 
 ('b','mcq','The five ways ignorance gets made &middot; discrediting',
- 'The chapter names five production strategies: neglect, suppression, discrediting, and two more. Discrediting attacks either the knowledge or the knower. How does attacking the <b>knowledge</b> usually work?',
+ 'Five production strategies are named: neglect, suppression, discrediting, and two more. Discrediting attacks either the knowledge or the knower. How does attacking the <b>knowledge</b> usually work?',
  [('By proving the claim false and showing the research behind it was wrong.',
    'Disproof would be ordinary science. The strategy works without it, and that is where its cheapness comes from.'),
   ('Through manufacturing uncertainty, which is the tobacco strategy.',
@@ -366,7 +366,7 @@ ITEMS = [
  2, 'You do not have to win the argument. Ask what is enough to stop anybody acting.', 'reading'),
 
 ('b','mcq','The difficulty the chapter raises against itself',
- 'Having set out discrediting as a way ignorance gets manufactured, the chapter immediately raises a problem with its own category. What is it?',
+ 'Discrediting a claim is listed as one way ignorance gets manufactured, and that category has a problem of its own. What is it?',
  [('That discrediting looks exactly like ordinary reasonable practice.',
    'Since it is often right to ask whether a witness is credible or an expert qualified. Their example of a fair challenge is Scott Atlas, a radiologist with no training in epidemiology, advising the White House on masks. Telling fair criticism from manufactured doubt is genuinely hard, and the chapter says so, where it could have pretended the category was clean.'),
   ('That discrediting was invented by the tobacco industry and so is historically recent.',
