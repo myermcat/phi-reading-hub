@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHI2394 Exam 2 Cheat Sheet</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%238E6318'/%3E%3Crect%20x='15'%20y='17'%20width='34'%20height='6' rx='3' fill='%23fff'/%3E%3Crect%20x='15'%20y='29'%20width='24'%20height='6' rx='3' fill='%23fff'/%3E%3Crect%20x='15'%20y='41'%20width='30'%20height='6' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{--paper:#EDEFEC;--surface:#F6F7F4;--sunk:#E3E6E1;--ink:#191D1A;--ink-soft:#414944;
+    --muted:#6E766F;--rule:#D2D8D1;--rule-soft:#E1E5DF;--accent:#1F6B57;--accent-wash:#CFE3DA;
+    --hot:#8E6318;
+    --display:"Newsreader",Georgia,serif;--body:"Source Sans 3",-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono","SF Mono",Menlo,monospace;color-scheme:light}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --paper:#191E1B;--surface:#232924;--sunk:#141916;--ink:#D3DAD4;--ink-soft:#A9B2AB;--muted:#848D86;
+    --rule:#333A35;--rule-soft:#2A302C;--accent:#64BFA1;--accent-wash:#24463A;--hot:#D9A957;
+    color-scheme:dark}}
+  :root[data-theme="dark"]{--paper:#191E1B;--surface:#232924;--sunk:#141916;--ink:#D3DAD4;
+    --ink-soft:#A9B2AB;--muted:#848D86;--rule:#333A35;--rule-soft:#2A302C;--accent:#64BFA1;
+    --accent-wash:#24463A;--hot:#D9A957;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;
+       line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .site{position:sticky;top:0;z-index:70;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .site .in{max-width:1180px;margin:0 auto;padding:0 24px;height:50px;display:flex;align-items:center;
+            justify-content:space-between;gap:14px}
+  .site a,.site .cur{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .site a{text-decoration:none;color:var(--accent)}
+  .site .cur{color:var(--muted)}
+
+  .shell{max-width:1180px;margin:0 auto;padding:30px 24px 90px;display:grid;gap:34px}
+  @media (min-width:1000px){ .shell{grid-template-columns:186px minmax(0,1fr);gap:44px;align-items:start} }
+
+  nav.rail{display:none}
+  @media (min-width:1000px){
+    nav.rail{display:block;position:sticky;top:66px;align-self:start;
+             max-height:calc(100vh - 92px);overflow-y:auto;overscroll-behavior:contain;
+             scrollbar-width:thin}
+    nav.rail .k{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;
+                color:var(--muted);margin-bottom:8px}
+    nav.rail a{display:block;font-size:13.5px;color:var(--ink-soft);text-decoration:none;
+               padding:4px 0 4px 13px;border-left:2px solid var(--rule);line-height:1.25}
+    nav.rail a.sub{font-size:12.5px;padding:2.5px 0 2.5px 13px;color:var(--muted)}
+    nav.rail a.sub i{font-style:normal;font-family:var(--mono);font-size:10px;
+                     display:inline-block;width:17px;color:var(--rule-soft)}
+    nav.rail a.sub:hover i{color:var(--muted)}
+    nav.rail a:hover{color:var(--ink);border-left-color:var(--muted)}
+    nav.rail a.on{color:var(--accent);border-left-color:var(--accent)}
+  }
+  main{display:flex;flex-direction:column;gap:38px;min-width:0}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(31px,5vw,44px);line-height:1.06;
+     letter-spacing:-.015em;margin:10px 0 0}
+  .standfirst{font-family:var(--display);font-size:18px;line-height:1.45;color:var(--ink-soft);
+              max-width:58ch;margin:12px 0 0}
+  h2{font-family:var(--display);font-weight:600;font-size:26px;margin:0;letter-spacing:-.01em;
+     scroll-margin-top:72px}
+  h3{font-family:var(--display);font-weight:600;font-size:19px;margin:0;scroll-margin-top:72px}
+  section.gl{gap:11px;padding-left:17px;border-left:2px solid var(--rule)}
+  section.gl h3{font-size:20px;color:var(--ink)}
+  section.gl + section.gl{margin-top:-10px}
+  section{display:flex;flex-direction:column;gap:15px}
+  p{margin:0;max-width:74ch;color:var(--ink-soft)}
+
+  figure.dia{margin:0;display:flex;flex-direction:column;gap:9px}
+  .draw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .draw svg{display:block;min-width:660px;width:100%;height:auto;color:var(--ink)}
+  figcaption{font-size:14px;color:var(--muted);max-width:70ch}
+  svg .bx{fill:var(--surface);stroke:var(--rule);stroke-width:1}
+  svg .bx.crit{stroke:var(--accent)}
+  svg .t{fill:currentColor;font-family:var(--body);font-size:13px;font-weight:600}
+  svg .s{fill:var(--ink-soft);font-family:var(--body);font-size:12px}
+  svg .r{fill:var(--muted);font-family:var(--body);font-size:11.5px;font-style:italic}
+  svg .ar{stroke:var(--muted);stroke-width:1;fill:none}
+  svg .n{fill:var(--accent);font-family:var(--mono);font-size:11px}
+
+
+  .step{display:flex;flex-direction:column;gap:11px;background:var(--surface);border:1px solid var(--rule);
+        border-left:3px solid var(--rule);padding:17px 20px 18px}
+  .step.crit{border-left-color:var(--accent)}
+  .step .hd{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap}
+  .step .num{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:500}
+  .step h3{font-family:var(--display);font-size:21px;font-weight:600;margin:0;line-height:1.15}
+  .step .yr{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .step .q{font-size:15.5px;color:var(--ink);font-style:italic;font-family:var(--display);max-width:70ch}
+  .step dl.inner{display:flex;flex-direction:column;gap:9px;background:none;border:0}
+  .step dl.inner>div{background:none;padding:0;display:grid;gap:3px;grid-template-columns:none}
+  @media (min-width:700px){ .step dl.inner>div{grid-template-columns:132px minmax(0,1fr);gap:4px 16px} }
+  .step dl.inner dt{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+                    color:var(--muted);font-weight:400;padding-top:4px;line-height:1.35}
+  .step dl.inner dd{font-size:15.5px;color:var(--ink-soft);line-height:1.45;margin:0}
+  .step ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+  .step li{font-size:15.5px;color:var(--ink-soft);line-height:1.45}
+  .step b{color:var(--ink)}
+  .leads{font-size:14px;color:var(--muted);padding:9px 0 9px 22px;font-style:italic;max-width:72ch}
+  .chain{display:flex;flex-direction:column;gap:0}
+  dl{margin:0;display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  dl>div{background:var(--surface);padding:11px 15px;display:grid;gap:3px}
+  @media (min-width:680px){ dl>div{grid-template-columns:200px minmax(0,1fr);gap:4px 18px;align-items:baseline} }
+  dt{font-weight:600;color:var(--ink);font-size:15.5px}
+  dt .gk{font-family:var(--display);font-style:italic;font-weight:600}
+  dt span.who{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.05em;
+              color:var(--muted);font-weight:400;text-transform:uppercase;padding-top:2px}
+  dd{margin:0;color:var(--ink-soft);font-size:15.5px;line-height:1.45}
+  dd b{color:var(--ink)}
+</style>
+
+<header class="site"><div class="in">
+  <a href="./">Exam 2 practice</a>
+  <span class="cur">Cheat sheet</span>
+</div></header>
+
+<div class="shell">
+  <nav class="rail" aria-label="On this page">
+    <div class="k">On this page</div>
+    <a href="#map">The map</a>
+    <a class="sub" href="#p-merton"><i>1</i>Merton and the Matthew Effect</a>
+    <a class="sub" href="#p-construction"><i>2</i>Social construction</a>
+    <a class="sub" href="#p-six"><i>3</i>The six questions</a>
+    <a class="sub" href="#p-hrdy"><i>4</i>Hrdy and the langurs</a>
+    <a class="sub" href="#p-haraway"><i>5</i>Haraway and situated knowledge</a>
+    <a class="sub" href="#p-phases"><i>6</i>The nine phases</a>
+    <a class="sub" href="#p-longino"><i>7</i>Longino</a>
+    <a class="sub" href="#p-harding"><i>8</i>Harding and Wylie</a>
+    <a class="sub" href="#p-agnotology"><i>9</i>Agnotology</a>
+    <a class="sub" href="#p-duchatelet"><i>10</i>Du Ch&acirc;telet</a>
+    <a class="sub" href="#p-biology"><i>11</i>Darwin and the baboons</a>
+    <a class="sub" href="#p-intemann"><i>12</i>Intemann</a>
+    <a href="#twice">Who turns up twice</a>
+    <a href="#glossary">Glossary</a>
+    <a class="sub" href="#g-w4"><i></i>Week 4 &middot; credit, and what constructed means</a>
+    <a class="sub" href="#g-w5"><i></i>Week 5 &middot; who knows</a>
+    <a class="sub" href="#g-w6a"><i></i>Week 6 &middot; how do we know</a>
+    <a class="sub" href="#g-w6b"><i></i>Week 6 &middot; what we do not know</a>
+    <a class="sub" href="#g-w7a"><i></i>Week 7 &middot; Du Ch&acirc;telet</a>
+    <a class="sub" href="#g-w7b"><i></i>Week 7 &middot; biology</a>
+    <a class="sub" href="#g-w7c"><i></i>Week 7 &middot; values in science</a>
+    <a class="sub" href="#g-cases"><i></i>The named cases, and who ran them</a>
+  </nav>
+
+
+  <main>
+    <div>
+      <div class="eyebrow">PHI 2394 B00 &middot; exam 2 &middot; weeks 4 to 7</div>
+      <h1>Cheat sheet</h1>
+      <p class="standfirst">Two things only, as asked: who argued what and in what order, then every term the four weeks use with a plain definition.</p>
+      <p class="standfirst" style="margin-top:9px;font-size:16px">Weeks 4 to 7: credit and construction, who knows, how we know and what we do not, and which values belong in science. The twelve cards run in the order the argument is built, and the week is marked on each one. <a href="PHI2394%20exam%202%20cheat%20sheet.pdf">The two-page PDF</a> is laid out for one double-sided A4, with the map on one side and the glossary on the other, and <a href="PHI2394%20exam%202%20cheat%20sheet.docx">the Word version</a> is beside it. Thirty-two glossary entries keep their example on the printed sheet and the rest are cut to the definition, which is what two sides hold.</p>
+    </div>
+
+    <section id="map-sec">
+      <h2 id="map">The map</h2>
+      <p>Twelve stops, in the order the argument is built and not the order the weeks ran. Each one
+        gives the question being answered, what was claimed, and who it was aimed at. The line
+        between two cards says how the first leads to the second. The cards with a green edge are
+        the three that propose a replacement for the rule the rest of the term spends its time
+        removing.</p>
+
+      <div class="chain">
+        <div class="step" id="p-merton">
+          <div class="hd"><span class="num">1</span><h3>Merton and the Matthew Effect</h3><span class="yr">week 4 &middot; Sismondo ch. 4</span></div>
+          <p class="q">Why do a few scientists hold most of the credit?</p>
+          <dl class="inner">
+            <div><dt>The fact first</dt><dd><b>Stratification.</b> Roughly 10 per cent of authors produce half of all papers, and 80 per cent of citations go to 20 per cent of papers.</dd></div>
+            <div><dt>The mechanism</dt><dd>A small early edge buys a better mentor, a better department and more visibility, and citation is itself a reward that produces more work. Merton's name for it comes from Matthew 13:12. Sismondo prefers <b>cumulative advantage</b>, because differences too small to call unfair at any one step end up undeniable.</dd></div>
+            <div><dt>Where the trap is</dt><dd>One statistic supports two opposite policies. If the elite are simply better, concentrating money on them is efficient. If the gap is manufactured by the mechanism above, the same concentration is what makes it.</dd></div>
+            <div><dt>Against</dt><dd>Bacon's promise that a method anybody can follow would make genius unnecessary. The distribution of output says it did not.</dd></div>
+          </dl>
+        </div>
+        <p class="leads">If the elite is produced by the arrangement, saying that the arrangement makes it raises the next question: what does made mean.</p>
+
+        <div class="step" id="p-construction">
+          <div class="hd"><span class="num">2</span><h3>Social construction, the seven senses</h3><span class="yr">week 4 &middot; Sismondo ch. 6</span></div>
+          <p class="q">When somebody says a thing is socially constructed, what are they saying?</p>
+          <dl class="inner">
+            <div><dt>The three reminders</dt><dd>Whatever else the phrase claims, it says that science and technology are social, that they are active, and that they do not run straight from nature to ideas about nature.</dd></div>
+            <div><dt>The senses to be able to name</dt><dd><b>Institutions</b> on the Berger and Luckmann conditions; <b>discovery</b> as an attribution made afterwards; <b>creating phenomena</b> in the laboratory; <b>building theories on data</b>; <b>heterogeneous engineering</b> and <b>co-production</b>; <b>kinds</b>, which is where nominalism belongs; and the neo-Kantian sense where agreement makes a claim true.</dd></div>
+            <div><dt>The one Sismondo rejects</dt><dd>The last. It needs representation to act at a distance with no causal connection.</dd></div>
+            <div><dt>Why it matters later</dt><dd>Every week after this one says something is constructed. Which sense is meant decides whether the claim is modest or indefensible.</dd></div>
+          </dl>
+        </div>
+        <p class="leads">Those chapters are about the institution. The next four weeks move to the knower.</p>
+
+        <div class="step" id="p-six">
+          <div class="hd"><span class="num">3</span><h3>The six questions</h3><span class="yr">week 5 &middot; Crasnow and Intemann ch. 1</span></div>
+          <p class="q">What does feminism have to do with knowing anything?</p>
+          <dl class="inner">
+            <div><dt>Their definition</dt><dd>A political movement for ending the arrangement that sorts people into two classes with different roles, reliably giving men more power. They call it <b>minimalist</b>, the smallest version almost every feminist would sign.</dd></div>
+            <div><dt>What follows from it</dt><dd>Power runs along gender, so institutions are what you examine; and because women belong to every race and class, <b>intersectionality</b> follows, which is why a book on feminism carries chapters on disability.</dd></div>
+            <div><dt>The six</dt><dd>Who knows; what do we have knowledge of; how do we know; what do we not know; why does it matter; how can we know better. Chapters 2 to 7 take them one at a time.</dd></div>
+            <div><dt>Against</dt><dd><b>S knows that p</b>, where S is a letter with no features. Code calls the result a <b>featureless abstraction</b>, and making the knower a variable is a decision that their features do not matter, taken before any argument for it.</dd></div>
+          </dl>
+        </div>
+        <p class="leads">That is the claim. The evidence for it is one fight about monkeys.</p>
+
+        <div class="step" id="p-hrdy">
+          <div class="hd"><span class="num">4</span><h3>Hrdy and the langurs</h3><span class="yr">week 5 &middot; first of two appearances</span></div>
+          <p class="q">Can who is looking change what gets recorded, with nobody being careless?</p>
+          <dl class="inner">
+            <div><dt>The settled view</dt><dd><b>The coy female.</b> Males promiscuous, females picky, supported by arithmetic: a female carries one infant at a time, so extra matings cost her and buy nothing.</dd></div>
+            <div><dt>What was found</dt><dd>Female langurs leave the troop and mate with several males, often starting it themselves.</dd></div>
+            <div><dt>The payoff</dt><dd>A male taking over a troop kills the previous male's infants, and a male who might be the father does not. Several matings means several males with a reason not to kill. The old account counted conceptions and Hrdy counted survival.</dd></div>
+            <div><dt>The awkward part</dt><dd>Earlier fieldworkers had seen it and written it down as too rare to count. Both groups watched the same animals, and one recorded a fact where the other recorded noise.</dd></div>
+          </dl>
+        </div>
+        <p class="leads">So a knower has a position, and the next question is what to call the view from it.</p>
+
+        <div class="step" id="p-haraway">
+          <div class="hd"><span class="num">5</span><h3>Haraway and situated knowledge</h3><span class="yr">week 5</span></div>
+          <p class="q">If every view is from somewhere, is anything still true?</p>
+          <dl class="inner">
+            <div><dt>The target</dt><dd>The <b>god trick</b>, the pretence of seeing from everywhere and nowhere at once. Nagel called it the view from nowhere and meant it well.</dd></div>
+            <div><dt>The claim</dt><dd><b>Situated knowledge</b>: partial is not false. A view from somewhere is still a view of something real, and the work left is building reliable knowledge from many partial views.</dd></div>
+            <div><dt>The objection it exists under</dt><dd><b>Relativism.</b> If truth depends entirely on who is asking, then the coy-female textbook was true for its authors and the criticism of it says nothing, which is the one result the field cannot accept.</dd></div>
+            <div><dt>The term for the harm</dt><dd><b>Epistemic injustice</b>: being denied what you need to make sense of your own experience, or not being taken seriously when you report it.</dd></div>
+          </dl>
+        </div>
+        <p class="leads">Granted that the knower has a position, the question becomes where in a piece of research the position gets in.</p>
+
+        <div class="step" id="p-phases">
+          <div class="hd"><span class="num">6</span><h3>The nine phases and inductive risk</h3><span class="yr">week 6 &middot; ch. 4</span></div>
+          <p class="q">Where exactly does a value enter a piece of research?</p>
+          <dl class="inner">
+            <div><dt>The nine</dt><dd>Choosing the subject, framing the questions, deciding what is relevant, collecting, interpreting, deciding when to stop, concluding, considering alternatives, testing robustness. A person decides at every one and nothing in nature decides for them.</dd></div>
+            <div><dt>Inductive risk</dt><dd>Rudner 1953, revived by Douglas. Deciding you have enough evidence is a judgment about the cost of being wrong, which is a value judgment, so it cannot be kept out of the core.</dd></div>
+            <div><dt>The worked case</dt><dd>The <b>rod and frame test</b>: twenty years of a measured sex difference in field dependence. Fausto-Sterling's objection is that it may measure willingness to keep making demands of a man in a dark room. Controlling for that, the difference disappeared.</dd></div>
+            <div><dt>Two words for objectivity</dt><dd><b>Methodological</b>, where a reliable procedure makes it trustworthy, and <b>agent</b>, where a detached researcher does. Hacking calls objective an <b>elevator word</b>, which does no work of its own and only raises whatever it is attached to.</dd></div>
+          </dl>
+        </div>
+        <p class="leads">If no individual can get out from under her own assumptions, the fix has to be somebody else.</p>
+
+        <div class="step crit" id="p-longino">
+          <div class="hd"><span class="num">7</span><h3>Longino</h3><span class="yr">week 6 and week 7 &middot; the first replacement</span></div>
+          <p class="q">Can you let all values in and still get objectivity out?</p>
+          <dl class="inner">
+            <div><dt>Contextual empiricism</dt><dd>Nothing is evidence by itself. A fact becomes evidence for a hypothesis only through background assumptions connecting them, and those assumptions can be social.</dd></div>
+            <div><dt>The four norms</dt><dd>Public venues for criticism; shared standards critics can appeal to; real uptake, meaning the community actually responds; and <b>tempered equality of intellectual authority</b>, where expertise still counts and gender, race and class do not.</dd></div>
+            <div><dt>The mechanism</dt><dd>You cannot see your own assumptions and you can see somebody else's easily, so objectivity becomes a property of how a community is organised.</dd></div>
+            <div><dt>The names for it</dt><dd>Kourany calls it the <b>social value management ideal</b>, Rolin the <b>value-management model</b>. Values are not removed; they are made explicit and argued about in public.</dd></div>
+          </dl>
+        </div>
+        <p class="leads">Criticism between people needs people who do not share the assumptions, which is an argument for who should be in the room.</p>
+
+        <div class="step crit" id="p-harding">
+          <div class="hd"><span class="num">8</span><h3>Harding and Wylie</h3><span class="yr">week 6 &middot; standpoint theory</span></div>
+          <p class="q">Do some positions give a better view of how a system works?</p>
+          <dl class="inner">
+            <div><dt>The inversion thesis</dt><dd>Those a system acts on are, because of that position, better placed to see the assumptions of the people running it.</dd></div>
+            <div><dt>The guard rail</dt><dd>The advantage is never automatic and never comes from identity alone. A standpoint is <b>achieved</b>, through conscious awareness of the power relations making up the position, where the position itself is merely given. Wylie calls it a purpose specific epistemic stance.</dd></div>
+            <div><dt>Strong objectivity</dt><dd>Harding. Scrutinise every phase, the choice of subject and questions included. Weak objectivity meets the traditional standards and covers only phases 3 to 7.</dd></div>
+            <div><dt>Who holds it</dt><dd>Collins's <b>outsider-within</b>: a marginalised researcher holds the field's framework and the lived experience of the people studied at once, and the mismatch is what she can see.</dd></div>
+          </dl>
+        </div>
+        <p class="leads">Those two answer how we know. The next chapter asks what we fail to know, and whether somebody arranged it.</p>
+
+        <div class="step" id="p-agnotology">
+          <div class="hd"><span class="num">9</span><h3>Agnotology</h3><span class="yr">week 6 &middot; ch. 5</span></div>
+          <p class="q">Is ignorance a gap, or a product?</p>
+          <dl class="inner">
+            <div><dt>The claim</dt><dd>Ignorance is often manufactured, where it looks like something merely left over. Proctor named the study of it in the 1990s.</dd></div>
+            <div><dt>The standard case</dt><dd>Oreskes and Conway on tobacco. An internal memo of 1969 reads <b>doubt is our product</b>, which names the thing being sold: a public that thinks the experts disagree will not support regulation.</dd></div>
+            <div><dt>Tuana's five kinds</dt><dd>What we do not know and do not care to; what we do not know that we do not know; what they do not want us to know; what we do not want to know, which is <b>willful ignorance</b>; and what we cannot know.</dd></div>
+            <div><dt>The five strategies</dt><dd>Neglect, suppression, discrediting, disinformation, selective representation. Mills's <b>white ignorance</b> is a refusal to understand, maintained because the dominant group has an interest in the world looking fair.</dd></div>
+          </dl>
+        </div>
+        <p class="leads">Everything so far is twentieth century. One eighteenth-century case does the same work with a date on it.</p>
+
+        <div class="step" id="p-duchatelet">
+          <div class="hd"><span class="num">10</span><h3>Du Ch&acirc;telet</h3><span class="yr">week 7 &middot; 1706 to 1749</span></div>
+          <p class="q">Can being shut out of a field let you get its central question right?</p>
+          <dl class="inner">
+            <div><dt>The three steps</dt><dd>She noticed that beliefs about women were held without examination; she generalised it into the <b>ethics of belief</b>, a duty to examine what you believe; she applied the duty to the quarrel over hypotheses.</dd></div>
+            <div><dt>Her definition of prejudice</dt><dd>An opinion accepted without examination, because it would be indefensible otherwise.</dd></div>
+            <div><dt>The quarrel</dt><dd>A <b>hypothesis</b> in 1740 meant an unobservable mechanism, such as Descartes's vortices. The experimental camp had banned them, on Newton's <i>hypotheses non fingo</i>, and the dispute had a French answer and an English one.</dd></div>
+            <div><dt>Her four constraints</dt><dd>It must generate experiments; one well-established contrary observation rules it out; its further consequences must come out right; and it can be true in one part and false in another. The second is falsification, two centuries early, and the fourth she turns on the winning side to defend the vortices from wholesale rejection.</dd></div>
+          </dl>
+        </div>
+        <p class="leads">That is standpoint theory with a date on it. Biology supplies the same argument at the scale of a whole field.</p>
+
+        <div class="step" id="p-biology">
+          <div class="hd"><span class="num">11</span><h3>Darwin, Trivers and the baboons</h3><span class="yr">week 7 &middot; Nelson, ch. 20</span></div>
+          <p class="q">What does a century of androcentric biology show about science itself?</p>
+          <dl class="inner">
+            <div><dt>Four faults to look for</dt><dd><b>Androcentrism</b>, <b>gender stereotypes</b>, <b>gendered metaphors</b>, and unexamined <b>background assumptions</b>, the last of which Hempel was arguing about in the 1960s with no feminism in it.</dd></div>
+            <div><dt>Why sexual selection exists</dt><dd>The peacock's train hurts survival and was kept, so natural selection could not account for it. Darwin's patch works by males competing and females choosing, and the picture of eager males and coy females arrived inside the same package. Women, he said, have male qualities to a far lesser degree and only by inheriting them.</dd></div>
+            <div><dt>Trivers 1972</dt><dd><b>Parental investment theory</b>: the sex investing more will be choosier, on gametic dimorphism. The objections are that males contribute more than sperm, that sperm in bulk is not cheap, and that investment, cheap and expensive are economic words settling the question before anybody counts.</dd></div>
+            <div><dt>The baboons</dt><dd>The <b>primate pattern</b> was male dominance, a division of labour by sex and male aggression, read across to humans on the shared savannah. Altmann watched the females and found mothers running the group's dynamics and males constantly handling infants. Nelson refuses to call the first work bad science, which is what makes it evidence about how science works.</dd></div>
+          </dl>
+        </div>
+        <p class="leads">Three fields, one pattern. The last chapter names the places a value gets in, and what replaces the rule that had ruled it out.</p>
+
+        <div class="step crit" id="p-intemann">
+          <div class="hd"><span class="num">12</span><h3>Intemann</h3><span class="yr">week 7 &middot; ch. 15 &middot; the second replacement</span></div>
+          <p class="q">Which values belong in science, and who decides?</p>
+          <dl class="inner">
+            <div><dt>What is being removed</dt><dd>The <b>value-free ideal</b>: non-epistemic values play no part in justification, in what counts as evidence, or in what to accept. Its <b>three jobs</b> were making diversity a question with no scientific stake, turning documented bias into one team's lapse, and making who benefits somebody else's department.</dd></div>
+            <div><dt>The case</dt><dd>Hormone replacement therapy, studied for sixty years by the rules. Three judgments: what counts as a benefit, what counts as an acceptable risk, and how much evidence is enough. Careful people following the rules produced it, so stricter rules cannot be the fix.</dd></div>
+            <div><dt>The five entry points</dt><dd>Framing the problem, 90 per cent of biomedical money on diseases affecting 10 per cent of the world; observing and describing, Martin's passive egg; concepts carrying a value, home birth measured only by mortality; choosing the model, male-only mice; and weighing alternatives, which is Okruhlik, where a conclusion can be unjustified with no single step wrong.</dd></div>
+            <div><dt>The two models</dt><dd><b>Management</b> lets all values compete under Longino's norms. <b>Social justice</b> prioritises some first, since publicly funded science should benefit the worst off, and comes with <b>studying up</b>. Intemann's objection to the first is that it assumes a level field, with private funding, manufactured dissent and unequal schooling against it.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="twice">Who turns up twice</h2>
+      <p>Five names and terms appear in more than one week, in different roles. These are the ones
+        that catch people out, because the same thing is evidence in one chapter and a target in the
+        next.</p>
+      <dl>
+        <div><dt>The value-free ideal<span class="who">weeks 5, 6 and 7</span></dt><dd><b>Week 5</b> names it as the thing the field is set against. <b>Week 6</b> shows it cannot hold, since a person decides at all nine phases. <b>Week 7</b> asks what replaces it, and adds that it was never only inaccurate: it was doing three political jobs.</dd></div>
+        <div><dt>Hrdy<span class="who">twice</span></dt><dd><b>Week 5, as the opening case.</b> The langurs, infanticide, and the coy female as a myth. <b>Week 7, inside Nelson.</b> A polyandrous component is at the core of the breeding systems of most troop-dwelling primates, and her reply on coincidence is the best paragraph in the chapter.</dd></div>
+        <div><dt>Longino<span class="who">twice</span></dt><dd><b>Week 6, as contextual empiricism</b> and the four norms, offered as an account of objectivity. <b>Week 7, as a political proposal</b>, renamed the value-management model, and then criticised for assuming a level field.</dd></div>
+        <div><dt>Significant truths<span class="who">twice</span></dt><dd><b>Week 5</b>, as the reason research is done on heart disease in men: the deaths that registered were those of working men. <b>Week 7</b>, as Kitcher's term, with 90 per cent of biomedical funding going to diseases affecting 10 per cent of the world.</dd></div>
+        <div><dt>Merchants of Doubt<span class="who">twice</span></dt><dd><b>Week 5</b>, as the standard case of agnotology and what a think tank is for. <b>Week 7</b>, as <b>manufactured dissent</b>, which is the same campaign named as the reason the management model cannot assume everybody is arguing in good faith.</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h2 id="glossary">Glossary</h2>
+      <p>102 terms, grouped by the week they come from. Each one is written to make sense read on its own.</p>
+    </section>
+
+    <section class="gl">
+      <h3 id="g-w4">Week 4 &middot; credit, and what constructed means</h3>
+      <dl>
+        <div><dt>stratification<span class="who">Sismondo ch. 4</span></dt><dd>Science is layered, with a small minority producing most of the papers and taking most of the citations. Roughly 10 per cent of authors produce half of all papers, and 80 per cent of citations go to 20 per cent of papers.</dd></div>
+        <div><dt>the Matthew Effect<span class="who">Merton</span></dt><dd>Scientific advantage compounds, so a small early edge grows into a large one. From Matthew 13:12. The edge buys a better mentor, a better department and more visibility, and citation is itself a reward that produces more work.</dd></div>
+        <div><dt>cumulative advantage</dt><dd>The general form of the same idea, and the one Sismondo prefers. Differences too small to call unfair at any single step end up large enough to be undeniable.</dd></div>
+        <div><dt>rational reconstruction</dt><dd>What a paper is, as against a record of what happened: details cleaned up and the order rearranged to make the argument work. Why a citation count measures persuasion and never influence.</dd></div>
+        <div><dt>the pipeline</dt><dd>The standard metaphor for women leaving science, with leaks at every joint. Sismondo accepts it only if intake, blockage and filters are attended to as well as leakage, since in many fields there are few women at the source.</dd></div>
+        <div><dt>getting in, staying in, getting on<span class="who">Delamont</span></dt><dd>The three problems the chapter uses in place of the pipeline.</dd></div>
+        <div><dt>the unofficial PhD programme</dt><dd>The second curriculum beside the official one: study groups, informal mentoring, the conversation in the corridor. Being socially included in it does not guarantee being technically included in it.</dd></div>
+        <div><dt>feminisation and status<span class="who">Rossiter</span></dt><dd>A field's status falls as women enter it and rises as men do. Which is why women entered science most easily through new fields that were then poorly regarded.</dd></div>
+        <div><dt>the three reminders</dt><dd>Whatever else social construction claims, it says science is social, that it is active, and that it does not run straight from nature to ideas about nature.</dd></div>
+        <div><dt>the Berger and Luckmann conditions</dt><dd>What it takes to construct a social thing: knowledge of it shapes behaviour toward it, that knowledge is common, and it is transmitted. Then it cannot be wished away, and so it exists. Money, universities and marriage all qualify.</dd></div>
+        <div><dt>attributional model of discovery<span class="who">Brannigan</span></dt><dd>A discovery is an event recognised afterwards as an origin, and never an event in itself. Mendel discovered his laws in 1866 as a result of what happened in 1900.</dd></div>
+        <div><dt>creating phenomena</dt><dd>The laboratory sense: materials arrive purified and standardised, and new stable objects of study are manufactured. Nature is excluded from the laboratory, and never brought into it.</dd></div>
+        <div><dt>heterogeneous engineering<span class="who">Law</span></dt><dd>Building an artefact and building the environment in which it can work are one job. Neither can be done alone.</dd></div>
+        <div><dt>co-production</dt><dd>Science and social order shaping each other at once. The criteria for good climate science are shaped by policy while the criteria for good policy are shaped by climate science.</dd></div>
+        <div><dt>nominalism</dt><dd>Kinds are human impositions and only individual objects are real. Its opposite here is realism about kinds, and it is one way of cashing out the construction metaphor.</dd></div>
+        <div><dt>neo-Kantian constructivism</dt><dd>The strongest sense: when scientists agree on a claim they literally make it true. Sismondo rejects it, because it needs representation to act at a distance with no causal connection.</dd></div>
+      </dl>
+    </section>
+
+    <section class="gl">
+      <h3 id="g-w5">Week 5 &middot; who knows</h3>
+      <dl>
+        <div><dt>feminism, as they define it<span class="who">Crasnow and Intemann</span></dt><dd>A political movement for ending the arrangement by which societies sort people into two classes with different roles, in a way that reliably gives men more power. They call it minimalist, meaning the smallest version almost every feminist would sign.</dd></div>
+        <div><dt>intersectionality</dt><dd>Identities overlap, and the overlap is not the sum of its parts. What counts as feminine differs by race and by class, so a claim about women in general fits almost nobody exactly.</dd></div>
+        <div><dt>biological essentialism</dt><dd>Some biological fact makes a person a woman and settles what she is like. The authors reject it in one sentence.</dd></div>
+        <div><dt>epistemology</dt><dd>The study of knowledge: what knowing is, how it differs from believing, and what makes one claim better supported than another.</dd></div>
+        <div><dt>philosophy of science</dt><dd>Philosophy with science as its subject: what counts as evidence and explanation, what science is for, and the ethics and policy around it. The two fields share a middle, and that middle is where the objection to feminist work fell.</dd></div>
+        <div><dt>feminist epistemology</dt><dd>The study of knowledge, asked by way of whether who the knower is changes what gets known. The aim is better knowledge production, and the claim is never that women know differently.</dd></div>
+        <div><dt>the coy female</dt><dd>The settled view before the 1970s: males promiscuous, females picky and monogamous. Justified by arithmetic, since a female carries one infant at a time, so extra matings cost her and buy nothing. Hrdy's 1986 paper calls it a myth.</dd></div>
+        <div><dt>infanticide, and why it matters</dt><dd>A male langur taking over a troop kills the previous male's infants, because a mother who stops nursing becomes fertile sooner. It is the main threat to an infant's life, which is what makes mating with several males pay.</dd></div>
+        <div><dt>S knows that p</dt><dd>The standard notation of epistemology, where p is a claim and S is whoever knows it. All the argument goes into conditions on p, which is the complaint.</dd></div>
+        <div><dt>the featureless abstraction<span class="who">Code</span></dt><dd>How philosophers treat the knower, reduced to a variable. Reducing a person to a letter is a decision that their features do not matter, taken before any argument for it.</dd></div>
+        <div><dt>social location</dt><dd>The historical, political and cultural position a knower is in, gender, race, class, sexuality and ability included. Traditionally held to be irrelevant to knowing.</dd></div>
+        <div><dt>significant truths<span class="who">Kitcher</span></dt><dd>Research chases the truths somebody thinks worth having, which is a far smaller set than the true things. Heart disease in men is week 5's case, and 90 per cent of biomedical funding on diseases affecting 10 per cent of the world is week 7's.</dd></div>
+        <div><dt>the god trick<span class="who">Haraway</span></dt><dd>The pretence of seeing from everywhere and nowhere at once. Nagel's view from nowhere is the same thing, and he meant it approvingly.</dd></div>
+        <div><dt>situated knowledge<span class="who">Haraway</span></dt><dd>Knowledge held from a particular position. The claim the book defends is that partial is not false: a view from somewhere is still a view of something real.</dd></div>
+        <div><dt>relativism</dt><dd>What is true depends entirely on who is asking. The objection the field exists under. If it held, the coy-female textbook would be true for its authors and the criticism of it would say nothing.</dd></div>
+        <div><dt>epistemic injustice<span class="who">Fricker</span></dt><dd>A wrong done to somebody as a knower. Being denied what you need to make sense of your own experience, or not being taken seriously when you report it.</dd></div>
+      </dl>
+    </section>
+
+    <section class="gl">
+      <h3 id="g-w6a">Week 6 &middot; how do we know</h3>
+      <dl>
+        <div><dt>the value-free ideal, VFI</dt><dd>Social, moral and political values play no part in the core of science: what counts as evidence, which theory it supports, and what to accept. Douglas calls that core the heart of scientific reasoning. Every position from week 5 on rejects it, and almost none give up objectivity.</dd></div>
+        <div><dt>methodological objectivity</dt><dd>Knowledge comes from reliable methods anyone could run to the same answer. The procedure is what makes it trustworthy.</dd></div>
+        <div><dt>agent objectivity</dt><dd>The researcher is detached, with no stake and no values in play. The person is what makes it trustworthy.</dd></div>
+        <div><dt>the nine phases</dt><dd>Choosing the subject, framing the questions, deciding what is relevant, collecting, interpreting, deciding when to stop, concluding, considering alternatives, testing robustness. They loop and feed each other, and a person decides at every one.</dd></div>
+        <div><dt>inductive risk<span class="who">Rudner 1953, Douglas</span></dt><dd>Deciding you have enough evidence is a judgment about the cost of being wrong. Which makes it a value judgment, inside the very part the VFI was defending.</dd></div>
+        <div><dt>confounding variable</dt><dd>A factor other than the one being studied that moves with what is measured, so it can mask or imitate a real effect. Naming one is what lets you control for it. The rod and frame test is the case.</dd></div>
+        <div><dt>spontaneous feminist empiricism<span class="who">Harding's name for it</span></dt><dd>The standard methods are fine and bias is a failure of execution. Keeps both traditional kinds of objectivity.</dd></div>
+        <div><dt>contextual empiricism<span class="who">Longino</span></dt><dd>Nothing is evidence by itself: a fact becomes evidence for a hypothesis only through background assumptions connecting them. Those assumptions can be social, which is how a value reaches the core without anybody breaking a rule.</dd></div>
+        <div><dt>transformative criticism<span class="who">Longino</span></dt><dd>The four norms: public venues for criticism, real uptake, public standards, and tempered equality of intellectual authority.</dd></div>
+        <div><dt>tempered equality of intellectual authority<span class="who">Longino</span></dt><dd>Take seriously anyone with the relevant expertise, and dismiss nobody for gender, race or class. Tempered means expertise still counts.</dd></div>
+        <div><dt>the social value management ideal<span class="who">Kourany, for Longino</span></dt><dd>Values are not removed from science; they are made explicit and argued about in public. Rolin's name for the same arrangement is the value-management model.</dd></div>
+        <div><dt>the inversion thesis</dt><dd>Those who are subordinated are, because of that position, better placed to see the assumptions of researchers in dominant positions. The engine of standpoint theory.</dd></div>
+        <div><dt>standpoint theory<span class="who">Harding, Wylie</span></dt><dd>Some social positions give a better view of how a system works, usually the positions the system acts on, and this can be used deliberately. The position is given and the standpoint is achieved.</dd></div>
+        <div><dt>epistemic advantage</dt><dd>What standpoint claims for marginalised knowers. Never automatic and never from identity alone: it requires conscious awareness of the power relations making up that position.</dd></div>
+        <div><dt>strong objectivity<span class="who">Harding</span></dt><dd>Scrutinising every phase, including whether the subject and the questions suit the goals of the research. Weak objectivity is meeting the traditional standards of evidence, which covers phases 3 to 7.</dd></div>
+        <div><dt>outsider-within<span class="who">Collins</span></dt><dd>A marginalised researcher holds the field's framework and the lived experience of the people studied at once. The mismatch between the two is what she can see. Double consciousness is the name for holding both.</dd></div>
+        <div><dt>elevator word<span class="who">Hacking</span></dt><dd>A word that does no work of its own and only raises the standing of whatever it is attached to. His charge against objective.</dd></div>
+        <div><dt>epistemic virtues<span class="who">Wylie</span></dt><dd>What makes a claim good as knowledge: empirical adequacy, inferential robustness, explanatory power, internal coherence, consistency with established knowledge. Her point is that you cannot maximise them all at once, so a choice between them is unavoidable.</dd></div>
+        <div><dt>underdetermination</dt><dd>The evidence never picks out one theory on its own, because several fit the same data. The gap feminist empiricism says values fill.</dd></div>
+        <div><dt>feminist radical empiricism<span class="who">Nelson, Clough, Anderson</span></dt><dd>Values are themselves empirical, so evidence bears on them and they can serve as evidence. Behind it is Quine's web of belief. A value judgment usually has descriptive claims packed inside it, and those can be checked.</dd></div>
+        <div><dt>the bias paradox</dt><dd>Feminists reject research for carrying values while endorsing feminist values. The escape: they never claimed values are bad as such, and the complaint is that the sexist ones went unexamined.</dd></div>
+      </dl>
+    </section>
+
+    <section class="gl">
+      <h3 id="g-w6b">Week 6 &middot; what we do not know</h3>
+      <dl>
+        <div><dt>agnotology<span class="who">Proctor, 1990s</span></dt><dd>The study of ignorance: how it is produced and maintained. Its claim is that ignorance is often made, where it looks like something merely left over. The feminist line is called epistemologies of ignorance.</dd></div>
+        <div><dt>think tank</dt><dd>An organisation employing researchers to publish reports and policy arguments, funded by whoever chose to fund it. No students and no requirement to be peer reviewed, and the output looks like scholarship, which is what makes it the vehicle for the uncertainty strategy.</dd></div>
+        <div><dt>doubt is our product<span class="who">tobacco memo, 1969</span></dt><dd>The four words Oreskes and Conway took for the title of Merchants of Doubt. The industry could not show smoking was safe, so it sold the appearance of an unsettled science, since a public that thinks the experts disagree will not support regulation.</dd></div>
+        <div><dt>Tuana's five kinds</dt><dd>What we do not know and do not care to; what we do not know that we do not know; what they do not want us to know; what we do not want to know; what we cannot know.</dd></div>
+        <div><dt>willful ignorance</dt><dd>The fourth kind: active strategies to avoid knowing, neglecting the evidence included. Distinct from self-deception, which is convincing yourself of something you want to be true.</dd></div>
+        <div><dt>white ignorance<span class="who">Mills</span></dt><dd>A refusal to understand the conditions non-white people live under. Maintained because the dominant group has an interest in the world looking fair. It is never a gap.</dd></div>
+        <div><dt>loving ignorance<span class="who">Lugones, Ortega</span></dt><dd>Accepting that some experience cannot be fully shared, while refusing to ignore or stereotype the people whose it is. Reading about it is not enough and produces its own arrogance.</dd></div>
+        <div><dt>the five strategies</dt><dd>How ignorance gets made: neglect, suppression, discrediting, disinformation, selective representation.</dd></div>
+        <div><dt>the scientification of knowledge</dt><dd>Only the products of Western science count as knowledge. How Indigenous and experiential knowing gets discredited as folklore.</dd></div>
+        <div><dt>epistemic bubble<span class="who">Nguyen</span></dt><dd>A position where access to counter-evidence is limited or discouraged. Built out of cognitive bias, trusted networks and recommendation algorithms.</dd></div>
+      </dl>
+    </section>
+
+    <section class="gl">
+      <h3 id="g-w7a">Week 7 &middot; Du Ch&acirc;telet</h3>
+      <dl>
+        <div><dt>the ethics of belief<span class="who">Clifford named it in 1877</span></dt><dd>Believing is something you do, so it can be done responsibly or not. Du Chatelet was practising it from the 1730s. Descartes aims his version at the Scholastics, Hume at religious authority, and she at prejudice about women and at national partisanship in science.</dd></div>
+        <div><dt>prejudice<span class="who">Du Ch&acirc;telet</span></dt><dd>An opinion accepted without examination, because it would be indefensible otherwise. The second clause is the one with teeth: the lack of examination is a result and never an accident.</dd></div>
+        <div><dt>Scholastics</dt><dd>The medieval university philosophers, who settled questions by reasoning from Aristotle and from established authority. Their explanations name a power and stop, as in opium puts you to sleep because it has a sleep-making virtue.</dd></div>
+        <div><dt>hypothesis, in 1740</dt><dd>An unobservable mechanism proposed to account for what you can see. Not the modern sense of a guess you go and test. The case everybody argued about was Descartes's vortices.</dd></div>
+        <div><dt>vortices<span class="who">Descartes</span></dt><dd>Space is packed with invisible matter turning in whirlpools, which carry the planets round. Nobody can see one, which is what made it the standard example of a hypothesis in the 1740 sense.</dd></div>
+        <div><dt>speculative and experimental natural philosophy</dt><dd>The two camps of early modern science, one reasoning from principles about how things must be and the other building from experiment. By the 1690s the experimental side had hardened into opposition to hypotheses altogether, on Newton's hypotheses non fingo, which is the position she refused.</dd></div>
+        <div><dt>her four constraints<span class="who">Du Ch&acirc;telet</span></dt><dd>A hypothesis must generate experiments; one well-established contrary observation rules it out; its further consequences must come out right; and it can be true in one part and false in another. The second is falsification two centuries before Popper. The fourth she turns on the winning side, to stop the wholesale rejection of the vortices.</dd></div>
+        <div><dt>a priori and a posteriori</dt><dd>Knowable without checking the world, and knowable only by checking it. Every bachelor is unmarried is a priori. The Earth is flattened at the poles is a posteriori, since it took the 1736 expedition to Lapland to settle it.</dd></div>
+        <div><dt>self-sufficiency of the mind<span class="who">Du Ch&acirc;telet</span></dt><dd>Thoughts that belong to you, free of national partisanship and anybody else's authority. What she tells her son to cultivate, and what the ethics of belief requires.</dd></div>
+      </dl>
+    </section>
+
+    <section class="gl">
+      <h3 id="g-w7b">Week 7 &middot; biology</h3>
+      <dl>
+        <div><dt>androcentrism<span class="who">Nelson</span></dt><dd>Research that takes what males do as the main thing worth studying and does not properly attend to what females do.</dd></div>
+        <div><dt>gender stereotype<span class="who">Nelson</span></dt><dd>A generalisation attributing a characteristic to all members of a group when it is untrue of many or most. Her case: females tied to reproduction, which then looks natural and so not in need of study.</dd></div>
+        <div><dt>gendered metaphor<span class="who">Nelson</span></dt><dd>A metaphor taken literally, so that it starts doing argumentative work. Investment, cheap and expensive in parental investment theory. Metaphors are fine while everybody remembers they are metaphors.</dd></div>
+        <div><dt>background assumptions<span class="who">Hempel, 1960s</span></dt><dd>Unexamined assumptions can lead good reasoning to unwarranted conclusions. The fourth of Nelson's faults, and the one that is not feminist in origin, which is the reply to anybody calling the critique political before it is epistemic.</dd></div>
+        <div><dt>sex/gender<span class="who">Nelson</span></dt><dd>The compound she uses for human cases, because neither is stable or unaffected by the other. Bodies, brains included, change in response to environment and experience, so the effects cannot be disentangled.</dd></div>
+        <div><dt>sexual selection<span class="who">Darwin, 1871</span></dt><dd>The advantage certain individuals have over others of the same sex in exclusive relation to reproduction. Built to explain traits that hurt survival, such as the peacock's train. Two processes: males compete for access, and females choose.</dd></div>
+        <div><dt>parental investment theory<span class="who">Trivers, 1972</span></dt><dd>The sex that invests more in offspring will be the choosier one. Built on gametic dimorphism, the difference in size and number between sperm and eggs. The slogan is sperm is cheap and eggs are expensive.</dd></div>
+        <div><dt>the primate pattern<span class="who">DeVore, Washburn</span></dt><dd>Male dominance, a division of labour by sex and male aggression, taken as typical of primates. Read across to humans because early humans were thought to have evolved in the same savannah conditions.</dd></div>
+        <div><dt>micro-practices<span class="who">Altmann</span></dt><dd>The business of the female baboons, which she argued drives the group's social dynamics. Her focal animal sampling is what made them visible: pick one animal, watch for a fixed period, record everything.</dd></div>
+        <div><dt>polyandrous<span class="who">Hrdy</span></dt><dd>Of females who mate with more than one male. Her finding is that this is at the core of the breeding systems of most troop-dwelling primates.</dd></div>
+      </dl>
+    </section>
+
+    <section class="gl">
+      <h3 id="g-w7c">Week 7 &middot; values in science</h3>
+      <dl>
+        <div><dt>non-epistemic values</dt><dd>Moral, political, social and economic values, held to be distinct from the aims of knowing. The VFI is about keeping these out, and it grants that valuing prediction or empirical adequacy is part of the enterprise.</dd></div>
+        <div><dt>the three jobs the VFI did<span class="who">Intemann</span></dt><dd>It made diversity a question with no scientific stake, turned documented bias into isolated bad science, and made who benefits somebody else's department. Her reason feminists wanted it removed, where calling it inaccurate would have done for anybody else.</dd></div>
+        <div><dt>the five entry points<span class="who">Intemann</span></dt><dd>Framing the problem, observing and describing, value-laden concepts and risk, choosing models, interpreting data and weighing alternatives. Week 6 cut the same chain into nine. The third has no equivalent there, because the value is inside the concept before any data exists.</dd></div>
+        <div><dt>theory-ladenness</dt><dd>Observation is shaped by background assumptions, and those assumptions can be social. Martin on the passive egg and the burrowing sperm, where the language stayed gendered after the biology was corrected.</dd></div>
+        <div><dt>the HRT case<span class="who">Intemann</span></dt><dd>Sixty years of hormone replacement therapy, with the basic facts wrong and nobody breaking a rule. Three judgments: what counts as a benefit, what counts as an acceptable risk, and how much evidence is enough. So stricter rules cannot be the fix.</dd></div>
+        <div><dt>Okruhlik's argument</dt><dd>Justification is comparative, so whatever shapes which alternatives occur to you shapes how well supported your conclusion is. A conclusion can be unjustified with no single step wrong, which is the rod and frame test from the other side.</dd></div>
+        <div><dt>the value-management model<span class="who">Rolin, from Longino</span></dt><dd>Any values may enter, and a sufficiently diverse and critical community catches the damaging ones. Objectivity is a property of how the community is run. Intemann's objection is that it assumes a level field.</dd></div>
+        <div><dt>manufactured dissent</dt><dd>Privately funded researchers raising objections in order to stall policy, confuse the public and divert other scientists' time. The Merchants of Doubt strategy, named as the obstacle to the management model.</dd></div>
+        <div><dt>the social justice model</dt><dd>Publicly funded science should aim at benefiting everyone and especially the worst off. It prioritises some values before the argument starts, where management lets all values compete.</dd></div>
+        <div><dt>studying up</dt><dd>Studying from the margins out: frame the problem with the affected group, identify everyone affected, and ask how power contributed to it. Its reason: privilege is easier to identify by those who do not have it.</dd></div>
+        <div><dt>the deficit model<span class="who">Giordano</span></dt><dd>The public has a hole where knowledge should be, and filling it will produce support for science. What science studies has spent decades pushing against, and where calls for democratic science come from.</dd></div>
+        <div><dt>appreciation in place of understanding<span class="who">Giordano</span></dt><dd>Public understanding of science has mostly meant getting the public to like science and trust scientists. Understanding would mean knowing enough to judge a piece of research, judging against it included. A programme counting an informed objector as a failure was measuring appreciation.</dd></div>
+        <div><dt>medical apartheid<span class="who">Washington</span></dt><dd>Some women, primarily Black women, have been used for the benefit of other women's health. The separation is necessary to the arrangement, with nothing accidental in it. Giordano's reason women cannot be treated as one group.</dd></div>
+      </dl>
+    </section>
+
+    <section class="gl">
+      <h3 id="g-cases">The named cases, and who ran them</h3>
+      <dl>
+        <div><dt>the rod and frame test<span class="who">Witkin and Asch, 1948</span></dt><dd>A glowing rod inside a tilted glowing frame in a dark room, with the subject asked to say when the rod is upright. Built to tell apart people who go by the visual field and people who go by their own body. Twenty years of a measured sex difference, which disappeared once the variables Fausto-Sterling named were controlled for.</dd></div>
+        <div><dt>Brines, 1994</dt><dd>Men did less housework when their female partners earned more, which is the opposite of what the bargaining account predicts. Treating marriage as an arena for gender performance, and not merely for economic bargaining, is what makes the anomaly relevant.</dd></div>
+        <div><dt>Crichton-Browne, 1912</dt><dd>Differences in blood flow were claimed to give each sex a different set of mental strengths. Women got speed and feeling, men originality and judgment, and the division maps exactly onto what the society already believed.</dd></div>
+        <div><dt>Cole and Cole</dt><dd>Funding and citations concentrate on an elite, and the same statistic supports two opposite policies. Either the elite are simply better, so concentrating money is efficient, or the concentration is what produces them.</dd></div>
+        <div><dt>Knorr Cetina</dt><dd>Nature is not to be found in the laboratory. Materials arrive purified and standardised and the objects studied are manufactured there, which is the creating phenomena sense of construction.</dd></div>
+        <div><dt>the Vienna Circle</dt><dd>The logical positivists, who held that only what can be observed and measured counts as knowledge. Building theories on top of data is their own claim, which is why one sense of socially constructed turns out to be theirs.</dd></div>
+        <div><dt>The Racial Contract<span class="who">Mills, 1997</span></dt><dd>The book behind white ignorance. An agreement about who counts, maintained by not knowing the conditions it produces.</dd></div>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav.rail a'));
+  var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function mark(){
+    var best=0;
+    heads.forEach(function(h,i){ if(h && h.getBoundingClientRect().top<=110) best=i; });
+    links.forEach(function(a,i){ a.classList.toggle('on', i===best); });
+  }
+  window.addEventListener('scroll',mark,{passive:true}); mark();
+})();
+</script>
+</html>
