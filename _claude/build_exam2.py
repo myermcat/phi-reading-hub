@@ -52,6 +52,13 @@ MODEL_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
              'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
              '<path d="M4 4h16v12H5.2L4 17.5z"/></svg>')
 
+import hashlib, json
+
+def qkey(topic):
+    """Stable per-question key: the topic line, hashed. Survives a stem rewrite,
+    an insertion anywhere in the set, and a reordering."""
+    return hashlib.sha1(topic.encode("utf-8")).hexdigest()[:8]
+
 def render(items, parts):
     out, n, seen = [], 0, set()
     for part, kind, topic, stem, opts, a, hint, src in items:
@@ -69,14 +76,15 @@ def render(items, parts):
                 '</button><p class="why">%s</p></li>' % (LETTERS[k], t, w)
                 for k, (t, w) in enumerate(opts))
             out.append(
-                '<li class="q" id="q%d" data-part="%s" data-a="%d">%s'
+                '<li class="q" id="q%d" data-k="%s" data-part="%s" data-a="%d">%s'
                 '<p class="stem"><span class="n">%d</span> %s</p><ol class="opts">%s</ol>'
                 '<div class="tools"><button type="button" class="tool t-hint">%sHint</button></div>'
                 '<div class="panel hint">%s</div><div class="verdict"></div></li>'
-                % (n, part, a, topline, n, stem, o, HINT_SVG, hint_block(topic, stem, opts, hint)))
+                % (n, qkey(topic), part, a, topline, n, stem, o, HINT_SVG,
+                   hint_block(topic, stem, opts, hint)))
         else:
             out.append(
-                '<li class="q sa" id="q%d" data-part="%s">%s'
+                '<li class="q sa" id="q%d" data-k="%s" data-part="%s">%s'
                 '<p class="stem"><span class="n">%d</span> %s</p>'
                 '<p class="write">Write your answer out before you open anything. '
                 'Reading a model answer you have not attempted teaches almost nothing.</p>'
@@ -86,7 +94,7 @@ def render(items, parts):
                 '<div class="mark"><span class="q2">Compare it with yours.</span>'
                 '<button type="button" class="mk" data-v="1">I had the core of it</button>'
                 '<button type="button" class="mk" data-v="0">I missed things</button></div></li>'
-                % (n, part, topline, n, stem, HINT_SVG, MODEL_SVG,
+                % (n, qkey(topic), part, topline, n, stem, HINT_SVG, MODEL_SVG,
                    hint_block(topic, stem, None, hint), opts))
     return "".join(out)
 
@@ -236,18 +244,36 @@ CSS = """
   @media (max-width:560px){.shell{padding:24px 15px 70px}li.q{padding:17px 15px 14px}.pb{padding:13px 15px}}
 """
 
-JS = """
+JS = r"""
 (function(){
-  var KEY='__KEY__', L='ABCD';
+  var KEY='__KEY__', L='ABCD', OLD=__OLDKEYS__;
   var qs=[].slice.call(document.querySelectorAll('li.q'));
   var state={};
   try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+  // Answers used to be stored against a question's position in the list, so inserting
+  // one anywhere moved every answer after it onto the wrong question. They are stored
+  // against the question itself now. OLD is the previous order, so an existing store
+  // gets carried across once; an answer whose question is gone is dropped.
+  (function migrate(){
+    var num=false, k;
+    for(k in state){ if(/^\d+$/.test(k)) num=true; }
+    if(!num) return;
+    var out={};
+    for(k in state){
+      if(!/^\d+$/.test(k)) { out[k]=state[k]; continue; }
+      var id=OLD[+k];
+      if(id!=null && state[k]!=null) out[id]=state[k];
+    }
+    state=out;
+    try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+  })();
+  function kof(q){return q.dataset.k;}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
-  function answered(){var n=0;qs.forEach(function(q,i){if(state[i]!=null)n++;});return n;}
-  function correct(){var n=0;qs.forEach(function(q,i){
-    if(state[i]==null)return;
-    if(q.classList.contains('sa')){ if(state[i]===1)n++; }
-    else if(state[i]===+q.dataset.a)n++; });return n;}
+  function answered(){var n=0;qs.forEach(function(q){if(state[kof(q)]!=null)n++;});return n;}
+  function correct(){var n=0;qs.forEach(function(q){var v=state[kof(q)];
+    if(v==null)return;
+    if(q.classList.contains('sa')){ if(v===1)n++; }
+    else if(v===+q.dataset.a)n++; });return n;}
 
   var cells=[];
   (function rail(){
@@ -268,7 +294,7 @@ JS = """
   })();
   function paintRail(){
     cells.forEach(function(a,i){
-      var q=qs[i], v=state[i], right;
+      var q=qs[i], v=state[kof(q)], right;
       if(v==null){a.classList.remove('ok','no');return;}
       right = q.classList.contains('sa') ? v===1 : v===+q.dataset.a;
       a.classList.toggle('ok',right); a.classList.toggle('no',!right);
@@ -282,7 +308,7 @@ JS = """
     paintRail();
   }
   function verdict(q,i){
-    var p=state[i], a=+q.dataset.a, v=q.querySelector('.verdict');
+    var p=state[kof(q)], a=+q.dataset.a, v=q.querySelector('.verdict');
     var whys=[].slice.call(q.querySelectorAll('p.why')).map(function(w){return w.innerHTML;});
     if(p==null){v.innerHTML='';return;}
     var h='';
@@ -293,7 +319,7 @@ JS = """
     v.innerHTML=h;
   }
   function paint(q,i){
-    var v=state[i];
+    var v=state[kof(q)];
     if(q.classList.contains('sa')){
       q.classList.toggle('ok',v===1); q.classList.toggle('no',v===0);
       return;
@@ -311,11 +337,11 @@ JS = """
   qs.forEach(function(q,i){
     q.querySelectorAll('button.opt').forEach(function(b,k){
       b.addEventListener('click',function(){
-        if(state[i]!=null)return; state[i]=k+1; save(); paint(q,i); tick();
+        if(state[kof(q)]!=null)return; state[kof(q)]=k+1; save(); paint(q,i); tick();
       });
     });
     q.querySelectorAll('button.mk').forEach(function(b){
-      b.addEventListener('click',function(){ state[i]=+b.dataset.v; save(); paint(q,i); tick(); });
+      b.addEventListener('click',function(){ state[kof(q)]=+b.dataset.v; save(); paint(q,i); tick(); });
     });
     var h=q.querySelector('.hint'), m=q.querySelector('.model');
     var hb=q.querySelector('.t-hint');
@@ -339,7 +365,7 @@ JS = """
     document.getElementById('resnote').textContent=msg;
     var j=document.getElementById('jump'); j.innerHTML='';
     qs.forEach(function(q,i){
-      var v=state[i], right = q.classList.contains('sa') ? v===1 : v===+q.dataset.a;
+      var v=state[kof(q)], right = q.classList.contains('sa') ? v===1 : v===+q.dataset.a;
       if(right)return;
       var a=document.createElement('a'); a.href='#'+q.id; a.textContent='Q'+(i+1); j.appendChild(a);
     });
@@ -405,9 +431,11 @@ PAGE = """<!doctype html>
 </html>
 """
 
-def build(items, parts, out, title, crumb, eyebrow, h1, stand, when, key):
-    body = render(balance(items, key), parts)
-    page = (PAGE.replace("__CSS__", CSS).replace("__JS__", JS.replace("__KEY__", key))
+def build(items, parts, out, title, crumb, eyebrow, h1, stand, when, key, old_topics=None):
+    ordered = balance(items, key)
+    body = render(ordered, parts)
+    old = [qkey(t) for t in (old_topics if old_topics is not None else [i[2] for i in ordered])]
+    page = (PAGE.replace("__CSS__", CSS).replace("__JS__", JS.replace("__KEY__", key).replace("__OLDKEYS__", json.dumps(old)))
                 .replace("__TITLE__", title).replace("__CRUMB__", crumb)
                 .replace("__EYEBROW__", eyebrow).replace("__H1__", h1)
                 .replace("__STAND__", stand).replace("__WHEN__", when).replace("__BODY__", body))
