@@ -121,6 +121,8 @@ def build():
 
     for gid, title, rows in GROUPS:
         rows = [r for r in rows if r[0] not in DROP]
+        rows = sorted(rows, key=lambda r: re.sub(r'&[a-z]+;','',re.sub(r'<[^>]+>','',r[0])).lower()
+                      .removeprefix('the ').removeprefix('a ').removeprefix('her '))
         if not rows: continue
         hp = para(doc, space_before=3, space_after=2, with_next=True); shade(hp, "1A6450")
         runs(hp, " " + title, P2 + 1.4, RGBColor(0xFF, 0xFF, 0xFF), base_bold=True)

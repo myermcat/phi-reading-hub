@@ -20,33 +20,62 @@ def nav():
     for i,(pid,name) in enumerate(PEOPLE,1):
         out.append('    <a class="sub" href="#%s"><i>%d</i>%s</a>'%(pid,i,name))
     out.append('    <a href="#twice">Who turns up twice</a>')
+    out.append('    <a href="#index">Every term, A to Z</a>')
     out.append('    <a href="#glossary">Glossary</a>')
     for gid,title,_ in GROUPS:
         out.append('    <a class="sub" href="#%s"><i></i>%s</a>'%(gid,title))
     out.append('  </nav>')
     return "\n".join(out)+"\n"
 
+def sortkey(term):
+    s = re.sub(r"<[^>]+>", "", term).lower()
+    s = re.sub(r"&[a-z]+;", "", s)
+    for lead in ("the ", "a ", "an ", "her "):
+        if s.startswith(lead): s = s[len(lead):]
+    return s
+
+def slug(term):
+    s = re.sub(r"<[^>]+>", "", term).lower()
+    s = re.sub(r"&[a-z]+;", "", s)
+    return "t-" + re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+def index(all_rows):
+    """Every term in one alphabetical run, so a term is found without knowing its week."""
+    items = sorted(all_rows, key=lambda r: sortkey(r[0]))
+    out = ['    <section>', '      <h2 id="index">Every term, A to Z</h2>',
+           '      <p>The glossary below is grouped by week. This is the same %d terms in one '
+           'alphabetical run, for finding one in the room.</p>' % len(items),
+           '      <p class="az">']
+    out.append("        " + " &middot;\n        ".join(
+        '<a href="#%s">%s</a>' % (slug(term), re.sub(r"<[^>]+>", "", term)) for term, _, _, _ in items))
+    out += ['      </p>', '    </section>', '']
+    return "\n".join(out)
+
 def glossary():
     n=sum(len(g[2]) for g in GROUPS)
     out=['    <section>','      <h2 id="glossary">Glossary</h2>',
-         '      <p>%d terms, grouped by the week they come from. Each one is written to make sense '
-         'read on its own.</p>'%n,'    </section>','']
+         '      <p>%d terms, grouped by the week they come from and alphabetical inside each week. '
+         'Each one is written to make sense read on its own.</p>'%n,'    </section>','']
     for gid,title,rows in GROUPS:
         out.append('    <section class="gl">')
         out.append('      <h3 id="%s">%s</h3>'%(gid,title))
         out.append('      <dl>')
-        for term,who,short,extra in rows:
+        for term,who,short,extra in sorted(rows, key=lambda r: sortkey(r[0])):
             w='<span class="who">%s</span>'%who if who else ''
             body=short[0].upper()+short[1:]+'.'
             if extra: body+=' '+extra
-            out.append('        <div><dt>%s%s</dt><dd>%s</dd></div>'%(term,w,body))
+            out.append('        <div><dt id="%s">%s%s</dt><dd>%s</dd></div>'%(slug(term),term,w,body))
         out.append('      </dl>'); out.append('    </section>'); out.append('')
     return "\n".join(out)
 
 def read(n): return open(os.path.join(HERE,n),encoding='utf-8').read()
 
 if __name__=="__main__":
-    head=read('_cheat_head.html').replace('PHI2394 Exam 1 Cheat Sheet','PHI2394 Exam 2 Cheat Sheet')\
+    head=read('_cheat_head.html').replace('</style>',
+      '  .az{font-size:14.5px;line-height:2.05;color:var(--muted)}\n'
+      '  .az a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}\n'
+      '  .az a:hover{color:var(--accent);border-color:var(--accent)}\n'
+      '  dl dt[id]{scroll-margin-top:96px}\n</style>', 1).replace('PHI2394 Exam 1 Cheat Sheet','PHI2394 Exam 2 Cheat Sheet')\
                                  .replace('<a href="./">Exam 1 practice</a>','<a href="./">Exam 2 practice</a>')
     mid=read('_cheat_mid.html').replace('  </nav>','',1)
     mid=re.sub(r'<div class="eyebrow">.*?</div>',
@@ -63,7 +92,8 @@ if __name__=="__main__":
                'other, and <a href="PHI2394%20exam%202%20cheat%20sheet.docx">the Word version</a> is '
                'beside it. Thirty-two glossary entries keep their example on the printed sheet and the '
                'rest are cut to the definition, which is what two sides hold.</p>',mid,flags=re.S)
-    page=head+nav()+mid+read('_map2_section.html')+glossary()+read('_cheat_tail.html')
+    allrows=[r for _,_,rows in GROUPS for r in rows]
+    page=head+nav()+mid+read('_map2_section.html')+index(allrows)+glossary()+read('_cheat_tail.html')
     p=os.path.join(REPO,'exam-2','cheat-sheet.html')
     open(p,'w',encoding='utf-8').write(page)
     print('built exam-2/cheat-sheet.html,',sum(len(g[2]) for g in GROUPS),'terms,',len(page),'bytes')
