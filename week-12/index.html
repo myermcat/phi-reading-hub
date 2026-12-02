@@ -1,0 +1,2285 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHI2394 Week 12 Reading Guide</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='10'%20fill='%232E8E74'/%3E%3Cellipse%20cx='32'%20cy='33'%20rx='16'%20ry='19'%20fill='none'%20stroke='%23fff'%20stroke-width='11'/%3E%3Crect%20x='26.5'%20y='2'%20width='11'%20height='60'%20rx='5.5'%20fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --paper:      #EDEFEC;
+    --surface:    #F6F7F4;
+    --sunk:       #E3E6E1;
+    --ink:        #191D1A;
+    --ink-soft:   #414944;
+    --muted:      #6E766F;
+    --rule:       #D2D8D1;
+    --rule-soft:  #E1E5DF;
+    --close:      #1F6B57;
+    --close-wash: #CFE3DA;
+    --skim:       #8E6318;
+    --skim-wash:  #ECDDC2;
+    --skip:       #7E867F;
+    --skip-wash:  #D9DDD8;
+    --accent:     #1F6B57;
+    --curious:    #6B4372;
+    --curious-bg: #F2EEF3;
+    --lead:       #2E574A;
+    --c-y:        #8A6A0B;
+    --c-p:        #AE2F73;
+    --ghost:      #DADFD9;
+
+    --hl-y:     rgba(255,206,0,.42);
+    --hl-p:     rgba(255,92,168,.34);
+    --hl-n:     rgba(31,107,87,.10);
+    --hl-n-act: rgba(31,107,87,.22);
+    --ul-y:     rgba(196,152,0,.55);
+    --ul-p:     rgba(208,62,130,.48);
+    --ul-g:     rgba(58,98,84,.46);
+    --gl-line:  rgba(110,118,111,.42);
+
+    --navpad: 0px;
+
+    --display: "Newsreader", Georgia, "Times New Roman", serif;
+    --body:    "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+    --lh: 1.6; --measure: 62ch; --figw: 82ch; --pgap: 20px;
+
+    --mono:    "IBM Plex Mono", "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #191E1B; --surface: #232924; --sunk: #141916;
+      --ink: #D3DAD4; --ink-soft: #A9B2AB; --muted: #848D86;
+      --rule: #333A35; --rule-soft: #2A302C;
+      --close: #64BFA1; --close-wash: #24463A;
+      --skim: #D9A957; --skim-wash: #413725;
+      --skip: #79827B; --skip-wash: #2D332F;
+      --accent: #64BFA1;
+      --curious: #C4A0CB; --curious-bg: #272029;
+      --lead: #93C2B2;
+      --c-y: #E3BE57;
+      --c-p: #FF97C6;
+      --ghost: #2C332E;
+      --hl-y: rgba(255,206,0,.24); --hl-p: rgba(255,92,168,.24);
+      --hl-n: rgba(100,191,161,.12); --hl-n-act: rgba(100,191,161,.22);
+      --ul-y: rgba(217,169,87,.48); --ul-p: rgba(255,151,198,.38);
+      --ul-g: rgba(126,172,154,.42); --gl-line: rgba(132,141,134,.45); --lh: 1.76; --measure: 58ch; --figw: 80ch; --pgap: 25px;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #191E1B; --surface: #232924; --sunk: #141916;
+    --ink: #D3DAD4; --ink-soft: #A9B2AB; --muted: #848D86;
+    --rule: #333A35; --rule-soft: #2A302C;
+    --close: #64BFA1; --close-wash: #24463A;
+    --skim: #D9A957; --skim-wash: #413725;
+    --skip: #79827B; --skip-wash: #2D332F;
+    --accent: #64BFA1;
+    --curious: #C4A0CB; --curious-bg: #272029;
+    --lead: #93C2B2;
+    --c-y: #E3BE57;
+    --c-p: #FF97C6;
+    --ghost: #2C332E;
+      --hl-y: rgba(255,206,0,.24); --hl-p: rgba(255,92,168,.24);
+      --hl-n: rgba(100,191,161,.12); --hl-n-act: rgba(100,191,161,.22);
+      --ul-y: rgba(217,169,87,.48); --ul-p: rgba(255,151,198,.38);
+    --ul-g: rgba(126,172,154,.42); --gl-line: rgba(132,141,134,.45); --lh: 1.76; --measure: 58ch; --figw: 80ch; --pgap: 25px;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--paper); color: var(--ink); font-family: var(--body);
+    font-size: 17.5px; line-height: var(--lh); -webkit-font-smoothing: antialiased;
+    padding-bottom: 47px;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 26px 90px; display: flex; flex-direction: column; gap: 48px; }
+  .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); }
+  h1 {
+    font-family: var(--display); font-weight: 600; font-size: clamp(34px, 5.6vw, 50px);
+    line-height: 1.06; letter-spacing: -0.015em; margin: 10px 0 0; text-wrap: balance;
+  }
+  .standfirst {
+    font-family: var(--display); font-size: clamp(18px, 2.4vw, 21.5px); line-height: 1.5;
+    color: var(--ink-soft); max-width: 62ch; margin: 14px 0 0;
+  }
+  p { margin: 0; max-width: var(--measure); }
+  .lede { color: var(--ink-soft); }
+
+  .strip-block { display: flex; flex-direction: column; gap: 11px; }
+  .strip { display: flex; width: 100%; height: 52px; border: 1px solid var(--rule); overflow: hidden; }
+  .seg { display: flex; min-width: 0; }
+  .seg + .seg { border-left: 1px solid var(--paper); }
+  .seg .txt, .seg .nts {
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 11px; color: #fff; min-width: 0; overflow: hidden;
+  }
+  .seg .nts { background: var(--skip-wash); }
+  .p-close .txt { background: var(--close); }
+  .p-skim  .txt { background: var(--skim); }
+  .p-skip  .txt { background: var(--skip); }
+  .strip-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .strip-key i { font-style: normal; display: inline-flex; align-items: center; gap: 7px; }
+  .strip-key i::before { content: ""; width: 13px; height: 13px; display: inline-block; border: 1px solid var(--rule); }
+  .k-close::before { background: var(--close); }
+  .k-skim::before  { background: var(--skim); }
+  .k-skip::before  { background: var(--skip); }
+  .k-notes::before { background: var(--skip-wash); }
+
+  .tally { display: flex; flex-wrap: wrap; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .tally > div { flex: 1 1 140px; padding: 14px 18px 14px 0; display: flex; flex-direction: column; gap: 2px; }
+  .tally > div + div { padding-left: 18px; border-left: 1px solid var(--rule-soft); }
+  .tally b { font-family: var(--mono); font-weight: 500; font-size: 24px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .tally span { font-size: 13px; color: var(--muted); line-height: 1.35; }
+  .t-a b { color: var(--close); }
+  .t-b b { color: var(--skim); }
+
+  section { display: flex; flex-direction: column; gap: 20px; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: 28px; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+  h2 + p { margin-top: -8px; }
+  section > .ctx, section > .exm, section > .scroller, section > figure { margin: 26px 0; }
+  h3.sub { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 14px 0 -8px; letter-spacing: -0.005em; }
+  .minihead { margin: 10px 0 -10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+
+  .facts {
+    background: var(--surface); border-left: 3px solid var(--close);
+    padding: 20px 24px; display: grid; grid-template-columns: 150px 1fr; gap: 10px 18px; font-size: 16px;
+  }
+  .facts dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+  .facts dd { margin: 0; color: var(--ink-soft); }
+  .facts dd b { color: var(--ink); font-weight: 600; }
+
+  ul.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; max-width: var(--measure); color: var(--ink-soft); }
+  ul.plain b { color: var(--ink); }
+
+  .nine { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  .nine th {
+    text-align: left; font-family: var(--mono); font-size: 10px; letter-spacing: 0.09em;
+    text-transform: uppercase; color: var(--muted); font-weight: 500;
+    padding: 0 14px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: bottom;
+  }
+  .nine td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule-soft); vertical-align: top; color: var(--ink-soft); }
+  .nine td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; padding-right: 18px; }
+  .nine td:first-child span { display: block; font-family: var(--mono); font-size: 10px; font-weight: 400; color: var(--muted); letter-spacing: 0.04em; }
+  .scroller { overflow-x: auto; margin: 30px 0; }
+
+  .convo { display: flex; flex-direction: column; }
+  .turn { display: grid; grid-template-columns: 128px 1fr; gap: 0 22px; padding: 16px 0; border-top: 1px solid var(--rule-soft); }
+  .turn:first-child { border-top: 1px solid var(--rule); }
+  .turn .who { display: flex; flex-direction: column; gap: 1px; padding-top: 2px; }
+  .turn .who b { font-family: var(--body); font-size: 15px; font-weight: 600; }
+  .turn .who span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+  .turn p { font-size: 16.5px; }
+
+  .readings { display: flex; flex-direction: column; }
+  .rd { display: grid; grid-template-columns: 4px 1fr; gap: 0 22px; padding: 36px 0; border-top: 1px solid var(--rule); }
+  .rd .stripe { background: var(--skip); }
+  .rd.p-close .stripe { background: var(--close); }
+  .rd.p-skim  .stripe { background: var(--skim); }
+  .rd .main { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+
+  .rd .head { display: flex; flex-direction: column; gap: 7px; }
+  .rd h3 { margin: 0; font-family: var(--display); font-size: 25px; font-weight: 600; line-height: 1.16; text-wrap: balance; }
+  .rd h3 .ch { font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; margin-right: 10px; vertical-align: 3px; }
+  .rd .who { font-family: var(--display); font-style: italic; font-size: 18px; color: var(--ink-soft); }
+  .rd .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.03em; }
+  .tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; padding: 2.5px 8px; }
+  .p-close .tag { background: var(--close-wash); color: var(--close); }
+  .p-skim  .tag { background: var(--skim-wash);  color: var(--skim); }
+  .p-skip  .tag { background: var(--skip-wash);  color: var(--skip); }
+
+  .span { display: flex; flex-direction: column; gap: 5px; }
+  .span .bar { display: flex; height: 14px; width: 100%; border: 1px solid var(--rule); overflow: hidden; }
+  .span .bar i { display: block; background: var(--ghost); }
+  .span .bar i.here-txt { background: var(--close); }
+  .p-skim .span .bar i.here-txt { background: var(--skim); }
+  .p-skip .span .bar i.here-txt { background: var(--skip); }
+  .span .bar i.here-nts { background: var(--skip-wash); }
+  .span .cap { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.03em; }
+
+  .qline { font-family: var(--display); font-size: 19.5px; line-height: 1.42; padding: 12px 0 12px 16px; border-left: 2px solid var(--accent); color: var(--ink); }
+
+  .rd h4 { margin: 16px 0 -13px; font-family: var(--display); font-weight: 600;
+           font-size: 20px; line-height: 1.22; letter-spacing: -0.005em; color: var(--ink);
+           text-wrap: balance; scroll-margin-top: 78px; }
+  .rd h4::before { content: attr(data-n); display: block; margin-bottom: 6px;
+           font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+           letter-spacing: 0.12em; color: var(--accent); }
+  .rd ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 9px; max-width: var(--measure); }
+  .rd li { padding-left: 2px; }
+  .rd .body { display: flex; flex-direction: column; gap: 14px; }
+  .rd .body > .scroller, .rd .body > figure, .rd .body > .quo,
+  .rd .body > .ctx, .rd .body > .exm { margin: 16px 0; }
+  .rd .body > ul, .rd .body > ol { margin: 4px 0 6px; }
+  .rd .body > p > b:first-child, .rd .body > ul > li > b:first-child,
+  .rd .body > ol > li > b:first-child { color: var(--lead); }
+  .body > p > b:first-child { color: var(--lead); }
+  .qa { border-left: 2px solid var(--accent); padding: 4px 0 4px 18px; max-width: var(--measure);
+        font-family: var(--display); font-size: 19px; line-height: 1.38; color: var(--ink); }
+  .qa b { display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 10.5px;
+          font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent); }
+  .body > * + * { margin-top: var(--pgap); }
+  .rd .body > * + * { margin-top: 0; }
+  .body > .keep { margin-top: calc(var(--pgap) + 8px); }
+  .body > .keep + * { margin-top: calc(var(--pgap) + 12px); }
+  .rd h5 {
+    margin: 12px 0 -4px; font-family: var(--display); font-weight: 600;
+    font-size: 18.5px; line-height: 1.25; color: var(--ink); letter-spacing: -.005em;
+  }
+
+  .links { display: grid; grid-template-columns: 84px 1fr; gap: 8px 14px; font-size: 16px; border-top: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); padding: 13px 0; }
+  .links dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+  .links dd { margin: 0; color: var(--ink-soft); }
+
+  .mynote { background: var(--sunk); padding: 16px 20px; font-size: 16.5px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 6px; }
+  .mynote b { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+
+  .keep { font-family: var(--display); font-size: 18.5px; line-height: 1.45; font-style: italic; color: var(--ink); border-left: 2px solid var(--muted); padding: 4px 0 4px 18px; }
+  .keep b { font-family: var(--mono); font-style: normal; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 5px; font-weight: 500; }
+
+  .curious { background: var(--curious-bg); padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 16px; margin-top: 6px; }
+  .curious > .label { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .curious > .label b { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--curious); font-weight: 500; }
+  .curious > .label span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+  /* Every curious item and every side note is a toggle, closed until it is asked for,
+     and its summary says what is inside, so the line alone is enough to decide on. */
+  details.bit > summary, details.ctx > summary {
+    display: flex; align-items: baseline; gap: 10px; cursor: pointer; list-style: none;
+    padding: 4px 0; margin: 0; border-radius: 3px;
+  }
+  details.bit > summary::-webkit-details-marker,
+  details.ctx > summary::-webkit-details-marker { display: none; }
+  details.bit > summary::after, details.ctx > summary::after {
+    content: ''; width: 6px; height: 6px; flex: none; margin-left: auto; align-self: center;
+    border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+    transform: translateY(-2px) rotate(45deg); opacity: .45; transition: transform .18s ease, opacity .18s ease;
+  }
+  details[open].bit > summary::after, details[open].ctx > summary::after {
+    transform: translateY(1px) rotate(225deg); opacity: .75;
+  }
+  details.bit > summary:hover::after, details.ctx > summary:hover::after { opacity: .9; }
+  details.bit > summary:focus-visible, details.ctx > summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 3px;
+  }
+  .bq { display: flex; flex-direction: column; gap: 9px; padding-top: 9px; }
+  .curious > details.bit + details.bit { border-top: 1px solid var(--rule); padding-top: 16px; }
+
+  .bit { display: block; }
+  .bit > summary {
+    font-family: var(--display); font-weight: 600; font-size: 20.5px;
+    line-height: 1.2; color: var(--curious); letter-spacing: -0.005em; text-wrap: balance;
+  }
+  .bit p { font-size: 16.5px; color: var(--ink-soft); }
+  .bit p b { color: var(--ink); font-weight: 600; }
+
+  .plan { display: flex; flex-direction: column; }
+  .ses { display: grid; grid-template-columns: 118px 1fr; gap: 0 24px; padding: 22px 0; border-top: 1px solid var(--rule); }
+  .ses .when { display: flex; flex-direction: column; gap: 3px; padding-top: 3px; }
+  .ses .when b { font-family: var(--mono); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+  .ses .when span { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .ses .what { display: flex; flex-direction: column; gap: 8px; }
+  .ses h3 { margin: 0; font-family: var(--display); font-size: 21px; font-weight: 600; line-height: 1.2; }
+  .ses p { font-size: 16.5px; color: var(--ink-soft); }
+
+  .endmatter { border-top: 1px solid var(--rule); padding-top: 24px; font-size: 14.5px; color: var(--muted); display: flex; flex-direction: column; gap: 12px; }
+  .endmatter b { color: var(--ink-soft); font-weight: 600; }
+  .endmatter .weeks { display: grid; grid-template-columns: 96px 1fr; gap: 6px 16px; }
+  .endmatter .weeks dt { font-family: var(--mono); font-size: 11px; color: var(--muted); padding-top: 3px; }
+  .endmatter .weeks dd { margin: 0; color: var(--ink-soft); }
+
+  /* site footer */
+  .sitefoot { border-top: 1px solid var(--rule); background: var(--surface); margin-top: 20px; }
+  .sitefoot .in { max-width: 900px; margin: 0 auto; padding: 40px 26px 30px;
+                  display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 32px; }
+  .sitefoot .col { display: flex; flex-direction: column; gap: 9px; align-items: flex-start; }
+  .sitefoot h2 { margin: 0 0 2px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .13em;
+                 text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .sitefoot a, .sitefoot button { font-family: var(--body); font-size: 14.5px; color: var(--ink-soft);
+                                  text-decoration: none; background: none; border: 0; padding: 0;
+                                  cursor: pointer; text-align: left; border-bottom: 1px solid transparent; }
+  .sitefoot a:hover, .sitefoot button:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .sitefoot .brand a { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em;
+                       text-transform: uppercase; color: var(--ink); }
+  .sitefoot .brand p { margin: 0; font-size: 14px; color: var(--muted); max-width: 30ch; }
+  .sitefoot .colophon { max-width: 900px; margin: 0 auto; padding: 16px 26px 34px;
+                        border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 6px 28px;
+                        font-size: 12.5px; color: var(--muted); }
+  @media (max-width: 700px) { .sitefoot .in { grid-template-columns: 1fr; gap: 26px; padding: 30px 16px 22px; }
+                              .sitefoot .colophon { padding: 14px 16px 26px; flex-direction: column; } }
+
+  /* the dock: pinned to the bottom, carrying the things used while reading */
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 75; background: var(--paper);
+          border-top: 1px solid var(--rule); }
+  .dock .prog { height: 2px; width: 0; background: var(--accent); transition: width .1s linear; }
+  .dock .in { max-width: 900px; margin: 0 auto; padding: 0 20px; height: 45px;
+              display: flex; align-items: center; gap: 2px; }
+  .dock button, .dock a { display: flex; align-items: center; gap: 7px; background: none; border: 0;
+              padding: 8px 10px; border-radius: 5px; cursor: pointer; text-decoration: none;
+              font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+              color: var(--muted); }
+  .dock button:hover, .dock a:hover { color: var(--ink); background: var(--surface); }
+  .dock button:focus-visible, .dock a:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .dock svg { width: 13px; height: 14px; flex: none; }
+  .dock .end { margin-left: auto; }
+  .dock .n { font-family: var(--mono); font-size: 10px; line-height: 1.6; background: var(--sunk);
+             color: var(--ink-soft); border-radius: 9px; padding: 0 6px; min-width: 18px; text-align: center; }
+  .dock .n:empty { display: none; }
+  .dock #bmgo[data-set="1"] { color: var(--accent); }
+  .dock #bmgo[data-set="1"] svg { fill: currentColor; }
+  @media (max-width: 620px) { .dock .in { padding: 0 8px; } .dock .lab { display: none; } }
+
+  /* the highlights drawer, kept out of the reading */
+  .drawer[hidden] { display: none !important; }
+  .drawer { position: fixed; inset: 0; z-index: 90; }
+  .drawer .dback { position: absolute; inset: 0; background: rgba(0,0,0,.34); }
+  .dpanel { position: absolute; top: 0; right: 0; bottom: 0; width: min(460px, 100%);
+            background: var(--paper); border-left: 1px solid var(--rule); box-shadow: -8px 0 28px rgba(0,0,0,.16);
+            display: flex; flex-direction: column; gap: 4px; padding: 22px 26px 30px; overflow-y: auto; }
+  .dhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .dhead h2 { margin: 0; font-family: var(--display); font-size: 25px; font-weight: 600; }
+  .dclose { background: none; border: 0; font-size: 26px; line-height: 1; color: var(--muted);
+            cursor: pointer; padding: 0 4px; }
+  .dclose:hover { color: var(--ink); }
+  .dsub { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+
+
+
+  .ctx { border-left: 2px solid var(--rule); padding: 2px 0 2px 18px; display: block; margin: 26px 0; }
+  .ctx > summary { font-family: var(--display); font-size: 17.5px; font-weight: 600; color: var(--ink-soft); line-height: 1.25; }
+  .ctx > summary i { font-family: var(--mono); font-style: normal; font-size: 10.5px; letter-spacing: .1em;
+                     text-transform: uppercase; color: var(--muted); font-weight: 500; flex: none; padding-top: 3px; }
+  .ctx[open] > summary { color: var(--ink); }
+  .ctx p { font-size: 16.5px; color: var(--ink-soft); }
+  .seven { margin: 28px 0; display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--rule); }
+  .seven > div { border-bottom: 1px solid var(--rule); padding: 14px 0; display: grid; grid-template-columns: 30px 1fr; gap: 0 14px; }
+  .seven .n { font-family: var(--mono); font-size: 12px; color: var(--skim); padding-top: 3px; }
+  .seven .w { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+  .seven .cl { font-size: 16.5px; color: var(--ink); margin: 5px 0 0; }
+  .seven .rp { font-size: 15px; color: var(--ink-soft); margin: 6px 0 0; }
+  .seven .rp b { font-family: var(--mono); font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; }
+  @media (max-width: 420px) { .seven > div { grid-template-columns: 1fr; gap: 0; } .seven .n { padding: 0 0 2px; } }
+  .exm { background: var(--skim-wash); border-left: 3px solid var(--skim); padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; margin: 28px 0; }
+  .exm > b { font-family: var(--mono); font-size: 10.5px; letter-spacing: .11em; text-transform: uppercase; color: var(--skim); font-weight: 500; }
+  .exm p { font-size: 16.5px; color: var(--ink); }
+  .exm p b { color: var(--ink); }
+  .quo { border-left: 3px solid var(--accent); background: var(--surface); padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; margin: 26px 0; }
+  .quo blockquote { margin: 0; font-family: var(--display); font-size: 18.5px; line-height: 1.5; color: var(--ink); }
+  .quo .src { font-family: var(--mono); font-size: 10.5px; letter-spacing: .07em; color: var(--muted); }
+  figure { margin: 28px 0; display: flex; flex-direction: column; gap: 9px; }
+  figure svg { max-width: 100%; height: auto; display: block; }
+  figcaption { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .03em; line-height: 1.55; max-width: var(--figw); }
+
+  /* photographs, plates and maps */
+  figure.pic { margin: 24px 0; gap: 11px; max-width: var(--figw); }
+  /* A picture sits inside the reading, so it is capped at a height that leaves the paragraphs
+     on either side of it in view. At most of the window it filled the screen, the argument
+     disappeared behind it, and scrolling past a figure took as long as reading a section.
+     Detail is not lost: the image is a link to the file at full size. */
+  /* The box is sized on the link, in pixels worked out from the picture's own proportions for a
+     300px tall picture, and the image fills it. Sizing the image instead does not work: an image
+     that has not loaded yet has no size of its own, so with both axes auto it collapses to
+     nothing and the page jumps as it scrolls past, and clamping only the height leaves the width
+     where it was and squashes the picture. */
+  figure.pic a.zoom { display: block; align-self: flex-start; max-width: 100%; cursor: zoom-in; }
+  figure.pic img {
+    display: block; width: 100%; height: auto;
+    /* figure.pic is a column flexbox, whose align-items defaults to stretch. That stretched the
+       image to the full width of the measure and max-height then squashed it, so every portrait
+       picture came out distorted. align-self keeps the image at its own width. */
+    align-self: flex-start;
+    border: 1px solid var(--rule); border-radius: 6px; background: var(--surface);
+    transition: border-color .15s;
+  }
+  figure.pic a.zoom:hover img { border-color: var(--accent); }
+  figure.pic a.zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  /* A line drawing with a transparent background is black ink on nothing, which in the dark
+     theme is black ink on a dark page and reads as an empty box. Give that kind of picture the
+     paper it was printed on. */
+  figure.pic img.ink { background: #fff; padding: 14px; }
+  @media (max-width: 700px) { figure.pic a.zoom { width: 100% !important; } }
+  figure.pic figcaption, figure.dia figcaption {
+    font-family: var(--body); font-size: 15px; line-height: 1.5;
+    letter-spacing: 0; color: var(--ink-soft); max-width: 74ch;
+  }
+  figure.pic figcaption b, figure.dia figcaption b { color: var(--ink); font-weight: 600; }
+  figure.pic .cred, figure.dia .cred {
+    display: block; margin-top: 6px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .05em;
+    line-height: 1.5; color: var(--muted);
+  }
+
+  /* drawings made for this guide, framed the way the photographs are */
+  figure.dia { margin: 24px 0; gap: 11px; max-width: var(--figw); }
+  figure.dia .draw { max-width: 100%; overflow-x: auto; }
+  /* A drawing that illustrates a point in the flow is capped the way a picture is, so the
+     paragraph under it stays in view. A drawing that is a reference grid, like the nine authors
+     against three questions, is a thing to study and keeps its size. */
+  figure.dia svg[aria-labelledby="dg-matt"] { max-width: 470px; }
+  figure.dia svg[aria-labelledby="dg-seven"] { max-width: 560px; }
+  figure.dia svg {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--rule); border-radius: 6px; background: var(--surface);
+  }
+  @media (max-width: 700px) {
+    /* On a phone the wider drawings would shrink their labels to about 5px, so each one keeps a
+       floor and its frame scrolls sideways, the way the table of nine texts already does. The
+       caption stays outside the frame and wraps to the screen. */
+    figure.dia svg[aria-labelledby="cvg-ttl"] { min-width: 660px; }
+    figure.dia svg[aria-labelledby="dg-comte-3s"] { min-width: 560px; }
+    figure.dia svg#dia-spine { min-width: 380px; }
+    figure.dia svg[aria-labelledby="dg-matt"] { min-width: 520px; }
+    figure.dia svg[aria-labelledby="dg-seven"] { min-width: 560px; }
+    figure.dia svg[aria-labelledby="dg-three7"] { min-width: 700px; }
+  figure.dia svg[aria-labelledby="dg-five7"] { min-width: 660px; }
+    figure.dia svg[aria-labelledby="dg-args11"] { min-width: 700px; }
+    figure.dia svg[aria-labelledby="dg-ladder11"] { min-width: 640px; }
+  }
+
+  /* inside the boxes, which already space their children */
+  .bq > figure.pic, .exm > figure.pic, .rd .body > figure.pic,
+  .bq > figure.dia, .exm > figure.dia, .rd .body > figure.dia { margin: 6px 0; }
+
+  .dg-box { fill: var(--surface); stroke: currentColor; stroke-opacity: .22; }
+  .dg-hi { fill: var(--close-wash); stroke: var(--close); stroke-opacity: 1; }
+  .dg-t { fill: currentColor; font-family: "Source Sans 3", -apple-system, sans-serif; }
+  .dg-m { fill: currentColor; font-family: "IBM Plex Mono", monospace; letter-spacing: .08em; }
+  .dg-dim { opacity: .62; }
+  .dg-ln { stroke: currentColor; fill: none; }
+
+
+  /* site header */
+  .site { position: sticky; top: 0; z-index: 70; background: var(--paper);
+          border-bottom: 1px solid var(--rule); }
+  .site .in { max-width: 900px; margin: 0 auto; padding: 0 26px; height: 52px;
+              display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+  .site a { text-decoration: none; }
+  /* The mark goes to the true left edge of the window. The bar already spans the window; only
+     its contents were penned into the 900px column, which left the mark floating in from the
+     edge with empty bar beside it. Everything else stays aligned with the body text.
+     Below the width where the column meets the edges there is no room, so it rejoins the row. */
+  /* display:block with no leading makes the anchor box exactly the size of the mark.
+     As an inline anchor its box carries line-height leading, so centring the anchor
+     left the mark itself 4.25px high. */
+  .site .hubmark { margin-right: 13px; display: block; line-height: 0; }
+  .site .hubmark svg { width: 28px; height: 28px; border-radius: 7px; }
+  @media (min-width: 1020px) {
+    .site .hubmark { position: absolute; left: 22px; top: 50%; transform: translateY(-50%);
+                     margin-right: 0; }
+  }
+  .site .hubmark:hover { opacity: .78; }
+  .site .hubmark:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px;
+                                 border-radius: 6px; }
+
+  .site .home { display: flex; align-items: center; gap: 9px; font-family: var(--mono);
+                font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+  .site .home:hover { color: var(--ink); }
+  .site .home svg { width: 13px; height: 13px; flex: none; }
+  .site nav { display: flex; align-items: center; gap: 16px; }
+  .site nav .cur { font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+                   text-transform: uppercase; color: var(--muted); }
+  .site nav a { font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+                text-transform: uppercase; color: var(--accent); border-bottom: 1px solid transparent; }
+  .site nav a:hover { border-bottom-color: var(--accent); }
+  .site .disc { font-family: var(--body); font-size: 12px; font-weight: 400; color: var(--muted);
+                opacity: .8; letter-spacing: 0; text-decoration: none; white-space: nowrap;
+                border-bottom: 1px solid transparent; }
+  .site .disc:hover { opacity: 1; border-bottom-color: var(--rule); }
+  .site .disc i { font-style: normal; opacity: .5; padding: 0 6px; }
+  /* Four things share this row, so it tightens the spacing and holds each one on one line. */
+  .site .in { gap: 14px; }
+  .site .home, .site nav .cur, .site nav a { white-space: nowrap; }
+  /* The header is sticky, so a jump target has to reserve its height or it lands underneath it. */
+  [id] { scroll-margin-top: 74px; }
+  @media (max-width: 560px) { [id] { scroll-margin-top: 66px; } }
+
+  /* the bookmark: one per guide, the place reading stopped */
+  mark.hl.hl-b { background: none; padding: 0; box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+  /* an inline ribbon after the words, so it cannot land on the line above it */
+  mark.hl.hl-b::after { content: ''; display: inline-block; width: 7px; height: 9px; margin-left: 4px;
+                        vertical-align: 0; background: var(--accent);
+                        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
+  @media (max-width: 1120px) { .site .disc { display: none; } }
+  @media (max-width: 560px) { .site .in { padding: 0 16px; height: 48px; gap: 12px; } .site nav .cur { display: none; } }
+  @media (max-width: 400px) { .site .in { gap: 10px; } }
+
+  /* vertical nav */
+  .wrap { position: relative; }
+  #nav { position: fixed; top: calc(50% + 26px); transform: translateY(-50%); left: max(10px, calc(50vw - 598px));
+         width: 132px; display: none; flex-direction: column; gap: 1px; z-index: 40; }
+  #nav a { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .03em;
+           color: var(--muted); line-height: 1.3; text-decoration: none; padding: 3px 0 3px 11px; border-left: 2px solid var(--rule-soft);
+           white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* The year each text was written, so the rail is also a timeline. The gaps are the point:
+     Plato to Bacon is two thousand years and Rousseau to Comte is eighty. */
+  #nav a i { font-style: normal; font-size: 9px; letter-spacing: .05em; opacity: .62; margin-left: 6px; }
+  #nav a:hover { color: var(--ink); border-left-color: var(--muted); }
+  #nav a.on { color: var(--accent); border-left-color: var(--accent); }
+  #nav a.grp { margin-top: 13px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .1em; border-left-color: transparent; padding-left: 0; }
+  #nav a.grp:first-child { margin-top: 0; }
+  #nav a.grp.day { margin-top: 15px; padding-top: 11px; border-top: 1px solid var(--rule);
+                   color: var(--accent); }
+  #nav a.grp.day:first-child { margin-top: 0; }
+  #nav a.grp.on { color: var(--accent); border-left-color: transparent; }
+  #nav a.core { color: var(--ink-soft); border-left-color: var(--rule); }
+  /* the contents list used to need a 1180px window. It takes its own column now, so it
+     appears from 1000px up, and only goes back to floating beside a centred page when
+     there is room for that. */
+  @media (min-width: 1000px) { :root { --navpad: 182px; } #nav { display: flex; left: 16px; width: 150px; } }
+  @media (min-width: 1320px) { :root { --navpad: 0px; } #nav { left: max(16px, calc(50vw - 640px)); } }
+  body { margin: 0; padding-left: var(--navpad); }
+  /* a full-bleed band that keeps its contents on the page column: the negative margin
+     widens the box to the window edge, the padding puts the content back where it was */
+  .site, .sitefoot { margin-left: calc(0px - var(--navpad)); padding-left: var(--navpad); }
+  /* the buttons move onto the page column. The progress line is taken out of the flow so it
+     keeps measuring the whole window, since the column starts a long way in */
+  .dock { padding-left: var(--navpad); padding-top: 2px; }
+  .dock .prog { position: absolute; top: 0; left: 0; }
+  #nav { top: 78px; transform: none; max-height: calc(100vh - 126px);
+         overflow-y: auto; scrollbar-width: none; }
+  #nav::-webkit-scrollbar { display: none; }
+  #nav > * { flex: 0 0 auto; }
+  #nav a.grp, #nav a.core { white-space: normal; overflow: visible; text-overflow: clip; }
+  #nav a.sb { display: none; font-family: var(--body); font-size: 11.5px; letter-spacing: 0;
+              line-height: 1.3; padding: 2.5px 0 2.5px 11px; margin-left: 9px;
+              white-space: normal; overflow: visible; text-overflow: clip; }
+  #nav a.sb.show { display: block; }
+  #nav a.sb b { font-family: var(--mono); font-size: 9.5px; font-weight: 500;
+                font-style: normal; color: var(--muted); margin-right: 5px; }
+  #nav a.sb:hover b, #nav a.sb.on b { color: var(--accent); }
+
+  /* glossary. Closed by default: it is a reference list and not something to read through,
+     and left open it makes the page look twice as long as it is. */
+  .glbox { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 22px 0 0; }
+  .glbox > summary { list-style: none; cursor: pointer; padding: 15px 0; display: flex; align-items: baseline; gap: 12px;
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+  .glbox > summary::-webkit-details-marker { display: none; }
+  .glbox > summary::after { content: 'show'; margin-left: auto; font-size: 11px; color: var(--muted); }
+  .glbox[open] > summary::after { content: 'hide'; }
+  .glbox > summary:hover { color: var(--ink); }
+  .glbox > summary b { font-family: var(--display); font-size: 16px; letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--ink); }
+  .glbox > .gl { padding: 4px 0 26px; }
+  .gl { display: flex; flex-direction: column; gap: 26px; }
+  .gl-grp { display: flex; flex-direction: column; gap: 10px; }
+  .gl-grp > h3 { margin: 0; font-family: var(--display); font-size: 19px; font-weight: 600; }
+  .gl-grp > h3 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; letter-spacing: .05em; margin-left: 9px; }
+  .gl dl { margin: 0; display: grid; grid-template-columns: 186px 1fr; gap: 10px 18px; font-size: 16px; }
+  .gl dt { font-family: var(--display); font-style: italic; font-size: 16.5px; color: var(--ink); }
+  .gl dd { margin: 0; color: var(--ink-soft); }
+  @media (max-width: 680px) { .gl dl { grid-template-columns: 1fr; gap: 3px 0; } .gl dt { padding-top: 9px; } }
+
+  /* notes you write.
+     .nbpad is the well. It is recessed, because a recessed surface reads as somewhere to put
+     something in and a raised one reads as something to read, and a long note in a raised card
+     was reading as more of the guide's own prose. The label is drawn directly above the well,
+     close to it and aligned with its left edge, so a page of blocks stays scannable.
+     The left edge holds --rule while a block is empty and --accent once it holds something, from
+     the `has` class the editor already sets on .nbwrap.
+     Nothing in here touches .nb: the note text keeps the face, size, colour, line height and
+     spacing it has always had. */
+  .nbgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(298px, 1fr)); gap: 18px; }
+  .nbwrap { display: flex; flex-direction: column; gap: 6px; }
+  .nbwrap.wide { grid-column: 1 / -1; }
+  .nbhead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+            padding: 0 2px 0 3px; }
+  .nbhead b { font-family: var(--display); font-size: 16.5px; font-weight: 600; color: var(--ink); }
+  .nbhead span { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .nbpad { position: relative; padding: 14px 16px 16px; background: var(--sunk);
+           border: 1px solid var(--rule); border-left: 3px solid var(--rule); border-radius: 8px;
+           box-shadow: inset 0 1px 0 rgba(0,0,0,.06);
+           transition: border-color .15s, box-shadow .15s; }
+  .nbwrap.has .nbpad { border-left-color: var(--accent); }
+  .nbwrap:focus-within .nbpad { border-color: var(--accent);
+           box-shadow: inset 0 1px 0 rgba(0,0,0,.06), 0 0 0 3px var(--close-wash); }
+  .nb { position: relative; font-size: 15.5px; line-height: 1.6; color: var(--ink); min-height: 46px; outline: none; }
+  .nb.is-empty::before, .cbody.is-empty::before {
+    content: attr(data-ph); position: absolute; left: 0; top: 0; color: var(--muted);
+    font-style: italic; pointer-events: none; }
+  .nb p { margin: 0 0 8px; max-width: none; }
+  .nb p:last-child { margin-bottom: 0; }
+  .nb ul, .nb ol { margin: 5px 0 8px; padding-left: 27px; }
+  .nb li { margin-bottom: 4px; }
+  .nb b, .nb strong { font-weight: 600; }
+  .nb h3, .nb h4, .nb h5 { margin: 12px 0 5px; font-family: var(--display); font-weight: 600; line-height: 1.25; color: var(--ink); }
+  .nb h3 { font-size: 19px; } .nb h4 { font-size: 17px; } .nb h5 { font-size: 15.5px; }
+  .nb > :first-child { margin-top: 0; }
+  .nb hr { border: 0; border-top: 1px solid var(--rule); margin: 12px 0; }
+  .nb blockquote { margin: 8px 0; padding-left: 12px; border-left: 2px solid var(--rule); color: var(--ink-soft); }
+  .c-y { color: var(--c-y); }
+  .c-p { color: var(--c-p); }
+  .c-m { color: var(--muted); }
+  .c-g { color: var(--accent); }
+  /* normal text, spelled out. Needed where a colour is inherited from an enclosing span
+     and stripping that span would recolour words the writer meant to keep. */
+  .c-n { color: var(--ink); }
+  #nb-bar { position: absolute; z-index: 50; display: flex; gap: 2px; padding: 3px; background: var(--surface); border: 1px solid var(--rule); border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  #nb-bar[hidden] { display: none !important; }
+  #nb-bar button { min-width: 24px; height: 22px; border: 0; border-radius: 3px; background: none; cursor: pointer; color: var(--ink-soft); font-family: var(--display); font-size: 14px; padding: 0 5px; }
+  #nb-bar button:hover { background: var(--sunk); color: var(--ink); }
+  #nb-bar button.i { font-style: italic; }
+  #nb-bar button.l { font-family: var(--mono); font-size: 11px; }
+  #nb-bar .sep { width: 1px; background: var(--rule); margin: 3px 2px; }
+  #nb-bar button.sw { width: 18px; min-width: 18px; height: 18px; border-radius: 3px; align-self: center;
+                      border: 1px solid var(--rule); font-size: 0; }
+  #nb-bar button.sw.y { background: var(--c-y); }
+  #nb-bar button.sw.p { background: var(--c-p); }
+  #nb-bar button.sw.g { background: var(--accent); }
+  #nb-bar button.sw.m { background: var(--muted); }
+  #nb-bar button.sw.x { background: none; font-size: 12px; color: var(--muted); border-color: transparent; }
+  .nbhint { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: .03em; }
+  /* The standing explanation, closed and below the blocks, drawn the same way as the one on
+     the lecture notes page. */
+  details.about { margin-top: 6px; border-top: 1px solid var(--rule); padding-top: 12px; }
+  details.about summary { cursor: pointer; font-family: var(--mono); font-size: 11px;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--muted); list-style: none;
+    display: flex; align-items: center; gap: 8px; }
+  details.about summary::-webkit-details-marker { display: none; }
+  details.about summary::before { content: ""; width: 0; height: 0; border-left: 5px solid currentColor;
+    border-top: 4px solid transparent; border-bottom: 4px solid transparent; transition: transform .15s; }
+  details.about[open] summary::before { transform: rotate(90deg); }
+  details.about summary:hover { color: var(--accent); }
+  details.about summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  details.about .aboutin { display: flex; flex-direction: column; gap: 11px; padding: 14px 0 4px; }
+  /* The pinned bar is z-index 75 and its top edge reaches 635, so an undo offered at the
+     foot of the window sat under it and could not be clicked. The pill clears the bar and
+     stacks above it, because it holds a control with a few seconds to live. */
+  #save { position: fixed; right: 16px; bottom: 64px; z-index: 80; font-family: var(--mono); font-size: 10.5px;
+          letter-spacing: .04em; padding: 6px 10px; border-radius: 4px; background: var(--surface);
+          border: 1px solid var(--rule); color: var(--muted); opacity: 0; transition: opacity .25s; pointer-events: none; }
+  #save.on { opacity: 1; }
+  #save.bad { color: #9B2C2C; border-color: #9B2C2C; opacity: 1; pointer-events: auto; }
+  #save.act { opacity: 1; pointer-events: auto; display: flex; align-items: center; gap: 10px; }
+  #save button { font-family: var(--mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase;
+                 color: var(--accent); background: none; border: 0; border-bottom: 1px solid var(--accent);
+                 padding: 0 0 1px; cursor: pointer; }
+  #save button:hover { color: var(--ink); border-bottom-color: var(--ink); }
+  :root[data-theme="dark"] #save.bad, :root:not([data-theme="light"]) #save.bad { color: #F09B9B; border-color: #F09B9B; }
+    .sidenote { font-size: 13.5px; line-height: 1.45; color: var(--muted); max-width: 64ch;
+      padding-left: 12px; border-left: 1px solid var(--rule); margin: -2px 0 4px; }
+    .sidenote b { color: var(--ink-soft); font-weight: 600; }
+
+  /* highlights list */
+  .bm { display: flex; flex-direction: column; gap: 22px; }
+  .bmg { display: flex; flex-direction: column; gap: 2px; }
+  .bmg > h3 { margin: 0 0 6px; font-family: var(--display); font-size: 18px; font-weight: 600; }
+  .bmg > h3 span { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-left: 9px; }
+  .bmi { display: grid; grid-template-columns: 12px 1fr; gap: 0 11px; align-items: start;
+         padding: 8px 10px 8px 0; border-top: 1px solid var(--rule-soft); text-align: left;
+         background: none; border-left: 0; border-right: 0; border-bottom: 0; cursor: pointer; width: 100%; font: inherit; color: inherit; }
+  .bmi:hover { background: var(--surface); }
+  .bmi:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .bmi .dots { display: flex; flex-direction: column; gap: 4px; padding-top: 7px; }
+  .bmi .dot { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+  .bmi .dot.y { background: rgba(255,206,0,.85); }
+  .bmi .dot.p { background: rgba(255,92,168,.7); }
+  .bmi .dot.uy { background: none; box-shadow: inset 0 -3px 0 var(--ul-y); }
+  .bmi .dot.up { background: none; box-shadow: inset 0 -3px 0 var(--ul-p); }
+  .bmi .dot.ug { background: none; box-shadow: inset 0 -3px 0 var(--ul-g); }
+  .bmi .dot.n { background: none; border: 1px dashed var(--accent); }
+  .bmi .dot.b { background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%); border-radius: 0; height: 11px; width: 8px; }
+  .bmi .bt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .bmi .where { font-family: var(--mono); font-size: 10px; letter-spacing: .07em; text-transform: uppercase;
+                color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bmi .q { font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .bmi .q .dim { color: var(--muted); }
+  /* the list reuses the page's own highlight colours, so a row looks like what it points at */
+  .bmi .q mark.hl { cursor: inherit; }
+  .bmi .cm { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px;
+             border-left: 2px solid var(--rule); padding-left: 9px; }
+  .bmg-b { padding: 14px 16px 12px; background: var(--surface); border-left: 2px solid var(--accent); margin-bottom: 10px; }
+  .bmg-b > h3 { color: var(--accent); }
+  .bmg-b .bmi { border-top: 0; padding-top: 0; }
+  .bmg-b .bmi:hover { background: none; text-decoration: underline; text-decoration-color: var(--rule); }
+  .bmclear { align-self: flex-start; margin-top: 6px; background: none; border: 0; padding: 2px 0; cursor: pointer;
+             font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+             color: var(--muted); border-bottom: 1px solid var(--rule); }
+  .bmclear:hover { color: var(--ink); }
+  .bmempty { font-size: 16px; color: var(--muted); }
+  mark.hl.flash { animation: fl 1.4s ease-out; }
+  @keyframes fl { 0%,55% { box-shadow: 0 0 0 4px var(--close-wash); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+  /* comment rail */
+  #cmts { position: absolute; top: 0; left: 100%; margin-left: 18px; width: 202px; display: none; }
+  #cmts.on { display: block; }
+  .cmt { position: absolute; width: 202px; background: transparent; border-left: 2px solid var(--rule); padding: 2px 0 2px 9px; display: flex; flex-direction: column; gap: 3px; }
+  .cmt.inline { position: static; width: auto; max-width: 420px; margin: 10px 0 10px 16px; }
+  .cmt .q { font-family: var(--mono); font-size: 9px; letter-spacing: .02em; color: var(--muted); line-height: 1.4; opacity: .8; overflow: hidden; }
+  .cmt .cbody { position: relative; font-family: var(--body); font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); outline: none; min-height: 17px; }
+  .cmt .cbody p { margin: 0 0 5px; max-width: none; }
+  .cmt .cbody p:last-child { margin-bottom: 0; }
+  .cmt .cbody ul, .cmt .cbody ol { margin: 4px 0 5px; padding-left: 17px; }
+  .cmt .cbody li { margin-bottom: 2px; }
+  .cmt .cbody hr { border: 0; border-top: 1px solid var(--rule); margin: 7px 0; }
+  .cmt .row { display: none; justify-content: flex-end; }
+  .cmt:hover .row, .cmt:focus-within .row { display: flex; }
+  .cmt button { font-family: var(--mono); font-size: 9px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 1px 0; }
+  .cmt button:hover { color: var(--ink); }
+  .cmt:hover, .cmt:focus-within { border-left-color: var(--muted); }
+  .cmt.act { border-left-color: var(--ink-soft); }
+
+  mark.hl { background: transparent; color: inherit; padding: .1em 0; border-radius: 2px; cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  mark.hl-y { background: var(--hl-y); }
+  mark.hl-p { background: var(--hl-p); }
+  mark.hl-n { background: var(--hl-n); border-bottom: 1px dashed var(--accent); }
+  mark.hl-uy { background: none; border-radius: 0; box-shadow: inset 0 -2px 0 var(--ul-y); }
+  mark.hl-up { background: none; border-radius: 0; box-shadow: inset 0 -2px 0 var(--ul-p); }
+  mark.hl-ug { background: none; border-radius: 0; box-shadow: inset 0 -2px 0 var(--ul-g); }
+  mark.hl-n.act { background: var(--hl-n-act); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) mark.hl-y { background: rgba(255,206,0,.30); } :root:not([data-theme="light"]) mark.hl-p { background: rgba(255,92,168,.30); } :root:not([data-theme="light"]) mark.hl-n { background: rgba(100,191,161,.12); } }
+  #hl-bar[hidden] { display: none !important; }
+  #hl-bar { position: absolute; z-index: 50; display: flex; gap: 3px; padding: 3px; background: var(--surface); border: 1px solid var(--rule); border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  #hl-bar button { width: 17px; height: 17px; border: 1px solid var(--rule); border-radius: 3px; cursor: pointer; padding: 0; }
+  #hl-bar button[data-c="y"] { background: var(--hl-y); }
+  #hl-bar button[data-c="p"] { background: var(--hl-p); }
+  #hl-bar button[data-c="uy"] { background: var(--paper); box-shadow: inset 0 -4px 0 var(--ul-y); }
+  #hl-bar button[data-c="ug"] { background: var(--paper); box-shadow: inset 0 -4px 0 var(--ul-g); }
+  #hl-bar button[data-c="up"] { background: var(--paper); box-shadow: inset 0 -4px 0 var(--ul-p); }
+  #hl-bar button[data-c="n"] { background: var(--paper); display: flex; align-items: center; justify-content: center; color: var(--ink-soft); }
+  #hl-bar button[data-c="n"] svg { width: 11px; height: 11px; display: block; }
+  #hl-bar button[data-c="b"] { background: var(--paper); display: flex; align-items: center; justify-content: center; color: var(--accent); }
+  #hl-bar button[data-c="b"] svg { width: 11px; height: 11px; display: block; }
+  #hl-bar button:hover { border-color: var(--muted); }
+  #hl-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .hl-hint { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .03em; margin-top: 12px; }
+
+  @media (max-width: 680px) {
+    .wrap { padding: 34px 16px 60px; gap: 38px; }
+    .facts, footer .weeks, .links { grid-template-columns: 1fr; gap: 3px 0; }
+    .facts dt, footer .weeks dt, .links dt { padding-top: 9px; }
+    .ses, .turn { grid-template-columns: 1fr; gap: 8px; }
+    .turn .who { flex-direction: row; align-items: baseline; gap: 9px; }
+    .rd { gap: 0 16px; }
+    .nine { min-width: 620px; }
+  }
+  /* A word defined in any week's glossary. The line is meant to be ignorable until wanted. */
+  .gl-w { border-bottom: 1px dashed var(--gl-line); cursor: pointer; }
+  .gl-w:hover { border-bottom-color: var(--accent); }
+  #gl-pop[hidden] { display: none !important; }
+  #gl-pop { position: absolute; z-index: 80; width: 330px; max-width: calc(100vw - 24px);
+            background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+            box-shadow: 0 6px 22px rgba(0,0,0,.28); padding: 13px 15px 14px; }
+  #gl-pop .t { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em;
+               text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  #gl-pop .d { font-family: var(--body); font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+  #gl-pop .d b { color: var(--ink); font-weight: 600; }
+  #gl-pop .w { margin-top: 9px; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+  @media print { .gl-w { border-bottom: 0; } #gl-pop { display: none !important; } }
+  @media print {
+    .site, #nav, #hl-bar, #nb-bar, #save, #cmts, .drawer, .sitefoot, .dock { display: none !important; }
+    body { padding-bottom: 0; }
+    body { background: #fff; font-size: 11.5px; }
+    .wrap { max-width: none; padding: 0; gap: 26px; }
+    .rd, section, figure, .exm, .ctx, .quo { break-inside: avoid; }
+    mark.hl { background: none; border-bottom: 1.5px solid #888; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+<header class="site"><div class="in"><a class="hubmark" href="https://myermcat.github.io/course-hub/" title="Course hub" aria-label="Course hub, the front page"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#22282E"/><rect x="13" y="13" width="16" height="16" rx="4" fill="#7C5CB8"/><rect x="35" y="13" width="16" height="16" rx="4" fill="#3E9E82"/><rect x="13" y="35" width="16" height="16" rx="4" fill="#4E90C8"/><rect x="35" y="35" width="16" height="16" rx="4" fill="#C08A3E"/></svg></a><a class="home" href="../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H2M7 3 2 8l5 5"/></svg>PHI2394</a><a class="disc" href="../#about" title="How these guides were written">Written with Claude<i>|</i>AI can make mistakes</a><nav aria-label="This week"><span class="cur">Week 12</span><a href="notes.html">Lecture notes</a></nav></div></header>
+
+<nav id="nav" aria-label="Contents">
+  <a class="grp" href="#s-arg">What the week argues</a>
+  <a class="grp day" href="#s-days">Set for Wed 2 Dec</a>
+  <a class="core" href="#ch2" title="Andrews ch. 2 &middot; read properly">Understanding Animal Behavior<i>ch 2</i></a>
+  <a class="sb" data-of="ch2" href="#b-1"><b>2.1</b>Describing is already explaining</a>
+  <a class="sb" data-of="ch2" href="#b-2"><b>2.2</b>Folk psychology, and Quine's rabbit</a>
+  <a class="sb" data-of="ch2" href="#b-3"><b>2.3</b>Three levels, and why rivals are often not rivals</a>
+  <a class="sb" data-of="ch2" href="#b-4"><b>2.4</b>Three arguments against folk psychology</a>
+  <a class="sb" data-of="ch2" href="#b-5"><b>2.5</b>The opposite bias, built into statistics</a>
+  <a class="sb" data-of="ch2" href="#b-6"><b>2.6</b>The Sherlock Holmes method</a>
+  <a class="sb" data-of="ch2" href="#b-7"><b>2.7</b>The calibration method</a>
+  <a class="core" href="#ch3" title="Andrews ch. 3 &middot; read properly">The Science of Other Minds<i>ch 3</i></a>
+  <a class="sb" data-of="ch3" href="#c-1"><b>3.1</b>Darwin, Romanes and the anecdote</a>
+  <a class="sb" data-of="ch3" href="#c-2"><b>3.2</b>What breaks at each of the two steps</a>
+  <a class="sb" data-of="ch3" href="#c-3"><b>3.3</b>Morgan's Canon, and what it does not tell you</a>
+  <a class="sb" data-of="ch3" href="#c-4"><b>3.4</b>Learning theory and the behaviourists</a>
+  <a class="sb" data-of="ch3" href="#c-5"><b>3.5</b>Insight, and whether it is association in a wig</a>
+  <a class="sb" data-of="ch3" href="#c-6"><b>3.6</b>Ethology, and Tinbergen's four questions</a>
+  <a class="sb" data-of="ch3" href="#c-7"><b>3.7</b>Where the science is now</a>
+  <a class="grp" href="#s-gloss">Glossary</a>
+</nav>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">PHI 2394 B00 &middot; both chapters set for Wednesday 2 December &middot; Monday 30 November was exam 2</div>
+    <h1>How Science Reads an Animal</h1>
+    <p class="standfirst">A monkey lifts a stunned monkey off the train tracks. Write down &#8220;rescued a friend&#8221; and you have already decided what the monkey was doing, because every later explanation has to fit the word. Chapter 2 asks which words a scientist may use and gives two methods for testing them. Chapter 3 is the hundred and fifty years of fighting over the same question: Darwin collecting stories, Morgan banning the clever ones, the behaviourists banning the mind, the ethologists going out to the dunes to watch.</p>
+  </header>
+
+  <div class="strip-block">
+    <div class="tally">
+      <div><b>19</b><span>pages of chapter 2, printed 29 to 47</span></div>
+      <div><b>25</b><span>pages of chapter 3, printed 48 to 72</span></div>
+      <div class="t-a"><b>2</b><span>chapters, one class</span></div>
+      <div class="t-b"><b>44</b><span>pages in all</span></div>
+    </div>
+  </div>
+
+  <section id="s-days">
+    <h2>Monday was the exam, and both chapters are for Wednesday</h2>
+    <div class="plan">
+      <div class="ses">
+        <div class="when"><b>Monday</b><span>30 November</span></div>
+        <div class="what">
+          <h3>Exam 2, and the reading list sets nothing</h3>
+          <p><b>The list prints &#8220;No Readings&#8221; against this date.</b> Exam 2 covered weeks 4 to 7 and took the class, so nothing in these two chapters was on it. Office hours on 30 November were cancelled, which she announced on 18 October.</p>
+        </div>
+      </div>
+      <div class="ses">
+        <div class="when"><b>Wednesday</b><span>2 December</span></div>
+        <div class="what">
+          <h3>Andrews chapters 2 and 3, forty four pages</h3>
+          <p><b>Both chapters belong to this class.</b> Chapter 2 is the philosophy: what a description commits you to, and two methods for working when the theory and the evidence are both unsettled. Chapter 3 is the history of the science. Chapter 3 keeps referring back to chapter 2, so chapter 2 goes first.</p>
+        </div>
+      </div>
+    </div>
+    <p class="sidenote">The reading guide of 16 November heads week 12 &#8220;November 30 to December 2&#8221; and lists both chapters with no split between the two classes. The split above is this guide's, and the Brightspace unit for week 12 carries no lecture notes, so these pages were written from the chapters alone.</p>
+  </section>
+
+  <section id="s-arg">
+    <h2>Every description of an animal already contains a theory of what it was doing, and the history of the science is a series of rules invented to control that and biased in their turn</h2>
+
+    <div class="keep">
+      <b>The claim that holds the week together</b>
+      A scientist watching an animal has to write something down, and there is no neutral thing to
+      write. &#8220;The child cuddled the dog&#8221; and &#8220;the child strangled the dog&#8221;
+      report the same arms and the same dog. Every rule proposed to keep the richer description
+      out, from Morgan's Canon to the null hypothesis, has carried a bias of its own in the
+      opposite direction.
+    </div>
+
+    <div class="body">
+      <p><b>Start with those two sentences.</b> A child picks up a dog. The first says the child meant well and the dog was content, the second says neither, and whichever you wrote is the thing your explanation will have to explain. So the word is already a hypothesis: describing a squirrel as remembering where it buried a nut commits you to something in the squirrel that stores and retrieves, and describing it as re-finding by smell commits you to something else. Nothing you can see settles which.</p>
+      <p><b>The obvious answer is to forbid the mental words, and it has been tried four times.</b></p>
+      <ol>
+        <li><b>C. Lloyd Morgan, 1894.</b> Never explain a behaviour by a higher mental process if a lower one will do. Known as Morgan's Canon and still taught.</li>
+        <li><b>John Watson and B. F. Skinner, from 1913.</b> Drop talk of minds entirely. Behaviour is a function of the environment, and anything unobservable is outside science.</li>
+        <li><b>The null hypothesis convention.</b> Take as your default the claim that the animal lacks the capacity, and keep it until the data forces you off it.</li>
+        <li><b>Neutral vocabulary.</b> Replace &#8220;friends&#8221; with &#8220;affiliative relations,&#8221; which Joan Silk proposed in 2002 and Clive Wynne defends.</li>
+      </ol>
+      <p><b>Andrews answers all four the same way.</b> Each looks like caution and each is a thumb on the scale. Caution about crediting an animal with too much is no more scientific than caution about crediting it with too little, and a convention that makes the first error hard and the second easy has chosen a side without arguing for it.</p>
+      <div class="kone"><b>If you keep one thing from the week.</b> Over-crediting animals has a
+      name, anthropomorphism, and a long literature. Under-crediting them had no name until
+      Andrews gave it one, anthropectomy, following Elliott Sober's point that the null hypothesis
+      convention manufactures it. A bias with no name is one nobody checks for, and that asymmetry
+      is the examinable claim.</div>
+    </div>
+
+    <div class="body">
+      <table class="rt">
+        <thead><tr><th>The chapter</th><th>What it adds</th><th>The case it runs on</th></tr></thead>
+        <tbody>
+          <tr><td><b>Chapter 2</b><span>Understanding Animal Behavior</span></td>
+              <td>Why a description is a hypothesis, how explanations at different levels stop being rivals, the two biases, and two working methods.</td>
+              <td>Squirrels recovering buried nuts, and vervet monkeys with three alarm calls</td></tr>
+          <tr><td><b>Chapter 3</b><span>The Science of Other Minds</span></td>
+              <td>The history: anecdote, Morgan's Canon, learning theory, behaviourism, ethology, and the methods used today.</td>
+              <td>Clever Hans the horse, who could do arithmetic until somebody checked</td></tr>
+        </tbody>
+      </table>
+      <p><b>How this follows from the term.</b> Week 11 asked whether animals have minds at all, and these chapters assume yes for some of them and ask what you may say next. Weeks 6 and 7 argued that values get into science through method, and here a rule about which hypothesis counts as the default decides results. Week 4 showed a scientific fact being built by a community, and Morgan's Canon is that community writing its own rules.</p>
+    </div>
+  </section>
+
+  <section>
+      <article class="rd p-close" id="ch2">
+        <div class="stripe"></div>
+        <div class="main">
+          <div class="head">
+            <h3><span class="ch">CH 2</span>Understanding Animal Behavior</h3>
+            <div class="who">Kristin Andrews, <em>The Animal Mind: An Introduction to the Philosophy of Animal Cognition</em>, second edition, Routledge, 2020</div>
+            <div class="meta"><span class="tag">Read properly</span><span>19 pp, printed pages 29 to 47</span></div>
+          </div>
+
+          <div class="why"><b>What you get out of this chapter.</b> Three definitions an examiner can ask for separately and which students run together: folk psychology, theory of mind, mindreading. Marr's three levels of explanation, which dissolves half the arguments in animal cognition. Three arguments against using folk psychology in science, each as premises with Andrews's reply. The pair anthropomorphism and anthropectomy, with the statistical convention that produces the second. And two named methods, the Sherlock Holmes method and the calibration method, each with a worked case.</div>
+
+          <h4 id="b-1" data-n="2.1">A description is a hypothesis, so the first scientific decision is made before any data arrives</h4>
+          <div class="qa">
+            <b>The question</b>
+            If you have to write down what an animal did before you can explain it, what has the writing already decided?
+          </div>
+
+          <div class="body">
+            <p><b>Andrews opens with the child and the dog, and every animal case in the chapter works the same way.</b> A dog rides a sled down a hill: is that playing? A monkey lifts a stunned monkey off the train tracks: is that rescuing a friend? Each word brings a claim about what the animal wanted and understood, and the explanation has to account for whatever the word claimed.</p>
+            <p><b>Which gives the chapter its shape.</b> Sections one to three are about the vocabulary we reach for and whether science may use it. Section four is two methods for working when you are unsure of both the vocabulary and the animal.</p>
+          </div>
+
+          <h4 id="b-2" data-n="2.2">Folk psychology, theory of mind and mindreading are three different things, and Quine's linguist shows why interpreting is hard</h4>
+          <div class="qa">
+            <b>The question</b>
+            What exactly is the everyday way of understanding other creatures, and how reliable is it?
+          </div>
+
+          <div class="body">
+            <p><b>Start with how you predict a person.</b> The professor turns up at nine because she believes class starts at nine. Chaser the border collie fetches a frisbee because she understands that her human wants one. Treating actions as caused by beliefs, desires, moods, personality and position in a group is the everyday practice, and it is called <b>folk psychology</b>.</p>
+            <p><b>The name came in with an attack on it.</b> Paul Churchland's paper of 1981, &#8220;Eliminative materialism and the propositional attitudes,&#8221; argued that folk psychology is a theory in the way astrology is a theory, and radically false: there are no beliefs and no desires, the way there are no vital forces. Jerry Fodor replied in 1987 that losing it would be the end of the world, since nobody could predict anybody.</p>
+            <p><b>Churchland lost the conclusion and won the framing.</b> Almost everybody accepted that our everyday understanding works like a theory, and David Premack and Guy Woodruff coined <b>theory of mind</b> for understanding others by what they believe and want, then asked whether chimpanzees have one.</p>
+            <p><b>Three terms get used interchangeably and Andrews separates them.</b></p>
+            <table class="rt">
+              <thead><tr><th>Term</th><th>What it covers</th><th>How wide</th></tr></thead>
+              <tbody>
+                <tr><td><b>Folk psychology</b></td><td>Seeing others as agents with goals they act towards. You can do this with no account of what causes the goal-directed behaviour.</td><td>The widest. The other two sit inside it.</td></tr>
+                <tr><td><b>Theory of mind</b></td><td>Understanding others through a theory, mostly about how beliefs and desires combine to cause what somebody does.</td><td>Narrower, and theoretical.</td></tr>
+                <tr><td><b>Mindreading</b></td><td>Attributing a particular mental state. You can mindread a belief, a perception or an emotion, and these come apart.</td><td>Narrowest, and always of something specific.</td></tr>
+              </tbody>
+            </table>
+            <p><b>A <b>propositional attitude</b> is the technical piece inside theory of mind.</b> &#8220;It is raining&#8221; is a proposition. You can believe it, doubt it or want it, and each is an attitude towards that content.</p>
+          </div>
+
+          <div class="body">
+            <p><b>Now the reliability question.</b> W. V. O. Quine asked what a linguist does when dropped into a community whose language nobody has recorded.</p>
+            <div class="quo">
+              <blockquote>A rabbit scurries by, the native says &#8216;Gavagai&#8217;, and the linguist notes down the sentence &#8216;Rabbit&#8217; (or &#8216;Lo, a rabbit&#8217;) as a tentative translation, subject to testing in further cases.</blockquote>
+              <div class="src">Quine, <em>Word and Object</em>, 1960, p. 29, quoted by Andrews, printed p. 32</div>
+            </div>
+            <p><b>In plain words:</b> the linguist guesses a meaning from what was happening when the word was said, then checks the guess against more rabbits.</p>
+            <p><b>Quine's point is that the checking never finishes.</b> &#8220;There are undetached rabbit parts there&#8221; and &#8220;there is rabbitness there&#8221; fit everything the first translation fits, and no number of further rabbits separates them. He called this <b>radical translation</b> and concluded that one language has several equally good translations.</p>
+            <p><b>Cross-cultural misreading is the everyday version, and it is constant.</b> Americans who tell strangers to have a nice day read reserved British politeness as unfriendliness, and a Japanese woman hiding a laugh behind her hand is being polite, which Andrews's five-year-old daughter read as mean. If interpretation went wrong only through mistaken beliefs and desires this would be rare, so what is being read must also include traits, roles, moods and what a community expects. On a <b>pluralistic</b> view, folk psychology is a social competence, and the test of having it is telling agents from non-agents and faring well among them.</p>
+          </div>
+
+          <h4 id="b-3" data-n="2.3">Marr's three levels, and why two explanations that look like rivals usually are not</h4>
+          <div class="qa">
+            <b>The question</b>
+            When a cognitive explanation and a simple mechanical one are both offered for one behaviour, which wins?
+          </div>
+
+          <div class="body">
+            <p><b>Neither, most of the time, because there is no such thing as the explanation of a behaviour.</b> Ask why somebody goes to the gym. For longevity, because their body feels better, because they like the sauna, because it helps them concentrate, because their friends go, because it means cake later. All true at once.</p>
+            <p><b>David Marr sorted them into three levels in 1982</b>, writing about vision, and the scheme is now used for any cognitive system.</p>
+            <table class="rt">
+              <thead><tr><th>Level</th><th>What it answers</th><th>The gym, and pain</th></tr></thead>
+              <tbody>
+                <tr><td><b>Computational</b><span>the high level</span></td><td>What is the system for? What is the goal?</td><td>Living longer. Avoiding tissue damage</td></tr>
+                <tr><td><b>Algorithmic</b></td><td>What procedure achieves that goal?</td><td>Feeling good, concentrating better. Pulling away from the heat</td></tr>
+                <tr><td><b>Implementation</b><span>the low level</span></td><td>How is it built out of matter?</td><td>More oxygen, endorphins released. Nociceptors signalling the spinal cord</td></tr>
+              </tbody>
+            </table>
+            <p><b>Which level a researcher picks follows from their theory of mind.</b> A functionalist works at the algorithmic level: a mental state is defined by the role it plays, so the material is beside the point, which is <b>multiple realizability</b>. Humans and spiny fish have different pathways for tissue damage and the same functional description, so the functionalist says both feel pain. An identity theorist works at the implementation level, looks for human pain's machinery in the fish, finds no neocortex, and says no pain.</p>
+            <p><b>Andrews's objection to the second runs through brain plasticity.</b> After a stroke, people relearn walking using different parts of the brain. Tie a behaviour tightly to one brain area and you have to say the rehabilitated person is no longer walking, which is absurd.</p>
+          </div>
+
+          <div class="exm">
+            <b>Example &middot; the test that tells a rival from a partner</b>
+            <p>Suppose Chaser's response to a thousand object names turns out to be explainable by associations between stimuli. She fails to understand the words only if associating and understanding exclude each other, and children learn words by association and understand them. So the two stories are answers at different levels and both hold.</p>
+            <p><b>What this costs an argument.</b> Inference to the best explanation is only as good as the list of rivals you generated. If every candidate on the list is compatible with the others, you have no rivals and the inference has nothing to do.</p>
+          </div>
+
+          <h4 id="b-4" data-n="2.4">Three arguments for keeping folk psychology out of science, and what Andrews does to each</h4>
+          <div class="qa">
+            <b>The question</b>
+            Comparative psychologists have spent decades trying to ban mental vocabulary. On what grounds?
+          </div>
+
+          <div class="body">
+            <p><b>First the name for the worry.</b> <b>Anthropomorphism</b> is attributing human psychological, social or normative properties to other animals, &#8220;usually with the implication it is done without sound justification,&#8221; in Sara Shettleworth's definition. Talking bears in cartoons bother nobody, and Brian Keeley's scheme separates that harmless kind from the kind that gets into papers.</p>
+            <figure class="pic">
+              <div class="dg">
+              <svg viewBox="0 0 560 234" role="img" aria-labelledby="dg-anth12" style="width:100%;height:auto">
+                <title id="dg-anth12">Keeley's branching division of anthropomorphism into imaginative and interpretive, with interpretive splitting into categorical and situational, and categorical splitting into by species and by predicate.</title>
+                <text class="dg-m dg-dim" x="10" y="14" font-size="11" style="font-family:var(--mono)">ONLY THE RIGHT-HAND BRANCHES ARE A SCIENTIFIC PROBLEM</text>
+                <rect class="dg-box" x="200" y="28" width="160" height="30" rx="3"/>
+                <text class="dg-t" x="280" y="48" font-size="12.5" text-anchor="middle"><tspan font-weight="600">Anthropomorphism</tspan></text>
+                <path class="dg-ln" d="M280 58v14H120v16M280 58v14h160v16" stroke-width="1.2"/>
+                <rect class="dg-box" x="40" y="88" width="160" height="30" rx="3"/>
+                <text class="dg-t" x="120" y="108" font-size="12.5" text-anchor="middle">Imaginative</text>
+                <rect class="dg-box dg-hi" x="360" y="88" width="160" height="30" rx="3"/>
+                <text class="dg-t" x="440" y="108" font-size="12.5" text-anchor="middle"><tspan font-weight="600">Interpretive</tspan></text>
+                <path class="dg-ln" d="M440 118v14H340v16M440 118v14h100v16" stroke-width="1.2"/>
+                <rect class="dg-box" x="260" y="148" width="160" height="30" rx="3"/>
+                <text class="dg-t" x="340" y="168" font-size="12.5" text-anchor="middle">Categorical</text>
+                <rect class="dg-box" x="440" y="148" width="112" height="30" rx="3"/>
+                <text class="dg-t" x="496" y="168" font-size="12.5" text-anchor="middle">Situational</text>
+                <path class="dg-ln" d="M340 178v12h-80v16M340 178v12h80v16" stroke-width="1.2"/>
+                <rect class="dg-box" x="180" y="202" width="160" height="28" rx="3"/>
+                <text class="dg-t" x="260" y="220" font-size="12" text-anchor="middle">By species</text>
+                <rect class="dg-box" x="350" y="202" width="140" height="28" rx="3"/>
+                <text class="dg-t" x="420" y="220" font-size="12" text-anchor="middle">By predicate</text>
+              </svg>
+              </div>
+              <figcaption><b>Keeley's division, redrawn from Andrews's figure 2.1.</b> Imaginative anthropomorphism is the talking bear and raises nothing. Interpretive anthropomorphism is a researcher asking whether a folk psychological word applies, and it splits by how far the objection reaches: a categorical sceptic rules out a whole species or a whole predicate in advance, a situational sceptic objects to this attribution in this study.</figcaption>
+            </figure>
+            <p><b>Only one of the two sceptics is arguing about evidence.</b> J. S. Kennedy is a <b>categorical</b> sceptic: asking whether animals have personality traits is a category mistake, like asking the colour of the number two, so his objection arrives before any experiment. A <b>situational</b> sceptic says this attribution in this paper is unwarranted, which is an ordinary scientific complaint.</p>
+            </div>
+
+          <div class="body">
+            <p><b>Argument one, that the concepts are unscientific.</b></p>
+            <ol>
+              <li>Folk psychology consists of unscientific concepts.</li>
+              <li>Unscientific concepts have no role to play in science.</li>
+              <li>Therefore folk psychology has no role to play in the science of animal cognition.</li>
+            </ol>
+            <p><b>Andrews denies the first premise three times over.</b> A scientific concept is one that supports the growth of scientific knowledge, and belief and desire have carried decades of cognitive psychology, including work on prelinguistic infants, so the reply that they only suit talkers fails. Nobody can say where the boundary runs either: memory, hunger and fear need no psychology course and are used throughout scientific psychology, and defining the anthropomorphic concepts as the ones that apply only to humans begs the question, since whether a property is uniquely human is what the research was going to find out. And folk and scientific psychology are continuous, as scientific physics started from folk physics, dropping souls from the folk side and vital forces from the scientific side.</p>
+          </div>
+
+          <div class="body">
+            <p><b>Argument two says folk psychology presumes sophisticated processes where simple associative ones suffice, so we should use the simplest mechanism available.</b> Both premises go. The first assumes the two are competitors, and a folk psychological explanation at the computational level and an associative one at the algorithmic level are not. The second assumes simplicity can be measured across the two, and associations get very complicated.</p>
+            <p><b>Argument three is Cecilia Heyes's, and it concedes nothing about animals.</b> She holds that folk psychology commits a double error, first producing an unscientific explanation of human behaviour and then applying it to animals.</p>
+            <ol>
+              <li>Folk psychology involves appealing to inaccurate causes of human behaviour.</li>
+              <li>Inaccurate causes for human behaviour cannot serve as good explanations for animal behaviour.</li>
+              <li>Folk psychology cannot serve as a good explanation for animal behaviour.</li>
+            </ol>
+            <p><b>Andrews grants that premise one is sometimes true</b>, and this is where the chapter's best word arrives. Cameron Buckner's <b>anthropofabulation</b> names a two-step error: first you confabulate, meaning you invent a flattering account of how your own mind works, and then you are anthropocentric, meaning you test animals against that invented standard. <b>Anthropocentrism</b> on its own is treating humans as the measure of everything else.</p>
+            <p><b>The evidence that we confabulate comes from human psychology.</b> Priming, systematic discounting of future rewards and an implicit number system all run below awareness, so the account you give of your own behaviour leaves them out.</p>
+          </div>
+
+          <div class="exm">
+            <b>Example &middot; the termite mound, which looks designed and is not</b>
+            <p>A termite mound in the Miombo woodland of the Congo, some between 680 and 2,200 years old, looks like an architect's work. The termites roll balls of mud that pick up a chemical scent as they are worked, then carry each ball to wherever that scent is strongest, so the biggest pile attracts more and columns grow. A termite on top of one column catches the scent of a nearby one and sets its ball on the side facing it, which over time makes an arch.</p>
+            <p><b>Two rules and no plan.</b> Andrews prints this as the case for the other side: intuition about what a structure required is no evidence of what produced it.</p>
+          </div>
+
+          <h4 id="b-5" data-n="2.5">The opposite bias has a name now, and a statistical convention manufactures it</h4>
+          <div class="qa">
+            <b>The question</b>
+            If over-crediting animals is a bias, what is under-crediting them, and why is only one of them policed?
+          </div>
+
+          <div class="body">
+            <p><b>Andrews names the second one.</b> <b>Anthropectomy</b> is the unjustified denial of human psychological, social or normative properties to other animals. She introduced the term with Brian Huss in 2014, after Elliott Sober identified the bias without naming it.</p>
+            <p><b>Sober's point is that routine statistical practice produces it.</b> Two conventions combine. The <b>null hypothesis</b> is framed as the opposite of what the scientist is testing, so investigating theory of mind in turtles, your null hypothesis is that turtles have none. And a false negative is treated as the safer error, so psychologists are trained to prefer missing something that is there over finding something that is not.</p>
+            <p><b>The two errors have deliberately bland names.</b> A <b>type I error</b> is rejecting a null hypothesis that is in fact true. A <b>type II error</b> is failing to reject a null hypothesis that is in fact false. Put the conventions together and the claim that the turtle has nothing is presumed innocent while the claim that it has something must prove itself.</p>
+            <div class="quo">
+              <blockquote>some hypotheses should be presumed innocent until proven guilty, while others should be regarded as having precisely the opposite status</blockquote>
+              <div class="src">Sober 2005, p. 97, quoted by Andrews, printed p. 39</div>
+            </div>
+            <p><b>Sober's recommendation is to stop arguing about both biases and collect more data.</b></p>
+            <div class="kone"><b>If you keep one thing.</b> Anthropomorphism and anthropectomy are
+            mirror biases, and the null hypothesis convention plus the preference for false
+            negatives builds the second one into standard practice. Andrews's conclusion is the
+            line to quote: asking whether other animals have human properties is a question and
+            not a mistake. You cannot know a property is uniquely human until you look for it
+            elsewhere.</div>
+          </div>
+
+          <h4 id="b-6" data-n="2.6">The Sherlock Holmes method: work out what the animal ought to believe, then set a trap</h4>
+          <div class="qa">
+            <b>The question</b>
+            With no settled theory of the mental states in play, how do you test which interpretation of a behaviour is right?
+          </div>
+
+          <div class="body">
+            <p><b>The setting is Kenya in 1983.</b> Dorothy Cheney and Robert Seyfarth were studying vervet monkeys, which give different alarm calls for snakes, eagles and leopards, each producing its own response: the leopard call sends the group up a tree, the eagle call into bushes or looking up. The open question was whether the eagle call means something like &#8220;there is an eagle,&#8221; which would make it referential, or whether every call means &#8220;take cover&#8221; and the monkeys then look around.</p>
+            <p><b>The playback experiment separates them.</b> Hide a speaker in the grass and play a call with no predator anywhere. The monkeys ran up trees for the leopard call and dived into the bushes for the eagle call, with nothing present to look at, so the calls carry which danger it is.</p>
+            <p><b>Daniel Dennett was there, and saw Quine's radical translation happening in a field.</b> He distinguishes three <b>stances</b>, which are three ways of looking at a system.</p>
+            <table class="rt">
+              <thead><tr><th>Stance</th><th>You treat the thing as</th><th>A corkscrew</th></tr></thead>
+              <tbody>
+                <tr><td><b>Intentional</b></td><td>An agent with beliefs and desires, described in folk psychological terms.</td><td>Not applicable, since nothing is gained by it</td></tr>
+                <tr><td><b>Design</b></td><td>A designed artifact, explained by what it was made to do. For a living thing, by what it evolved to do.</td><td>A waiter's corkscrew and a Screwpull get the same description: they open bottles</td></tr>
+                <tr><td><b>Physical</b></td><td>An object, explained by the matter it is made of. Marr's implementation level.</td><td>Two different descriptions, since they are built differently and work differently</td></tr>
+              </tbody>
+            </table>
+            <p><b>Dennett's <b>intentional systems theory</b> says the intentional stance is what identifies a minded agent</b>, so anything whose behaviour can be predicted reliably and in volume from that stance is an <b>intentional system</b>. His <b>method of disqualification</b> is the test for when it does not apply. Take the intentional stance towards a kitchen table: it believes people are nearby and wants to stay still, so it will not move. You already knew the table would not move, so the stance bought nothing and the table is out.</p>
+            <div class="quo">
+              <blockquote>A system's beliefs are those it ought to have, given its perceptual capacities, its epistemic needs, and its biography&#8230;A system's desires are those it ought to have, given its biological needs and the most practical means of satisfying them&#8230;A system's behavior will consist of those acts that it would be rational for an agent with those beliefs and desires to perform.</blockquote>
+              <div class="src">Dennett 1987, p. 49, quoted by Andrews, printed p. 43</div>
+            </div>
+            <p><b>In plain words:</b> work out what this creature, with these senses and this life, must have picked up and must want, then ask what a sensible agent in that position would do, and go and see whether it does it. How much the result is worth depends on how many predictions come out right.</p>
+          </div>
+
+          <div class="exm">
+            <b>Example &middot; why it is named after Holmes</b>
+            <p>In &#8220;A Scandal in Bohemia&#8221; Holmes has to find a photograph Irene Adler has hidden. He assumes she values it above everything she owns and knows where it is, predicts that if the house seemed to be burning she would go to it before the door, and sets off a smoke bomb with people running past shouting fire. She goes straight to the hiding place.</p>
+            <p><b>Every piece maps onto the method.</b> A presumed desire, a presumed belief, a prediction about what would be rational given both, and an arranged situation that forces the issue. That is what a playback experiment does to a vervet.</p>
+          </div>
+
+          <h4 id="b-7" data-n="2.7">The calibration method: revise the concept and the finding against each other until they stop moving</h4>
+          <div class="qa">
+            <b>The question</b>
+            What do you do when you are unsure of the animal and unsure of the mental concept you are using to describe it?
+          </div>
+
+          <div class="body">
+            <p><b>You work on both at once, and Andrews's name for that is the calibration method.</b> It lets you investigate a mental property without being certain what the word means and without first fixing an <b>operational definition</b>, meaning an identification of the concept with one observable measure.</p>
+            <p><b>The machinery is reflective equilibrium</b>, which Plato, Karl Popper, John Rawls and Nelson Goodman all use. Start with your beliefs and your observations, use the observations to revise the beliefs, use the beliefs to revise what you count as an observation, and keep going until the two settle. Set that against what Kuhn called normal science, where you take an accepted theory and a set of methods as given and the framework is not up for revision. Calibration is for the cases where it has to be.</p>
+          </div>
+
+          <div class="exm">
+            <b>Example &middot; gold, before anybody knew what gold was</b>
+            <p>Gold was valued, coined and fought over for thousands of years with the category fixed by how the metal looked, which let in metals of different atomic weights and chemical structures, pyrite included. Metalworkers kept finding that some of the supposed gold behaved differently from the rest, which was the reason to split the category and decide which half the word would keep. The concept changed because of what the investigation found.</p>
+          </div>
+
+          <div class="body">
+            <p><b>Run a mental concept through the same loop and the stages are these.</b></p>
+            <ol>
+              <li><b>Observe.</b> Squirrels run around with nuts and dig them up later.</li>
+              <li><b>Describe, which is already to categorise.</b> Call it remembering, and you have filed it under a folk psychological concept.</li>
+              <li><b>Make it testable.</b> If squirrels remember where they cached, they will return to their own caches.</li>
+              <li><b>Study it.</b> Let captive squirrels cache in their own enclosures, then release a squirrel into another squirrel's enclosure and count what gets recovered. Squirrels do worse on somebody else's cache, so they are not simply sniffing the nuts out. Jacobs and Liman ran this in 1991.</li>
+              <li><b>Recalibrate the concept.</b> Finding your own nuts is not reliving the burying, the way you can relive a family celebration. So split the word: <b>semantic memory</b> is recall of facts, <b>episodic memory</b> is reliving your own past. The squirrels have shown the first and nothing yet about the second.</li>
+              <li><b>Go round again with the sharper concept.</b> Ask whether squirrels remember anything outside nut caching. If nothing else in their lives looks like remembering, that is evidence against reading the caching as memory, so long as memory is a general capacity and no single trick.</li>
+            </ol>
+            <div class="kone"><b>If you keep one thing.</b> Both methods accept that the description
+            is a hypothesis. The Sherlock Holmes method tests it by predicting what the animal
+            will do next, so a failed prediction costs you the attribution. The calibration method
+            tests the concept as well, so a surprising result can split the word in two, which
+            is what semantic and episodic memory are. Name the squirrel case, since it carries
+            both halves.</div>
+          </div>
+
+          <div class="mynote">
+            <b>My note</b>
+            <span>Learn the three definitions in 2.2 as three, since an exam question that asks for folk psychology and gets theory of mind has been answered wrongly. Marr's levels are the most usable thing in the chapter: almost any &#8220;is it really cognition or just association&#8221; question can be answered by asking which level each explanation is at. The three numbered arguments in 2.4 are already in exam form, with premises and a reply.</span>
+          </div>
+        </div>
+      </article>
+  </section>
+
+  <section>
+      <article class="rd p-close" id="ch3">
+        <div class="stripe"></div>
+        <div class="main">
+          <div class="head">
+            <h3><span class="ch">CH 3</span>The Science of Other Minds</h3>
+            <div class="who">Kristin Andrews, <em>The Animal Mind: An Introduction to the Philosophy of Animal Cognition</em>, second edition, Routledge, 2020</div>
+            <div class="meta"><span class="tag">Read properly</span><span>25 pp, printed pages 48 to 72</span></div>
+          </div>
+
+          <div class="why"><b>What you get out of this chapter.</b> A dated history with names attached: Darwin and Romanes on anecdote, Morgan and his Canon, Thorndike, Pavlov, Watson and Skinner on learning, Hebb and K&#246;hler on insight, Heinroth, Lorenz, von Frisch and Tinbergen on ethology. Romanes's two-step method with the objections to each step as premises. Morgan's Canon quoted, with the standard criticism and the two proposed replacements. Tinbergen's four questions, which are asked for by name and in order. And Clever Hans, the one case everybody in this field is expected to know.</div>
+
+          <h4 id="c-1" data-n="3.1">Darwin and Romanes built a method out of stories, and every step of it can be attacked</h4>
+          <div class="qa">
+            <b>The question</b>
+            What was the original scientific method for finding out about animal minds, and what was wrong with it?
+          </div>
+
+          <div class="body">
+            <p><b>Here is the kind of evidence it ran on.</b> Darwin reports a story from the zoologist Andrew Smith, who watched it himself at the Cape of Good Hope. An officer had been tormenting a baboon. Seeing him coming for Sunday parade, the baboon poured water into a hole, made thick mud quickly and threw it over him as he passed, to the amusement of the bystanders. For a long time afterwards the baboon was delighted whenever it saw the man.</p>
+            <p><b>The story is easy to follow, and that is the problem.</b> You read revenge, satisfaction and memory into it without effort, because you would read a human that way. For a human you could ask, and you have years of watching other humans to go on. For the baboon there is nothing else.</p>
+            <p><b>Aristotle made the same move long before any of them</b>, in <em>The History of Animals</em>: in most animals there are traces of qualities that are sharper in humans, gentleness or fierceness, courage or timidity, and some of those differ from the human version only in quantity. Darwin's <b>Mental Continuity Thesis</b> is that claim with evolution behind it, stated as there being &#8220;no fundamental difference between man and the higher mammals in their mental faculties.&#8221;</p>
+            <p><b>His reasoning is that close relatives share everything else.</b> Species separate gradually, so animals that look alike and act alike probably think alike, which is the licence for Darwin writing about curiosity, imagination, wonder and misery in animals. He kept one human exception: humans improve faster than any other animal, and he puts that down to speech and to handing down what has been learned.</p>
+          </div>
+
+          <div class="body">
+            <p><b>George Romanes turned the stories into a method, and he is credited with founding comparative psychology.</b> Andrews calls what he did <b>anecdotal anthropomorphism</b>: anecdotal because the data are stories, told by him or to him, sometimes at second or third hand, and anthropomorphic because each story is explained by a human property. It has two steps. Observe the behaviour, or accept somebody's story about it. Then introspect and reason by analogy: ask what you would be feeling if you did that, and attribute the same state to the animal.</p>
+            <div class="quo">
+              <blockquote>if we find a dog or a monkey exhibiting marked expressions of affection, sympathy, jealousy, rage, etc., few persons are sceptical enough to doubt that the complete analogy which these expressions afford with those which are manifested by man, sufficiently prove the existence of mental states analogous to those in man of which these expressions are the outward and visible signs.</blockquote>
+              <div class="src">Romanes, <em>Animal Intelligence</em>, 1912 printing, pp. 8 to 9, quoted by Andrews, printed p. 52</div>
+            </div>
+            <p><b>Romanes knew the method was weak and used it anyway</b>, because he wanted general principles of intelligence and nothing else was available. His goal in <em>Animal Intelligence</em> was to sort species into levels of intelligence, with comparative anatomy as the model.</p>
+          </div>
+
+          <div class="exm">
+            <b>Example &middot; Darwin on the bowerbird, and what a century of work replaced it with</b>
+            <p>Darwin wrote that hummingbird nests and bowerbird display avenues are ornamented with brightly coloured objects, and that this shows the birds get pleasure from looking at them. The reasoning is that we decorate for pleasure, so they must too, and no other hypothesis is considered.</p>
+            <p>What the male bowerbird builds is two parallel stick walls with an avenue running out from them, laid with stones, bones, shells and sometimes bottlecaps, small objects near the walls and large ones further away. When he displays at the far end and the female watches from between the walls, the gradient makes him look bigger, and males with better bowers mate more. Endler and colleagues published this in 2010.</p>
+            <p><b>So the likely story is selection, and no bird works anything out.</b> Females came to prefer males who look bigger, and the building behaviour was selected for over generations.</p>
+          </div>
+
+          <h4 id="c-2" data-n="3.2">Step one fails on base rates, step two fails on what a dolphin's open mouth means</h4>
+          <div class="qa">
+            <b>The question</b>
+            Romanes's two steps each break in their own way. Which way?
+          </div>
+
+          <div class="body">
+            <p><b>Romanes saw the first problem himself: people make stories up.</b> So he set three criteria for accepting an anecdote. The observer should ideally be a known individual with some status; if not, and the claim matters enough to consider, ask whether there was much opportunity for a bad observation; and check whether anybody else independently saw the same thing.</p>
+            <p><b>Which amounts to trusting upper-class white men, and status has nothing to do with the real weakness.</b> That weakness is the missing <b>base rate</b>, meaning how often the animal does this anyway. A story with no context cannot be analysed statistically, so rivals cannot be ruled out, and it leaves out the animal's history, so a clever-looking act may be the residue of training nobody mentioned. Storytellers also select: you hear the exciting thing and never the hours of nothing in between, which for science carry the same information.</p>
+            <ol>
+              <li>Data that ignores base rates or historical facts does not provide reliable evidence.</li>
+              <li>Anthropomorphic anecdotes about animal behaviour tend to ignore base rates and historical facts.</li>
+              <li>Therefore anthropomorphic anecdotes do not provide reliable evidence.</li>
+            </ol>
+            <p><b>Some ethologists reject premise two and keep going.</b> An <b>incident report</b> is an anecdote that does record base rates, history and what is typical for the species. Others threw out anecdote altogether in favour of experiments, which give repeatable conditions, a known history, many subjects and statistics.</p>
+          </div>
+
+          <div class="exm">
+            <b>Example &middot; Clever Hans, 1900s Berlin</b>
+            <p>A Russian trotting horse named Hans could do arithmetic, read German and recognise musical notes. Asked to add two and three he tapped his hoof five times, and audiences were convinced.</p>
+            <p>Oskar Pfungst watched more closely and found that Hans's owner was cuing him, without meaning to, about when to start and when to stop tapping. The horse was reading the man.</p>
+            <p><b>Hans was clever, and about something else entirely.</b> He did not know arithmetic and he did know how to please his trainer, which is a real capacity nobody had been testing for. This is the case that killed the anecdote in comparative psychology and the reason experimenters now work blind.</p>
+          </div>
+
+          <div class="body">
+            <p><b>Now step two, which has two faults of its own.</b> The first is that categorising is already interpreting, and Colin Allen and Marc Bekoff separate two ways of doing it. A <b>formal</b> description gives the movements of the body: the dog's front end lowered, the forepaws bent and extended, the hind end and tail up. A <b>functional</b> description gives what the behaviour is for: a play bow, a signal that the dog is ready to play.</p>
+            <p><b>Each loses something the other keeps.</b> The formal one will not tell somebody who does not know dogs that there is no danger, and the bow is what tells other dogs that the jaw snapping around it is play. The functional one can be over-read, and following Darwin's bowerbird reasoning you could decide dogs bow to show respect. To describe functionally you need a theory of what is normal for the species, and with that in hand it is usually preferable. Robert Hinde's reasons from 1970: it groups similar behaviours together even when a piece is missing, it produces fewer data sets and so stronger statistics, and it carries information about causes and consequences.</p>
+            <p><b>The second fault is introspection, and the evidence against it is an experiment on people.</b> Richard Nisbett and Timothy Wilson, in 1977, showed subjects four identical pairs of pantyhose under cover of a consumer survey. Most preferred the rightmost pair and, asked why, said confidently that it was the softest or had the nicest colour. Not one mentioned the position, so every explanation given was of a cause that could not have operated.</p>
+            <p><b>Romanes saw the analogy problem and said there was no alternative</b>, since the weaker the resemblance the weaker the inference, so sympathy in a bee is a worse bet than sympathy in a dog, and the choice is to make the inference or to refuse to think about the subject at all. <b>Andrews's reply is that knowing how a jealous human acts tells you nothing about what a jealous honeybee looks like.</b> And expertise decides it. A bottlenose dolphin with its mouth open reads to a tourist as a smile, and anybody who has worked with dolphins knows that a toothy open mouth is aggression or hunger, and a reason to get out of the water.</p>
+            <div class="kone"><b>If you keep one thing.</b> The charge against Darwin and Romanes is
+            not that they used folk psychology. It is that they stopped at interpretation and
+            never tested it, and an interpretation earns its place by predicting what happens
+            next. Treating the bowerbird as a small artist makes false predictions, which is what
+            is wrong with it.</div>
+          </div>
+
+          <h4 id="c-3" data-n="3.3">Morgan's Canon bans the higher explanation, and nobody can say what makes one higher</h4>
+          <div class="qa">
+            <b>The question</b>
+            What rule replaced the anecdote, and does it actually tell a scientist what to do?
+          </div>
+
+          <div class="body">
+            <p><b>Morgan's case is a fox terrier called Tony</b>, who let himself out of the garden by pushing his head under the gate latch, lifting it, and waiting for the gate to swing. The natural reading is that he had a goal and knew how to get it, and Morgan splits that in two. Either Tony responded to the situation in front of him and saw the latch as liftable, with no analysis of how the gate worked, or he applied general knowledge about latches to this case. Rational thought, for Morgan, is conceptual thought that works through general principles, so only the second is rational.</p>
+            <div class="quo">
+              <blockquote>in no case is an animal activity to be interpreted in terms of higher psychological processes, if it can be fairly interpreted in terms of processes which stand lower in the scale of psychological evolution and development</blockquote>
+              <div class="src">Morgan 1903, p. 292, quoted by Andrews, printed p. 58</div>
+            </div>
+            <p><b>In plain words:</b> if a dimmer explanation will fit the facts, use the dimmer one. His own gloss says what the dimmer one is: assume the animal's inferences are perceptual, meaning worked from what it can sense, until some well-observed fact forces you to bring in reason. A dog could learn to open a gate without general principles, so Tony gets the perceptual reading.</p>
+          </div>
+
+          <div class="body">
+            <p><b>Three things about Morgan that get lost when the Canon is quoted alone.</b></p>
+            <ol>
+              <li><b>He thought animals have minds.</b> His autobiography says his interest throughout was psychological, getting at the mind of the chick or the dog and generalising about mental evolution. The Canon was never meant to rule mental explanations out.</li>
+              <li><b>He accepted anecdotes, reluctantly.</b> What he rejected was the romantic reading of them and the unsystematic way Romanes collected them.</li>
+              <li><b>The Canon applies to humans too.</b> He called it hard: interpreting an animal means learning to see your own mind working at levels well below your top level of self-aware reflection. Call that <b>Morgan's Challenge</b>. The Canon draws no line between humans and other species.</li>
+            </ol>
+            <p><b>He also kept introspection, for a stated reason.</b> Watching behaviour gives you what he calls the body-story and never the mind-story, and the mind-story is always imputed, meaning you put yourself in the other's place, which he says must always be hazardous. Wilhelm Wundt had made introspection the standard method in Europe, so this was the ordinary position.</p>
+            <p><b>That part is now rejected and the Canon is still taught.</b> The criticism, pressed by Sober, de Waal, Allen-Hermanson and Fitzpatrick, is that it gives no usable advice, because nobody can say what makes a process higher or lower, and reading higher as cognitive and lower as associative puts you back to comparing two levels of explanation that are not rivals.</p>
+            <p><b>Two replacements are on offer.</b> Sober says drop the Canon and do empiricism. Simon Fitzpatrick proposes <b>evidentialism</b>: endorse no explanation of a behaviour in terms of one cognitive process if the evidence gives no reason to prefer it to an explanation in terms of a different one, higher or lower. Both say to stop treating animal minds as a special problem, use inference to the best explanation, and say nothing until the evidence warrants it.</p>
+            <div class="kone"><b>If you keep one thing.</b> Morgan's Canon says to prefer the lower
+            psychological process whenever it fits. The standard objection is that nobody has a
+            scale of higher and lower that survives inspection, and reading it as cognitive versus
+            associative mixes Marr's levels. Fitzpatrick's evidentialism replaces the ranking with
+            the evidence, and that swap is the examinable move.</div>
+          </div>
+
+          <h4 id="c-4" data-n="3.4">Thorndike, Pavlov and the behaviourists built a science by throwing the mind out</h4>
+          <div class="qa">
+            <b>The question</b>
+            What did animal psychology look like once introspection was abandoned?
+          </div>
+
+          <div class="body">
+            <p><b>Edward Thorndike heard Morgan lecture at Harvard in 1896 and took half of what he said.</b> He kept the experiment and dropped the introspection, since only the person introspecting can see their own mind and nobody can check it, while behaviour can be watched and counted by many people.</p>
+            <p><b>His experiment was a hungry cat in a puzzle box.</b> A cat that had escaped once had to rediscover the solution when put back, and over many trials the time came down. So cat learning is trial and error and no sudden insight, though once learned the trick transfers to a similar box.</p>
+            <p><b>Out of that came three laws.</b></p>
+            <table class="rt">
+              <thead><tr><th>Law</th><th>What it says</th></tr></thead>
+              <tbody>
+                <tr><td><b>Effect</b></td><td>A stimulus and a response bind more strongly when the response brought satisfaction, and more weakly when it brought annoyance.</td></tr>
+                <tr><td><b>Readiness</b></td><td>Satisfaction is carrying out an act you were ready to perform. Annoyance is being blocked from one, or forced into one you were not ready for.</td></tr>
+                <tr><td><b>Exercise</b></td><td>Connections strengthen with use and weaken with disuse.</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+          <div class="body">
+            <p><b>Ivan Pavlov found the mechanism by accident.</b> In the 1890s he was studying gastric function in dogs, measuring saliva through a tube fitted at the side of the mouth, and noticed they salivated before the food arrived. So he put a light or a bell in front of the feeding, and the dogs came to drool at the signal alone.</p>
+            <p><b>The vocabulary is worth getting straight, since exams ask for it.</b> The food is the <b>unconditioned stimulus</b> and drooling at food the <b>unconditioned response</b>, needing no training. The bell is the <b>conditioned stimulus</b> and drooling at the bell the <b>conditioned response</b>. The whole thing is <b>classical conditioning</b>, and what it buys the animal is prediction.</p>
+            <p><b>Two sciences take the same finding in opposite directions.</b> A cognitive psychologist asks how the animal learns and answers in terms of changing strengths of association between mental representations. A behaviourist asks only under what conditions behaviour changes, and requires every mentalistic word to be redefined by something measurable: thirst becomes time since last drinking.</p>
+            <p><b>Behaviourism is John Watson's and B. F. Skinner's, and its ambition was respectability.</b> Watson's line of 1913 is that psychology as the behaviourist views it is a purely objective experimental branch of natural science. What that excludes is long: introspective reports, consciousness, mental representations, and associations between them.</p>
+            <p><b>What follows is a theory with no room for the organism.</b> Behaviour is a function of the environmental stimulus alone, shaped entirely by reward and punishment, so nothing intrinsic to the animal interacts with the stimulus. Any species will do, which is why rats and pigeons became the subjects, and why Skinner could say: give me a child and I will shape him into anything.</p>
+            <p><b>Skinner had to rewrite Thorndike to use him.</b> Satisfaction and annoyance are unobservable mental states, so he restates the law of effect as <b>operant conditioning</b>, also called instrumental learning: a behaviour followed by a reinforcer becomes more frequent, one followed by a punishment less frequent. Same finding, mentalistic words removed.</p>
+          </div>
+
+          <h4 id="c-5" data-n="3.5">Associative learning is where the Canon went wrong, because associations are not simple</h4>
+          <div class="qa">
+            <b>The question</b>
+            Psychologists read Morgan's Canon as saying to prefer association over reasoning. Is association the lower process?
+          </div>
+
+          <div class="body">
+            <p><b>Here is how the reading became standard.</b> Behaviourists explain everything by associative learning, so association looks like the basic way to learn and becomes the lower process the Canon says to prefer. Shettleworth records the convention plainly: lower usually means associative learning, higher means reasoning, planning and insight. Morgan never said it.</p>
+            <p><b>Three findings make association look much less simple.</b></p>
+            <ol>
+              <li><b>Associations involve representations of the outcome.</b> Adams and Dickinson, 1981: teach the association, then lower the value of the reward, and the subject stops making the response. In human terms, learn that the lever gives chocolate ice cream, then develop an aversion to chocolate ice cream, and you leave the lever alone however many times you pressed it before.</li>
+              <li><b>A stimulus can have parts, and the parts can relate.</b> Train a rat that a tone means food only when a light is on and the light is a <b>positive occasion setter</b>. Train it that the tone means food except when the light is on and the light is a <b>negative occasion setter</b>. Holland set this out in 1992.</li>
+              <li><b>Learning transfers.</b> Rescorla, 1992: what is learned in one situation shows up in a new one, and that is still describable in terms of cognitive associations.</li>
+            </ol>
+            <p><b>So what is insight?</b> Psychologists describe it as the aha moment, and more carefully as an inference not made consciously. Donald Hebb, the source of the line that neurons which fire together wire together, makes it a kind of association: insight belongs to tasks in the middle band, too hard to do automatically and too easy to need long rote learning, and working on one you abandon a fruitless line of effort and switch, which is one association weakening and another strengthening.</p>
+            <p><b>Gestalt psychology said the opposite: insight is seeing the situation in a new way.</b> Wolfgang K&#246;hler's chimpanzees, published in 1925, were let into an enclosure with bananas hanging out of reach and three boxes on the floor, and they stacked the boxes and climbed up. K&#246;hler argued that no association could have produced it, because on the theory of the day an associative solution comes from previous experience of the same situation or from trial and error in a new one, and neither described what the chimpanzees did.</p>
+            <p><b>Hebb's reply is that both were running at once</b>, since outcome devaluation and occasion setting make associative learning complicated enough to do part of the work. Which leaves the ranking in ruins: nobody can say associations are always simpler than reasoning or insight, and the higher capacities may be elaborate versions of the same thing. Andrews adds a warning that cuts both ways, that an explanation gesturing at insight, or at simple association, without saying what is meant has pointed at an explanation and not given one.</p>
+          </div>
+
+          <h4 id="c-6" data-n="3.6">The ethologists went outside, and Tinbergen's four questions are the standard the field still uses</h4>
+          <div class="qa">
+            <b>The question</b>
+            While the behaviourists had rats in boxes, what was the other tradition doing, and what did it produce?
+          </div>
+
+          <div class="body">
+            <p><b>Walking through dunes and fields and watching animals that were not in cages.</b> <b>Ethology</b> is the biological study of behaviour, and it grew out of <em>tierpsychologie</em>, animal psychology, practised in Germany and Austria around 1900. The zoologist Oskar Heinroth started it, and his student Konrad Lorenz developed it with Karl von Frisch and their Dutch collaborator Nikolaas Tinbergen.</p>
+            <p><b>The disagreement with the behaviourists is about whether species matter.</b> Behaviourists treated rats, pigeons and humans as interchangeable. Ethologists held that each species evolved under its own pressures, and that you learn more from a living animal watched from birth to death in the place it lives than from the dead specimens under glass that nineteenth-century biology ran on.</p>
+            <p><b>Heinroth found imprinting</b>, a learning mechanism that forms an association after one exposure: a gosling imprints on its mother and follows her and no other adult. Lorenz, hand-rearing geese at his home research station, was the first thing his hatchlings saw, which is why he walked the countryside with goslings behind him. Tinbergen built the methodology, which he described as interviewing an animal in its own language, and von Frisch identified the honeybee waggle dance.</p>
+            <p><b>Tinbergen's four questions, from 1963, are asked for by name.</b> They are four things to find out about any behaviour, and he treated them as ingredients of one full account.</p>
+            <table class="rt">
+              <thead><tr><th>Question</th><th>What it asks</th><th>Worked on the gull's eggshell disposal</th></tr></thead>
+              <tbody>
+                <tr><td><b>i. Mechanism</b></td><td>What are the stimuli that cause the behaviour?</td><td>The sight of broken shell in the nest after hatching</td></tr>
+                <tr><td><b>ii. Ontogeny</b></td><td>How does the behaviour develop with age, and are any early experiences necessary for it?</td><td>Whether a first-time mother does it as reliably as an experienced one</td></tr>
+                <tr><td><b>iii. Adaptive value</b></td><td>What is the reproductive and survival function of the behaviour?</td><td>Shells draw predators, who then eat the chicks, so removing them keeps the chicks alive. Tinbergen showed this by experiment</td></tr>
+                <tr><td><b>iv. Phylogeny</b></td><td>How might the behaviour have evolved, and what other species share it?</td><td>Which other ground-nesting birds clear their nests</td></tr>
+              </tbody>
+            </table>
+            <p><b>Tinbergen's own view was that ethology had answered the first question and skimped the rest.</b> Most of the work went on the causes of instinctive behaviour, and he said he was hesitant about ontogeny, function and evolution.</p>
+            <p><b>What the field did best was identifying <b>innate behaviours</b></b>, meaning behaviours useful to the species that appear on an environmental trigger with no learning. A nesting greylag goose cannot help retrieving an egg-shaped object from outside her nest, and the retrieval is a <b>fixed action pattern</b>, a sequence that cannot be broken up and runs to the end once a <b>releasing stimulus</b> sets it off. A squirrel raised in a cage on liquid food shows the limit of innate: meeting a nut for the first time it holds it correctly and tries to bite in, having never seen it done, and it is bad at it and gets good only with practice.</p>
+          </div>
+
+          <div class="exm">
+            <b>Example &middot; two experiments that found a cause by changing one thing</b>
+            <p><b>The red spot.</b> Herring gull chicks peck at the mother's beak and then gape for the food she brings up. Tinbergen and Perdeck, 1950, presented chicks with a model adult head, and changing the colour of the red spot on the beak made them peck less often, so the spot is the trigger.</p>
+            <p><b>The dancing bee.</b> Von Frisch led a bee to food, let it fly home, then turned the nest 180 degrees or moved the food, and watched where the other bees went. They flew by the dance and not by where the nectar was. That work won the Nobel Prize in Physiology in 1973, shared with Lorenz and Tinbergen.</p>
+          </div>
+
+          <h4 id="c-7" data-n="3.7">What the science looks like now, and the problem that comes with comparing thirty six species</h4>
+          <div class="qa">
+            <b>The question</b>
+            What has changed since the puzzle box and the gull model?
+          </div>
+
+          <div class="body">
+            <p><b>Four things.</b> Computer-generated tests of memory, recognition, uncertainty monitoring and number, where Ayumu, a young chimpanzee who learned a joystick by watching his mother, remembers the positions of a sequence of numbers better than Japanese university students do. Imaging, which found voice-sensitive cortical regions doing the same job in dogs and humans. Mathematical models, tested by whether they predict what schooling fish actually do. And consortiums running one task across many species.</p>
+            <p><b>The consortium is the one with a problem attached.</b> MacLean and colleagues, 2014, gave the same two self-control tasks to 36 species across primates, rodents, carnivores, elephants and birds. The human version of that task is Walter Mischel's, offering children of four to six a treat now or two treats after fifteen minutes, which about a third of them waited out. Self-control as the animal tasks measure it correlated with absolute brain volume and with dietary breadth, and did not correlate with group size.</p>
+            <p><b>Whether the 36 species were doing the same task is the open question.</b> Human psychology met a version of this in the move away from WEIRD subjects, meaning Western, Educated, Industrialized, Rich and Democratic, named by Henrich and colleagues in 2010: a gambling task reads differently in a capitalist and a collectivist society. Across species it is worse, with different body sizes and perceptual acuity and no way to check.</p>
+          </div>
+
+          <div class="body">
+            <div class="kone"><b>If you keep one thing.</b> The history is a cycle. Each generation
+            identified a real bias in the last one, wrote a rule to stop it, and the rule produced
+            an error in the opposite direction: anecdote gave way to the Canon, the Canon to
+            behaviourism, behaviourism back to representations once animals did things the theory
+            forbade. Tinbergen's four questions survive because they ask for four answers and
+            rank none of them.</div>
+          </div>
+
+          <div class="mynote">
+            <b>My note</b>
+            <span>Learn Tinbergen's four questions in order and with the one-word names, since that is the likeliest short-answer question in the chapter. Clever Hans is the second likeliest and takes two sentences. Morgan's Canon is worth memorising word for word, because the criticism of it depends on the words higher and lower. The lists of names in 3.4 and 3.6 are there to be recognised, so pair each with one thing: Thorndike the puzzle box, Pavlov the bell, Watson the manifesto, Skinner operant conditioning, Hebb insight as association, K&#246;hler the stacked boxes, Heinroth imprinting, Lorenz the goslings, von Frisch the waggle dance, Tinbergen the four questions.</span>
+          </div>
+
+          <div class="curious">
+            <div class="label"><b>For the curious</b><span>none of this is on the exam</span></div>
+            <details class="bit"><summary>How a chimpanzee called Santino started the argument this chapter is about</summary><div class="bq">
+              <p>Santino lives at Furuvik Zoo in Sweden and throws rocks at visitors. What caught attention is that he gathers and hides them around the visitors' area before the zoo opens, calm while he collects and agitated when he throws. Mathias Osvath published this in 2009 and read it as foresight and episodic memory.</p>
+              <p>Shettleworth, Suddendorf and Corballis objected that experiment was needed first, and proposed the test: he should stockpile only on days he expects visitors. Furuvik opens to the public from June to August and to school groups in May, so Santino knows the season. A follow-up found him picking up concrete for the first May group and stockpiling again as the season went on, and Osvath added that hiding projectiles in hay was deception.</p>
+              <p>The objectors were unmoved. Shettleworth asked whether he brought the first hay in meaning to hide rocks under it, and answered that we cannot know. Suddendorf said leaner interpretations cannot be ruled out without experimental study. That exchange is why the chapter asks what counts as enough evidence.</p>
+            </div></details>
+            <details class="bit"><summary>Why Romanes's three criteria read so badly now</summary><div class="bq">
+              <p>His first criterion asks whether the observer is a known individual with some status. In 1880s Britain that meant a clergyman, an officer or a gentleman naturalist, so the filter selected for class and for being a man. Andrews's objection goes further than the unfairness: status is unrelated to the thing that makes an anecdote weak, which is the missing base rate. A duke watching his dog once is in exactly the position of anybody else watching a dog once.</p>
+            </div></details>
+          </div>
+        </div>
+      </article>
+  </section>
+
+  <section id="s-gloss">
+    <h2>Glossary</h2>
+    <dl class="gl">
+      <dt>folk psychology</dt><dd>The everyday practice of treating action as caused or accompanied by mental states: beliefs, desires, emotions, moods, personality traits and a person's position among others. The widest of the three terms, and it covers the other two.</dd>
+      <dt>theory of mind</dt><dd>Understanding others through a theory about how their beliefs and desires cause what they do. Premack and Woodruff coined the term and asked whether chimpanzees have one.</dd>
+      <dt>mindreading</dt><dd>Attributing a particular mental state to someone. Because the content varies, you can mindread a belief, a perception or an emotion, and an animal might do one and not another.</dd>
+      <dt>propositional attitude</dt><dd>An attitude held towards a proposition. &#8220;It is raining&#8221; is the proposition; believing it, doubting it and wanting it are three attitudes towards it.</dd>
+      <dt>pluralistic folk psychology</dt><dd>The view that folk psychology is a broad social competence covering identifying, predicting, explaining, justifying, normalising and coordinating behaviour, supported by several cognitive mechanisms. Andrews's own position.</dd>
+      <dt>radical translation</dt><dd>Quine's case of a linguist translating a language from scratch. His conclusion is that several incompatible translations fit all the evidence equally well, so interpretation is never fully settled by observation.</dd>
+      <dt>Marr's three levels</dt><dd>Computational, the goal of the system; algorithmic, the procedure that achieves it; implementation, the physical organisation of matter. Explanations at different levels are compatible and not rivals.</dd>
+      <dt>multiple realizability</dt><dd>The doctrine that one mental state can be implemented in different materials and different physical organisations, which is why a functionalist treats the material as beside the point.</dd>
+      <dt>anthropomorphism</dt><dd>Attributing human psychological, social or normative properties to other animals, usually with the implication that the attribution is unjustified.</dd>
+      <dt>imaginative and interpretive anthropomorphism</dt><dd>Keeley's split. Imaginative is the talking bear in a cartoon and raises no scientific problem. Interpretive is a researcher asking whether a folk psychological term genuinely applies.</dd>
+      <dt>categorical and situational scepticism</dt><dd>A categorical sceptic holds that animal cognition research cannot be good science, because the questions are category mistakes. A situational sceptic objects to particular attributions in particular studies.</dd>
+      <dt>anthropofabulation</dt><dd>Buckner's term for a two-step error: confabulating an account of your own abilities, then testing animals against that invented standard.</dd>
+      <dt>anthropocentrism</dt><dd>Treating humans as the standard against which everything else is judged.</dd>
+      <dt>anthropectomy</dt><dd>Andrews's term for the unjustified denial of human psychological, social or normative properties to other animals. The mirror image of anthropomorphism.</dd>
+      <dt>null hypothesis</dt><dd>The default claim a study tries to reject, conventionally framed as the opposite of what the scientist is testing. In animal work that means starting from the claim that the animal lacks the capacity.</dd>
+      <dt>type I and type II error</dt><dd>A type I error is rejecting a null hypothesis that is true. A type II error is failing to reject one that is false. Psychologists are trained to prefer the second, which is what builds anthropectomy into practice.</dd>
+      <dt>intentional, design and physical stances</dt><dd>Dennett's three ways of looking at a system: as an agent with beliefs and desires, as a designed artifact, or as an object made of matter.</dd>
+      <dt>intentional system</dt><dd>Anything whose behaviour can be predicted reliably and in volume from the intentional stance. Dennett's method of disqualification removes anything the stance adds nothing to.</dd>
+      <dt>Sherlock Holmes method</dt><dd>Dennett's procedure: work out what the animal ought to believe and want given its senses, needs and history, predict what would be rational for it, and arrange a situation that tests the prediction.</dd>
+      <dt>calibration method</dt><dd>Andrews's procedure: use folk concepts to start, study the animal, then revise the concept and the attribution against each other until they settle. A form of reflective equilibrium.</dd>
+      <dt>operational definition</dt><dd>Identifying a concept with one observable measure, such as defining thirst as time since last drinking. The calibration method deliberately works without one.</dd>
+      <dt>semantic and episodic memory</dt><dd>Semantic memory is recall of facts. Episodic memory is reliving your own past experiences. Squirrels recovering caches show the first, and the second is a separate question.</dd>
+      <dt>Mental Continuity Thesis</dt><dd>Darwin's claim that there is no fundamental difference between humans and the higher mammals in their mental faculties.</dd>
+      <dt>anecdotal anthropomorphism</dt><dd>Romanes's method: collect stories about animals, then use introspection and analogy to decide what mental state produced the behaviour.</dd>
+      <dt>base rate</dt><dd>How often a behaviour occurs anyway. An anecdote cannot supply one, which is why it cannot rule out rival explanations.</dd>
+      <dt>incident report</dt><dd>An anecdote that does record base rates, the animal's history and what is typical for the species. The repaired version some ethologists defend.</dd>
+      <dt>formal and functional description</dt><dd>Allen and Bekoff's pair. A formal description gives the movements of the body; a functional one gives what the behaviour is for. The play bow is their case.</dd>
+      <dt>Morgan's Canon</dt><dd>Never interpret an animal activity in terms of a higher psychological process if it can fairly be interpreted in terms of a lower one. The standing objection is that higher and lower have no workable definition.</dd>
+      <dt>Morgan's Challenge</dt><dd>Morgan's point that applying his Canon means seeing your own mind working at levels well below reflective self-consciousness, which he admitted is hard.</dd>
+      <dt>evidentialism</dt><dd>Fitzpatrick's replacement for the Canon: endorse no explanation in terms of one cognitive process if the evidence gives no reason to prefer it to an explanation in terms of another, higher or lower.</dd>
+      <dt>law of effect</dt><dd>Thorndike's law. A stimulus and a response bind more strongly when the response brought satisfaction and more weakly when it brought annoyance.</dd>
+      <dt>classical conditioning</dt><dd>Pavlov's associative learning. A conditioned stimulus such as a bell comes to produce a conditioned response, because it has preceded an unconditioned stimulus such as food.</dd>
+      <dt>operant conditioning</dt><dd>Skinner's revision of the law of effect with the mental words removed. A behaviour followed by a reinforcer becomes more frequent, one followed by a punishment less frequent.</dd>
+      <dt>behaviourism</dt><dd>Watson's and Skinner's methodology. Behaviour is a function of the environment alone, mentalistic terms must be operationally defined, and introspection, consciousness and mental representations are outside science.</dd>
+      <dt>occasion setter</dt><dd>A stimulus that sets the conditions under which another stimulus predicts an outcome. Positive when the tone means food only with the light on, negative when the tone means food except with the light on.</dd>
+      <dt>insight</dt><dd>The aha moment, more carefully an inference not made consciously. Hebb treats it as one association weakening and another strengthening; the Gestalt psychologists treat it as seeing the situation anew.</dd>
+      <dt>ethology</dt><dd>The biological study of behaviour, carried out on living animals in their own environments, with species differences taken to matter.</dd>
+      <dt>imprinting</dt><dd>A learning mechanism that forms an association after a single exposure, as when a gosling imprints on the first moving thing it sees.</dd>
+      <dt>Tinbergen's four questions</dt><dd>Mechanism, ontogeny, adaptive value and phylogeny. Four answers needed for a full account of any behaviour, with no ranking among them.</dd>
+      <dt>fixed action pattern</dt><dd>A complex behavioural sequence that cannot be divided and runs to completion once a releasing stimulus triggers it, as with the greylag goose rolling an egg-shaped object into her nest.</dd>
+      <dt>releasing stimulus</dt><dd>The external trigger that sets off a fixed action pattern.</dd>
+      <dt>innate behaviour</dt><dd>Behaviour useful to the species that appears on an environmental trigger with no learning, and which practice can still improve.</dd>
+      <dt>WEIRD</dt><dd>Western, Educated, Industrialized, Rich and Democratic. The narrow population most human psychology was built on, named by Henrich and colleagues in 2010.</dd>
+    </dl>
+  </section>
+
+  <div class="endmatter">
+    <div><b>Where this goes.</b> Week 12 of thirteen, and the last of the reading:</div>
+    <dl class="weeks">
+      <dt>Week 13</dt><dd>Dec 7 to 9. Andrews ch. 9, Moral Minds. Review and exam prep, held on Zoom</dd>
+      <dt>Final exam</dt><dd>Date, time and room are on Brightspace under Final Exam Date and Info</dd>
+    </dl>
+    <div><b>Source.</b> Both chapters from the second edition of <em>The Animal Mind</em>, Routledge, 2020, read through the uOttawa library's subscription; page numbers are the printed ones. The reading guide of 16 November sets chapters 2 and 3 for week 12 and prints &#8220;No Readings&#8221; against the Monday, which was exam 2. No lecture notes for this week were posted, so these pages follow the chapters.</div>
+  </div>
+
+<div class="dock">
+  <div class="prog" id="prog"></div>
+  <div class="in">
+    <button type="button" id="bmgo" data-set="0" title="Go to your bookmark">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 2.2h8.8v12.1L8 11.1l-4.4 3.2z"/></svg>
+      <span class="lab">Bookmark</span></button>
+    <button type="button" data-marks title="Everything you have marked">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 3.5h11M2.5 8h11M2.5 12.5h7"/></svg>
+      <span class="lab">Highlights</span><span class="n" id="mcount"></span></button>
+    <a href="notes.html" title="Your notes for each lecture">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.2 2.3 13.7 4.8 5.6 12.9 2.4 13.6l.7-3.2z"/></svg>
+      <span class="lab">Lecture notes</span></a>
+    <button type="button" id="totop" class="end" title="Back to the top">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>
+      <span class="lab">Top</span></button>
+  </div>
+</div>
+
+<div id="marks" class="drawer" hidden>
+  <div class="dback" data-close></div>
+  <aside class="dpanel" role="dialog" aria-modal="true" aria-labelledby="marks-h">
+    <div class="dhead">
+      <h2 id="marks-h">My highlights</h2>
+      <button type="button" class="dclose" data-close aria-label="Close">&times;</button>
+    </div>
+    <p class="dsub">Grouped by the text it sits in. Click one to jump to it.</p>
+    <div class="bm" id="bmlist"><p class="bmempty">Nothing marked yet. Select any text in the guide, then pick yellow, pink, a comment or the ribbon that sets your bookmark.</p></div>
+  </aside>
+</div></div>
+
+<footer class="sitefoot">
+  <div class="in">
+    <div class="col brand">
+      <a href="../">PHI2394 Reading Hub</a>
+      <p>Reading guides for Scientific Thought and Social Values, University of Ottawa.</p>
+    </div>
+    <nav class="col" aria-label="This week">
+      <h2>Week 12</h2>
+      <a href="./">Reading guide</a>
+      <a href="notes.html">My notes</a>
+      <button type="button" data-marks>My highlights</button>
+    </nav>
+    <nav class="col" aria-label="The hub">
+      <h2>The hub</h2>
+      <a href="../">All weeks</a>
+      <a href="../#about">How these were written</a>
+      <a href="https://github.com/myermcat/phi-reading-hub">Source on GitHub</a>
+    </nav>
+  </div>
+  <div class="colophon">
+    <span>Written with Claude. AI can make mistakes, and compression is where it makes them.</span>
+    <span>Your notes, highlights and bookmark are kept in this browser only.</span>
+  </div>
+</footer>
+
+
+<script>
+/* One curious item open at a time. A dozen of them open at once turns the panel into a wall,
+   which is what collapsing them was for. Closing happens per panel, so a side note somewhere
+   else on the page is left alone. */
+(function () {
+  document.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (!d.open || !d.matches || !d.matches('.curious > details.bit')) return;
+    Array.prototype.forEach.call(d.parentElement.children, function (s) {
+      if (s !== d && s.tagName === 'DETAILS' && s.open) s.open = false;
+    });
+  }, true);
+})();
+</script>
+<script src="../shared/editor.js?v=686e7cd1"></script>
+<script>
+(function () {
+  // The callouts hold their text directly in the div, with no paragraph inside, so a block
+  // list of p and li had nothing to attach a mark to and highlighting them did nothing.
+  var SEL = 'p,li,h4,h5,blockquote,td,dd,figcaption,.keep,.qa,.why,.kone,.mynote span';
+  var LS = 'phi2394-week12-guide-v1', WIDE = 1400;
+  var root, bar, rail, items = [], notes = {}, ref = null, saveT = null;
+  var drawer = null;
+  function openMarks() {
+    if (!drawer) return;
+    drawer.hidden = false; document.body.style.overflow = 'hidden';
+    var c = drawer.querySelector('.dclose'); if (c) c.focus();
+  }
+  function closeMarks() {
+    if (!drawer || drawer.hidden) return;
+    drawer.hidden = true; document.body.style.overflow = '';
+  }
+
+  function blocks() {
+    return Array.prototype.filter.call(root.querySelectorAll(SEL), function (el) {
+      return !el.querySelector(SEL) && !el.closest('.cmt') && !el.closest('.nb') && el.textContent.trim().length > 0;
+    });
+  }
+  function textNodes(el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), a = [], n;
+    while ((n = w.nextNode())) a.push(n);
+    return a;
+  }
+  function offsetIn(el, node, off) {
+    var ns = textNodes(el), t = 0;
+    for (var i = 0; i < ns.length; i++) { if (ns[i] === node) return t + off; t += ns[i].nodeValue.length; }
+    return t;
+  }
+  function strip() {
+    Array.prototype.forEach.call(root.querySelectorAll('mark.hl'), function (m) {
+      var p = m.parentNode;
+      while (m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m); p.normalize();
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('.cmt'), function (c) { c.remove(); });
+  }
+  function paint(el, start, end, cls, id) {
+    var ns = textNodes(el), pos = 0, jobs = [];
+    for (var i = 0; i < ns.length; i++) {
+      var len = ns[i].nodeValue.length, s = Math.max(start, pos), e = Math.min(end, pos + len);
+      if (e > s) jobs.push([ns[i], s - pos, e - pos]);
+      pos += len; if (pos >= end) break;
+    }
+    for (var j = jobs.length - 1; j >= 0; j--) {
+      var n = jobs[j][0], a = jobs[j][1], b = jobs[j][2];
+      if (b < n.nodeValue.length) n.splitText(b);
+      var target = a > 0 ? n.splitText(a) : n;
+      var m = document.createElement('mark');
+      m.className = 'hl ' + cls;
+      m.setAttribute('data-id', id);
+      target.parentNode.insertBefore(m, target);
+      m.appendChild(target);
+    }
+  }
+  function card(it) {
+    var c = document.createElement('div');
+    c.className = 'cmt'; c.setAttribute('data-id', it.id);
+    var q = document.createElement('div'); q.className = 'q';
+    q.textContent = '“' + (it.text.length > 70 ? it.text.slice(0, 70) + '…' : it.text) + '”';
+    var ta = document.createElement('div');
+    ta.className = 'cbody'; ta.contentEditable = 'true';
+    ta.setAttribute('data-ph', 'Comment…');
+    ta.innerHTML = Notes.clean(it.body || '');
+    Notes.rich(ta, function () { it.body = ta.innerHTML; save(); });
+    ta.addEventListener('input', function () { it.body = ta.innerHTML; save(); });
+    ta.addEventListener('blur', function () {
+      if (!ta.textContent.trim()) { remove(it.id); return; }
+      it.body = ta.innerHTML; save(); place_notes();
+    });
+    ta.addEventListener('keydown', function (e) { if (e.key === 'Escape') ta.blur(); });
+    var row = document.createElement('div'); row.className = 'row';
+    var del = document.createElement('button'); del.type = 'button'; del.textContent = 'Delete';
+    del.addEventListener('mousedown', function (e) { e.preventDefault(); remove(it.id); });
+    row.appendChild(del);
+    c.appendChild(q); c.appendChild(ta); c.appendChild(row);
+    return c;
+  }
+  function place_notes() {
+    var wide = window.innerWidth >= WIDE;
+    rail.classList.toggle('on', wide);
+    var last = -1e9;
+    items.forEach(function (it) {
+      if (it.kind !== 'note') return;
+      var c = root.querySelector('.cmt[data-id="' + it.id + '"]');
+      var m = root.querySelector('mark[data-id="' + it.id + '"]');
+      if (!c || !m) return;
+      if (!m.getClientRects().length) { c.style.display = 'none'; return; }
+      c.style.display = '';
+
+      if (wide) {
+        if (c.parentNode !== rail) rail.appendChild(c);
+        c.classList.remove('inline');
+        var top = m.getBoundingClientRect().top + window.scrollY - (root.getBoundingClientRect().top + window.scrollY);
+        if (top < last) top = last;
+        c.style.top = top + 'px';
+        last = top + c.offsetHeight + 14;
+      } else {
+        c.classList.add('inline'); c.style.top = '';
+        var host = m.closest(SEL);
+        if (host && c.previousSibling !== host) host.parentNode.insertBefore(c, host.nextSibling);
+      }
+    });
+  }
+  function render() {
+    strip();
+    var bs = blocks();
+    items.forEach(function (it) {
+      if (!it || !it.text) return;
+      var probe = (it.before || '') + it.text + (it.after || '');
+      var order = [], i;
+      // the block this mark was made in comes first, by its opening text, then by its index
+      if (it.head) for (i = 0; i < bs.length; i++) if (bs[i].textContent.slice(0, 90) === it.head) order.push(i);
+      if (typeof it.idx === 'number' && it.idx >= 0 && it.idx < bs.length && order.indexOf(it.idx) < 0) order.push(it.idx);
+      for (i = 0; i < bs.length; i++) if (order.indexOf(i) < 0) order.push(i);
+      for (var j = 0; j < order.length; j++) {
+        var el = bs[order[j]], t = el.textContent, k = -1, st;
+        if (probe !== it.text) k = t.indexOf(probe);
+        if (k >= 0) { st = k + (it.before || '').length; }
+        else if (j < 2 && typeof it.at === 'number' && t.substr(it.at, it.text.length) === it.text) { st = it.at; }
+        else if (j < 2) { k = t.indexOf(it.text); if (k < 0) continue; st = k; }
+        else { continue; }
+        paint(el, st, st + it.text.length,
+          it.kind === 'note' ? 'hl-n' : it.kind === 'bm' ? 'hl-b' : 'hl-' + it.color, it.id);
+        if (it.kind === 'note') rail.appendChild(card(it));
+        return;
+      }
+    });
+    place_notes();
+    listMarks();
+  }
+  // Opening a mark that sits inside a closed toggle has to open the toggle first,
+  // or the scroll lands on a collapsed summary and the mark is nowhere on screen.
+  function goTo(el) {
+    if (!el) return;
+    var d = el.closest('details');
+    while (d) { d.open = true; d = d.parentElement && d.parentElement.closest('details'); }
+    var se = document.scrollingElement || document.documentElement, was = se.scrollTop;
+    try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    catch (e) { el.scrollIntoView(true); }
+    // Smooth scrolling is refused in some contexts and silently does nothing, so check
+    // that it actually moved and jump outright when it did not.
+    setTimeout(function () {
+      if (Math.abs((document.scrollingElement || document.documentElement).scrollTop - was) < 4) {
+        el.scrollIntoView({ block: 'center' });
+      }
+    }, 380);
+    el.classList.add('flash');
+    setTimeout(function () { el.classList.remove('flash'); }, 1600);
+  }
+  function bookmark() { return items.filter(function (x) { return x.kind === 'bm'; })[0] || null; }
+  function bmState() {
+    var b = document.getElementById('bmgo');
+    if (!b) return;
+    var it = bookmark();
+    b.setAttribute('data-set', it ? '1' : '0');
+    b.title = it ? 'Go to your bookmark: “' + it.text.slice(0, 60) + '”'
+                 : 'No bookmark yet. Select a word and pick the ribbon.';
+  }
+  // The excerpt shown in the list: the marked words in their own colour with the words
+  // around them left in, because a bare quotation out of context says nothing.
+  function excerpt(el, ids) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n, pos = 0, full = '', runs = [];
+    while ((n = w.nextNode())) {
+      var mk = n.parentElement && n.parentElement.closest('mark.hl');
+      var len = n.nodeValue.length;
+      if (mk && ids.indexOf(mk.getAttribute('data-id')) >= 0) {
+        var last = runs[runs.length - 1];
+        if (last && last.e === pos && last.k === mk.className) last.e = pos + len;
+        else runs.push({ s: pos, e: pos + len, k: mk.className });
+      }
+      full += n.nodeValue; pos += len;
+    }
+    var out = document.createElement('span');
+    out.className = 'q';
+    if (!runs.length) { out.textContent = full.slice(0, 160); return out; }
+    var a = Math.max(0, runs[0].s - 75), b = Math.min(full.length, runs[runs.length - 1].e + 75);
+    if (a > 0) { var sp = full.indexOf(' ', a); if (sp > 0 && sp < runs[0].s) a = sp + 1; }
+    if (b < full.length) { var sp2 = full.lastIndexOf(' ', b); if (sp2 > runs[runs.length - 1].e) b = sp2; }
+    function txt(str, dim) {
+      if (!str) return;
+      var e = document.createElement('span');
+      if (dim) e.className = 'dim';
+      e.textContent = str; out.appendChild(e);
+    }
+    if (a > 0) txt('… ', 1);
+    var cur = a;
+    runs.forEach(function (r) {
+      txt(full.slice(cur, r.s), 1);
+      var m = document.createElement('mark');
+      m.className = r.k;
+      m.textContent = full.slice(r.s, r.e);
+      out.appendChild(m); cur = r.e;
+    });
+    txt(full.slice(cur, b), 1);
+    if (b < full.length) txt(' …', 1);
+    return out;
+  }
+  // The highlights list. One row per paragraph, so two marks in the same paragraph read as
+  // one entry, grouped by the text each paragraph sits in. Click a row and go there.
+  function listMarks() {
+    var box = document.getElementById('bmlist');
+    bmState();
+    var n = document.getElementById('mcount');
+    if (n) n.textContent = items.length ? String(items.length) : '';
+    if (!box) return;
+    box.innerHTML = '';
+
+    function where(el) {
+      var art = el.closest('article.rd'), name = 'The argument', ch = '';
+      if (art) {
+        var h = art.querySelector('h3'), chip = h && h.querySelector('.ch'), who = art.querySelector('.who');
+        ch = chip ? chip.textContent.trim().toLowerCase() : '';
+        name = who ? who.textContent.split(',')[0].trim() : (h ? h.textContent : name);
+      } else {
+        var sec = el.closest('section'), sh = sec && sec.querySelector('h2');
+        if (sh) name = sh.textContent.trim();
+      }
+      var node = el, sub = '';
+      while (node && node !== root && !sub) {
+        var sib = node.previousElementSibling;
+        while (sib && !sub) {
+          if (/^H[2-6]$/.test(sib.tagName)) sub = sib.textContent.trim();
+          else if (sib.tagName === 'SUMMARY') sub = sib.textContent.trim();
+          sib = sib.previousElementSibling;
+        }
+        if (!sub && node.parentElement && node.parentElement.tagName === 'DETAILS') {
+          var sm = node.parentElement.querySelector('summary');
+          if (sm) sub = sm.textContent.trim();
+        }
+        node = node.parentElement;
+      }
+      return { name: name, ch: ch, sub: sub };
+    }
+    function row(el, list, cls) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'bmi' + (cls ? ' ' + cls : '');
+      var dots = document.createElement('span'); dots.className = 'dots';
+      var seenC = {};
+      list.forEach(function (it) {
+        var k = it.kind === 'note' ? 'n' : (it.kind === 'bm' ? 'b' : it.color);
+        if (seenC[k]) return; seenC[k] = 1;
+        var d = document.createElement('span'); d.className = 'dot ' + k; dots.appendChild(d);
+      });
+      var txt = document.createElement('span'); txt.className = 'bt';
+      var w = where(el);
+      if (w.sub) {
+        var cap = document.createElement('span'); cap.className = 'where'; cap.textContent = w.sub;
+        txt.appendChild(cap);
+      }
+      txt.appendChild(excerpt(el, list.map(function (x) { return x.id; })));
+      list.forEach(function (it) {
+        if (it.kind !== 'note' || !it.body) return;
+        var cm = document.createElement('span'); cm.className = 'cm';
+        cm.textContent = it.body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 180);
+        txt.appendChild(cm);
+      });
+      b.appendChild(dots); b.appendChild(txt);
+      b.addEventListener('click', function () {
+        closeMarks();
+        goTo(root.querySelector('mark[data-id="' + list[0].id + '"]'));
+      });
+      return b;
+    }
+
+    // the bookmark first, on its own, because there is only ever one
+    var bm = bookmark(), bmMark = bm && root.querySelector('mark[data-id="' + bm.id + '"]');
+    if (bm && bmMark) {
+      var wrapB = document.createElement('div'); wrapB.className = 'bmg bmg-b';
+      var h3b = document.createElement('h3');
+      h3b.textContent = 'Bookmark';
+      var spb = document.createElement('span'); spb.textContent = 'where you stopped';
+      h3b.appendChild(spb); wrapB.appendChild(h3b);
+      wrapB.appendChild(row(bmMark.closest(SEL) || bmMark.parentElement, [bm], 'isbm'));
+      var clr = document.createElement('button');
+      clr.type = 'button'; clr.className = 'bmclear'; clr.textContent = 'Clear bookmark';
+      clr.addEventListener('click', function () { remove(bm.id); });
+      wrapB.appendChild(clr);
+      box.appendChild(wrapB);
+    }
+
+    // then the highlights and comments, one row per paragraph
+    var groups = [], byName = {}, seen = {}, order = [], perBlock = {};
+    Array.prototype.forEach.call(root.querySelectorAll('mark.hl'), function (m) {
+      var id = m.getAttribute('data-id');
+      if (seen[id]) return;
+      var it = items.filter(function (x) { return x.id === id; })[0];
+      if (!it || it.kind === 'bm') return;
+      seen[id] = 1;
+      var host = m.closest(SEL) || m.parentElement;
+      var k = order.indexOf(host);
+      if (k < 0) { k = order.length; order.push(host); perBlock[k] = []; }
+      perBlock[k].push(it);
+    });
+    order.forEach(function (host, k) {
+      var w = where(host), g = byName[w.name];
+      if (!g) { g = { name: w.name, ch: w.ch, rows: [] }; byName[w.name] = g; groups.push(g); }
+      g.rows.push([host, perBlock[k]]);
+    });
+    if (!groups.length && !bm) {
+      var e = document.createElement('p');
+      e.className = 'bmempty';
+      e.textContent = 'Nothing marked yet. Select any text in the guide, then pick yellow, pink, a comment or the ribbon that sets your bookmark.';
+      box.appendChild(e);
+      return;
+    }
+    groups.forEach(function (g) {
+      var wrap = document.createElement('div'); wrap.className = 'bmg';
+      var h3 = document.createElement('h3');
+      h3.textContent = g.name;
+      if (g.ch) { var sp = document.createElement('span'); sp.textContent = g.ch; h3.appendChild(sp); }
+      wrap.appendChild(h3);
+      g.rows.forEach(function (r) { wrap.appendChild(row(r[0], r[1])); });
+      box.appendChild(wrap);
+    });
+  }
+  var pill = null, pillT = null;
+  function flag(txt, bad) {
+    if (!pill) {
+      pill = document.createElement('div'); pill.id = 'save';
+      pill.setAttribute('role', 'status'); document.body.appendChild(pill);
+    }
+    pill.textContent = txt;
+    pill.className = bad ? 'bad' : (txt ? 'on' : '');
+    if (pillT) clearTimeout(pillT);
+    if (!bad) pillT = setTimeout(function () { pill.className = ''; }, 1400);
+  }
+  // notes.html writes lec1, lec2 and their dates into this same stored object, under this same
+  // key. Both pages therefore read what is stored, change only the keys they own, and write the
+  // whole thing back. A page that writes an object built from its own memory erases whatever the
+  // other page saved since it loaded.
+  var OWN = null;
+  function owned() {
+    if (!OWN) {
+      OWN = {};
+      Array.prototype.forEach.call(document.querySelectorAll('.nb[data-k]'), function (el) {
+        OWN[el.getAttribute('data-k')] = 1;
+      });
+    }
+    return OWN;
+  }
+  function stored() {
+    var v = null;
+    try { v = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) {}
+    if (Array.isArray(v)) v = { items: v, notes: {} };
+    if (!v || typeof v !== 'object') v = { items: [], notes: {} };
+    if (!Array.isArray(v.items)) v.items = [];
+    if (!v.notes || typeof v.notes !== 'object') v.notes = {};
+    return v;
+  }
+  function queueRef() {
+    if (saveT) clearTimeout(saveT);
+    saveT = setTimeout(function () {
+      if (ref) ref.set({ items: items, notes: notes }).catch(function () {});
+    }, 400);
+  }
+  // The one write into localStorage: read what is stored, overwrite only the keys named, and
+  // put the whole object back. `extra` carries keys that arrived from the shared database and
+  // belong to no page in particular.
+  function writeStore(extra) {
+    var keep = stored().notes, own = owned(), k;
+    for (k in own) if (Object.prototype.hasOwnProperty.call(own, k) && notes[k] !== undefined) keep[k] = notes[k];
+    if (extra) for (k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) keep[k] = extra[k];
+    localStorage.setItem(LS, JSON.stringify({ items: items, notes: keep }));
+  }
+  function save() {
+    try {
+      writeStore(null);
+      flag('Saved in this browser', false);
+    } catch (e) {
+      // A private window, or site data turned off. Saying nothing here is how somebody
+      // loses an evening of notes believing they were kept.
+      flag('This browser is not saving. Copy anything you need.', true);
+    }
+    queueRef();
+  }
+  function paintNotes() {
+    Array.prototype.forEach.call(document.querySelectorAll('.nb'), function (el) {
+      if (el !== document.activeElement) {
+        var v = notes[el.getAttribute('data-k')] || '';
+        if (el.innerHTML !== v) el.innerHTML = Notes.clean(v);
+      }
+      Notes.markEmpty(el);
+      var card = el.closest('.nbwrap');
+      if (card) card.classList.toggle('has', !!el.textContent.trim());
+    });
+  }
+
+  /* ---- the editor ---- */
+  /* The editor itself is shared/editor.js, one file for every note she writes in either
+     course. Two kinds of box on this page go through it: the note card under a reading, and
+     the body of a comment on a highlight. Both are named to Notes.bar(), which raises the
+     floating toolbar over a selection in either one. */
+
+  /* Where a change the toolbar or the colour key made belongs. A note card writes into
+     `notes` under its own key, and a comment body writes into the item its card stands for. */
+  function saveBox(el) {
+    if (el.classList.contains('nb')) notes[el.getAttribute('data-k')] = el.innerHTML;
+    else {
+      var c = el.closest('.cmt');
+      var it = c && items.filter(function (x) { return x.id === c.getAttribute('data-id'); })[0];
+      if (it) it.body = el.innerHTML;
+    }
+    save();
+  }
+  function wireNotes() {
+    Notes.bar({ sel: '.nb, .cbody', accent: 'Green text', save: saveBox });
+    Array.prototype.forEach.call(document.querySelectorAll('.nb'), function (el) {
+      el.addEventListener('input', function () {
+        // ahead of rich()'s own listener, so the arrow is in the DOM before it is stored
+        Notes.swapAsTyped();
+        notes[el.getAttribute('data-k')] = el.innerHTML;
+        var card = el.closest('.nbwrap');
+        if (card) card.classList.toggle('has', !!el.textContent.trim());
+        save();
+      });
+      el.addEventListener('blur', function () { Notes.hideBar(); notes[el.getAttribute('data-k')] = el.innerHTML; save(); });
+      Notes.rich(el, function () { notes[el.getAttribute('data-k')] = el.innerHTML; save(); });
+    });
+  }
+  function remove(id) {
+    var gone = items.filter(function (x) { return x.id === id; })[0];
+    items = items.filter(function (x) { return x.id !== id; });
+    save(); render();
+    if (gone) offerUndo(gone);
+  }
+  // One click removes a mark, so one click has to put it back. Without this, a misplaced
+  // click destroys a highlight with no way out of it.
+  function offerUndo(gone) {
+    if (!pill) flag('', false);
+    if (pillT) clearTimeout(pillT);
+    pill.textContent = gone.kind === 'note' ? 'Comment removed' : 'Highlight removed';
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = 'Undo';
+    b.addEventListener('click', function () {
+      items.push(gone); save(); render();
+      pill.className = ''; pill.textContent = '';
+    });
+    pill.appendChild(b);
+    pill.className = 'act';
+    pillT = setTimeout(function () { pill.className = ''; pill.textContent = ''; }, 9000);
+  }
+  function capture(kind, color) {
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return null;
+    var r = sel.getRangeAt(0), made = null, bs = blocks();
+    // There is only ever one bookmark, because there is only ever one place reading stopped.
+    if (kind === 'bm') items = items.filter(function (x) { return x.kind !== 'bm'; });
+    bs.forEach(function (el) {
+      if (!r.intersectsNode(el)) return;
+      var t = el.textContent;
+      var s = el.contains(r.startContainer) ? offsetIn(el, r.startContainer, r.startOffset) : 0;
+      var e = el.contains(r.endContainer) ? offsetIn(el, r.endContainer, r.endOffset) : t.length;
+      if (e <= s) return;
+      var text = t.slice(s, e);
+      if (!text.trim()) return;
+      if ((kind === 'note' || kind === 'bm') && made) return;
+      var it = {
+        id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 7),
+        text: text, before: t.slice(Math.max(0, s - 40), s), after: t.slice(e, e + 40),
+        head: t.slice(0, 90), idx: bs.indexOf(el), at: s,
+        kind: kind, color: color || 'y', body: ''
+      };
+      items.push(it); made = it;
+    });
+    if (made) { sel.removeAllRanges(); if (kind !== 'note') save(); render(); }
+    return made;
+  }
+  function hide() { bar.hidden = true; }
+  function show() {
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return hide();
+    if (!sel.toString().trim()) return hide();
+    if (!root.contains(sel.anchorNode) || !root.contains(sel.focusNode)) return hide();
+    var a = document.activeElement;
+    if (a && (a.tagName === 'TEXTAREA' || a.isContentEditable)) return hide();
+    if (sel.anchorNode && sel.anchorNode.parentElement && sel.anchorNode.parentElement.closest('.cmt, .nb')) return hide();
+    var r = sel.getRangeAt(0).getBoundingClientRect();
+    if (!r.width && !r.height) return hide();
+    bar.hidden = false;
+    bar.style.top = (window.scrollY + r.top - bar.offsetHeight - 8) + 'px';
+    bar.style.left = (window.scrollX + r.left) + 'px';
+  }
+  function start() {
+    root = document.querySelector('.wrap');
+    if (!root) return;
+    rail = document.createElement('div'); rail.id = 'cmts';
+    root.appendChild(rail);
+    bar = document.createElement('div');
+    bar.id = 'hl-bar'; bar.hidden = true;
+    bar.innerHTML = '<button type="button" data-c="y" title="Highlight yellow" aria-label="Highlight yellow"></button>' +
+      '<button type="button" data-c="p" title="Highlight pink" aria-label="Highlight pink"></button>' +
+      '<button type="button" data-c="ug" title="Underline, the everyday one" aria-label="Underline, the everyday one"></button>' +
+      '<button type="button" data-c="uy" title="Underline yellow" aria-label="Underline yellow"></button>' +
+      '<button type="button" data-c="up" title="Underline pink" aria-label="Underline pink"></button>' +
+      '<button type="button" data-c="n" title="Add a comment" aria-label="Add a comment"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 9.5A1.5 1.5 0 0 1 12.5 11H6l-3 3V4.5A1.5 1.5 0 0 1 4.5 3h8A1.5 1.5 0 0 1 14 4.5z"/></svg></button>' +
+      '<button type="button" data-c="b" title="Set your bookmark here" aria-label="Set your bookmark here"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 2.6h8v11.2L8 10.9l-4 2.9z"/></svg></button>';
+    document.body.appendChild(bar);
+    bar.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      var c = b.getAttribute('data-c');
+      bar.hidden = true;
+      if (c === 'n') {
+        var it = capture('note');
+        if (it) {
+          var ta = root.querySelector('.cmt[data-id="' + it.id + '"] .cbody');
+          if (ta) { ta.focus(); }
+        }
+      } else if (c === 'b') { capture('bm'); }
+      else { capture('hl', c); }
+    });
+    // A click on empty space does not clear the selection, so a bare mouseup must never
+    // re-show the bar: only a gesture that actually dragged, or actually changed the
+    // selection, counts as a new selection.
+    var downX = 0, downY = 0, downSel = '';
+    ['mousedown', 'pointerdown', 'touchstart'].forEach(function (ev) {
+      document.addEventListener(ev, function (e) {
+        if (bar.contains(e.target)) return;
+        hide();
+        downX = e.clientX || 0; downY = e.clientY || 0;
+        downSel = String(window.getSelection() || '');
+      }, true);
+    });
+    ['mouseup', 'touchend'].forEach(function (ev) {
+      document.addEventListener(ev, function (e) {
+        if (bar.contains(e.target)) return;
+        var moved = Math.abs((e.clientX || 0) - downX) > 3 || Math.abs((e.clientY || 0) - downY) > 3;
+        var was = downSel;
+        setTimeout(function () {
+          var now = String(window.getSelection() || '');
+          if (!now.trim()) return hide();
+          if (!moved && now === was) return hide();
+          show();
+        }, 0);
+      });
+    });
+    document.addEventListener('keyup', function (e) {
+      if (e.key !== 'Shift' && !(e.shiftKey && e.key.indexOf('Arrow') === 0)) return;
+      var a = document.activeElement;
+      if (a && (a.tagName === 'TEXTAREA' || a.isContentEditable)) return;
+      setTimeout(show, 0);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key !== 'Shift') hide(); });
+    document.addEventListener('selectionchange', function () {
+      var sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !String(sel).trim()) hide();
+    });
+    document.addEventListener('visibilitychange', hide);
+    window.addEventListener('scroll', hide, { passive: true });
+    window.addEventListener('wheel', hide, { passive: true });
+    window.addEventListener('blur', hide);
+    window.addEventListener('resize', function () { hide(); place_notes(); });
+    root.addEventListener('click', function (e) {
+      var m = e.target.closest && e.target.closest('mark.hl');
+      if (!m) return;
+      var id = m.getAttribute('data-id');
+      var it = items.filter(function (x) { return x.id === id; })[0];
+      if (!it) return;
+      if (it.kind === 'note') {
+        var c = root.querySelector('.cmt[data-id="' + id + '"]');
+        Array.prototype.forEach.call(root.querySelectorAll('.cmt.act'), function (x) { x.classList.remove('act'); });
+        Array.prototype.forEach.call(root.querySelectorAll('mark.hl-n.act'), function (x) { x.classList.remove('act'); });
+        if (c) { c.classList.add('act'); m.classList.add('act'); c.scrollIntoView({ block: 'nearest' }); c.querySelector('.cbody').focus(); }
+      } else if (it.kind === 'bm') {
+        goTo(m);
+      } else { remove(id); }
+    });
+    drawer = document.getElementById('marks');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-marks]'), function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); openMarks(); });
+    });
+    if (drawer) drawer.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close]')) closeMarks();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMarks(); });
+    var top = document.getElementById('totop');
+    if (top) top.addEventListener('click', function () {
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    });
+    var go = document.getElementById('bmgo');
+    if (go) go.addEventListener('click', function () {
+      var it = bookmark();
+      var m = it && root.querySelector('mark[data-id="' + it.id + '"]');
+      if (m) { goTo(m); return; }
+      flag('No bookmark yet. Select a word, then pick the ribbon.', true);
+      setTimeout(function () { flag(''); }, 3200);
+    });
+    // A closed toggle prints as a heading with nothing under it, so open everything to print
+    // and put it back afterwards.
+    var reopen = [];
+    window.addEventListener('beforeprint', function () {
+      reopen = [];
+      Array.prototype.forEach.call(document.querySelectorAll('details:not([open])'), function (d) {
+        reopen.push(d); d.open = true;
+      });
+    });
+    window.addEventListener('afterprint', function () {
+      reopen.forEach(function (d) { d.open = false; });
+      reopen = [];
+    });
+    document.addEventListener('toggle', function () { place_notes(); }, true);
+    try {
+      var v = JSON.parse(localStorage.getItem(LS) || 'null');
+      if (Array.isArray(v)) { items = v; }
+      else if (v && typeof v === 'object') { items = v.items || []; notes = v.notes || {}; }
+    } catch (e) {}
+    items.forEach(function (x) { if (!x.kind) x.kind = 'hl'; });
+    wireNotes();
+    paintNotes();
+    render();
+    // A second copy of this page, open in another tab, writes the same key. Pick up what it
+    // saved, so the next save here is built on what is stored. A stale list of highlights in
+    // memory erases the highlight made over there as soon as a note is typed here. Whatever
+    // is being edited here at the moment is left alone.
+    window.addEventListener('storage', function (e) {
+      if (e.key && e.key !== LS) return;
+      var a = document.activeElement;
+      if (a && a.classList && a.classList.contains('cbody')) return;
+      var boxes = {}, fresh = stored(), k;
+      Array.prototype.forEach.call(document.querySelectorAll('.nb[data-k]'), function (el) {
+        boxes[el.getAttribute('data-k')] = el;
+      });
+      for (k in fresh.notes) {
+        if (!Object.prototype.hasOwnProperty.call(fresh.notes, k)) continue;
+        if (boxes[k] && boxes[k] === a) continue;
+        notes[k] = fresh.notes[k];
+      }
+      items = fresh.items;
+      items.forEach(function (x) { if (!x.kind) x.kind = 'hl'; });
+      paintNotes();
+      render();
+    });
+    if (window.claude && typeof claude.use === 'function') {
+      claude.use('db').then(function (db) {
+        if (!db) return;
+        ref = db.doc('highlights/v1');
+        ref.onSnapshot(function (snap) {
+          var d = snap.exists ? snap.data() : null;
+          if (!d) return;
+          if (root.querySelector('.cmt .cbody:focus')) return;
+          // Merged, so a snapshot taken before the lecture notes existed cannot drop them.
+          if (d.notes && typeof d.notes === 'object') {
+            Object.keys(d.notes).forEach(function (k) { notes[k] = d.notes[k]; });
+            paintNotes();
+          }
+          if (Array.isArray(d.items)) {
+            items = d.items.slice();
+            items.forEach(function (x) { if (!x.kind) x.kind = 'hl'; });
+            render();
+          }
+          // Merged the same way a save is, so the lecture notes written on notes.html since
+          // this page loaded survive a snapshot that predates them.
+          try { writeStore(d.notes && typeof d.notes === 'object' ? d.notes : null); } catch (e) {}
+        }, function () {});
+      }).catch(function () {});
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  if (!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function mark() {
+    var best = -1, bestTop = -1e9;
+    for (var i = 0; i < targets.length; i++) {
+      if (!targets[i]) continue;
+      var t = targets[i].getBoundingClientRect().top - 120;
+      if (t <= 0 && t > bestTop) { bestTop = t; best = i; }
+    }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === best); });
+    // only the chapter you are inside opens its list of sections
+    var of = '';
+    if (best >= 0) {
+      var cur = links[best];
+      of = cur.classList.contains('sb') ? cur.getAttribute('data-of')
+                                        : cur.getAttribute('href').slice(1);
+    }
+    links.forEach(function (a) {
+      if (a.classList.contains('sb')) a.classList.toggle('show', a.getAttribute('data-of') === of);
+    });
+    if (best !== was && best >= 0 && nav.scrollHeight > nav.clientHeight) {
+      links[best].scrollIntoView({ block: 'nearest' });
+    }
+    was = best;
+  }
+  var was = -1;
+  // how far through the reading this is, drawn along the top edge of the dock
+  var prog = document.getElementById('prog');
+  function bar() {
+    if (!prog) return;
+    var se = document.scrollingElement || document.documentElement;
+    var run = se.scrollHeight - window.innerHeight;
+    prog.style.width = (run > 0 ? Math.min(100, Math.max(0, se.scrollTop / run * 100)) : 0) + '%';
+  }
+  window.addEventListener('scroll', function () { mark(); bar(); }, { passive: true });
+  window.addEventListener('resize', function () { mark(); bar(); });
+  mark(); bar();
+})();
+</script>
+<script src="../glossary.js?v=8649b44e"></script>
+<script>
+/* Every term defined in any week's glossary gets a faint dashed underline here, and its
+   definition on click. This runs after the highlighter has restored, and skips anything inside
+   a mark, so the two never fight over the same text nodes. */
+(function () {
+  var G = window.PHI_GLOSSARY;
+  var root = document.querySelector('.wrap');
+  if (!G || !G.length || !root) return;
+
+  var SKIP = '.gl, .nb, .cmt, #nav, .site, .sitefoot, .dock, a, h1, h2, h3, h4, h5, summary, .cred, mark, code, .gl-w, .dg-t, .mynote, .nbhint';
+  var BLOCK = 'p, li, td, th, dd, figcaption, blockquote, .keep, .qa, .why, .kone, .bq';
+
+  var pairs = [];
+  G.forEach(function (e, i) { e.f.forEach(function (w) { pairs.push([w, i]); }); });
+  pairs.sort(function (a, b) { return b[0].length - a[0].length; });
+  var idx = {};
+  pairs.forEach(function (p) { if (!(p[0].toLowerCase() in idx)) idx[p[0].toLowerCase()] = p[1]; });
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  var rx;
+  try {
+    rx = new RegExp('(?<![\\w-])(' + pairs.map(function (p) { return esc(p[0]); }).join('|') + ')(?![\\w-])', 'gi');
+  } catch (e) { return; }   // a browser without lookbehind simply gets no underlines
+
+  var nodes = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+  while ((n = w.nextNode())) {
+    if (!n.nodeValue || n.nodeValue.length < 4) continue;
+    var p = n.parentElement;
+    if (!p || p.closest(SKIP)) continue;
+    nodes.push(n);
+  }
+
+  var seen = new Map();          // one mark per term per block, so a page is not all dashes
+  nodes.forEach(function (node) {
+    var block = node.parentElement.closest(BLOCK) || node.parentElement;
+    var done = seen.get(block);
+    if (!done) { done = new Set(); seen.set(block, done); }
+    var text = node.nodeValue, m, hits = [];
+    rx.lastIndex = 0;
+    while ((m = rx.exec(text))) {
+      var i = idx[m[1].toLowerCase()];
+      if (i === undefined || done.has(i)) continue;
+      done.add(i);
+      hits.push([m.index, m.index + m[1].length, i]);
+    }
+    for (var k = hits.length - 1; k >= 0; k--) {
+      var a = hits[k][0], b = hits[k][1];
+      var tail = node.splitText(a);
+      if (b - a < tail.nodeValue.length) tail.splitText(b - a);
+      var s = document.createElement('span');
+      s.className = 'gl-w';
+      s.setAttribute('data-g', hits[k][2]);
+      tail.parentNode.insertBefore(s, tail);
+      s.appendChild(tail);
+    }
+  });
+
+  var pop = document.createElement('div');
+  pop.id = 'gl-pop'; pop.hidden = true;
+  document.body.appendChild(pop);
+
+  function hide() { pop.hidden = true; }
+  function show(el) {
+    var e = G[+el.getAttribute('data-g')];
+    if (!e) return;
+    pop.innerHTML = '';
+    var t = document.createElement('div'); t.className = 't'; t.textContent = e.t;
+    var d = document.createElement('div'); d.className = 'd'; d.innerHTML = e.d;
+    var k = document.createElement('div'); k.className = 'w'; k.textContent = 'Glossary, week ' + e.w;
+    pop.appendChild(t); pop.appendChild(d); pop.appendChild(k);
+    pop.hidden = false;
+    var r = el.getBoundingClientRect();
+    var left = Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - pop.offsetWidth - 12);
+    var top = window.scrollY + r.bottom + 7;
+    if (r.bottom + pop.offsetHeight + 16 > window.innerHeight && r.top > pop.offsetHeight + 16) {
+      top = window.scrollY + r.top - pop.offsetHeight - 7;
+    }
+    pop.style.left = Math.max(window.scrollX + 10, left) + 'px';
+    pop.style.top = top + 'px';
+  }
+
+  document.addEventListener('click', function (ev) {
+    var hit = ev.target.closest && ev.target.closest('.gl-w');
+    if (hit) { ev.preventDefault(); ev.stopPropagation(); show(hit); return; }
+    if (!pop.contains(ev.target)) hide();
+  }, true);
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') hide(); });
+  window.addEventListener('scroll', hide, { passive: true });
+  window.addEventListener('resize', hide);
+})();
+</script>
+</html>
