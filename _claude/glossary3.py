@@ -179,10 +179,10 @@ GROUPS = [
  ("law of effect", "Thorndike, 1890s",
   "behaviour followed by a satisfying result is repeated. From the <b>puzzle box</b>: time to escape falls <b>gradually</b>, which is trial and error, where insight would show as a drop to near zero. <b>Skinner</b> restates it as <b>operant conditioning</b> to cover behaviour the animal emits on its own."),
  ("Morgan's Canon, and what replaced it", "1890s onward", [
-  ("the Canon", "no animal activity read as a <b>higher</b> psychological process if it can fairly be read as one <b>lower in the scale</b>. <b>Tony the fox terrier</b> lifting the latch: perception of a liftable thing, or reasoning about latches"),
+  ("the Canon", "do not read an animal as using complex human-like reasoning if a simpler mental process explains the behaviour. His words: no activity read as a <b>higher</b> psychological process if it can fairly be read as one <b>lower in the scale</b>, and the objection is about that word. <b>Tony the fox terrier</b> lifting the latch: perception of a liftable thing, or reasoning about latches"),
   ("Morgan's Challenge", "he meant the Canon to apply to <b>humans too</b>, which means watching your own mind work below self-aware reflection"),
   ("the objection", "nobody can say which of two processes is <b>lower</b> without using the word primitive, so the Canon licenses whichever answer you already wanted"),
-  ("evidentialism", "<b>Fitzpatrick's</b> replacement: endorse neither explanation when the evidence gives no reason to prefer it, whichever is supposed to be the higher"),
+  ("evidentialism", "<b>Fitzpatrick's</b> replacement: when the evidence gives no reason to prefer either, <b>say so and run a better experiment</b>. The Canon's job was to break the tie with a rule, and his point is that a tie is a result, and a rule that turns it into a verdict is hiding the gap. Treat animal minds like any other subject, with ordinary inference to the best explanation"),
  ]),
  ("naive normativity", "Andrews's move",
   "dropping the yes-or-no agency question for the question which capacities an animal has for recognising and enforcing a norm."),
