@@ -23,7 +23,7 @@ BAND = {"w8a":"1A6450","w8b":"1A6450","w10a":"8A5D12","w10b":"8A5D12",
 CHIP = {"w8a":"C4E3D4","w8b":"C4E3D4","w10a":"F0E2C6","w10b":"F0E2C6",
         "w11a":"E2D8F2","w11b":"E2D8F2","w12a":"F2D8EC","w12b":"F2D8EC",
         "old":"D4E4F0","q3":"F3D7DC"}
-P = float(os.environ.get("PT", "6.25"))
+P = float(os.environ.get("PT", "5.95"))
 
 def shade(p, fill):
     el = OxmlElement("w:shd"); el.set(qn("w:val"),"clear")
