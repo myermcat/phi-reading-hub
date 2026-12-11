@@ -34,6 +34,10 @@ def body():
                     out.append('        <div><dt id="%s">%s</dt><dd>%s</dd></div>'%(slug(key),key,v))
                 out.append('      </dl>')
                 continue
+            if not term:
+                if open_dl: out.append('      </dl>'); open_dl=False
+                out.append('      <p class="prose">%s</p>'%txt)
+                continue
             if not open_dl: out.append('      <dl>'); open_dl=True
             w='<span class="who">%s</span>'%who if who else ''
             t=txt[0].upper()+txt[1:] if txt[0].isalpha() else txt
@@ -46,7 +50,8 @@ if __name__=="__main__":
     head=read('_cheat_head.html')
     head=head.replace('PHI2394 Exam 1 Cheat Sheet','PHI2394 Final Cheat Sheet')
     head=head.replace('<a href="./">Exam 1 practice</a>','<a href="./">Final practice</a>')
-    head=head.replace('</style>','''  dl dt[id]{scroll-margin-top:96px}
+    head=head.replace('</style>','''  .prose{font-family:var(--display);font-size:15.5px;line-height:1.55;max-width:68ch;margin:0 0 9px}
+  dl dt[id]{scroll-margin-top:96px}
   .tcap{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
         color:var(--muted);margin:4px 0 -6px}
   .tcap b{color:var(--accent);font-weight:500}
@@ -64,9 +69,9 @@ if __name__=="__main__":
        'because the sheet is one side.</p>',mid,flags=re.S,count=1)
     mid=re.sub(r'<p class="standfirst" style="margin-top:9px.*?</p>',
        '<p class="standfirst" style="margin-top:9px;font-size:16px">Weeks 8, 10, 11 and 12 carry most '
-       'of it, since the forty-five questions are mostly on those. Weeks 1 to 7 get one block of the '
-       'terms the older questions keep returning to, and the last block is the spine of the critical '
-       'response. <a href="PHI2394%20final%20cheat%20sheet.pdf">The one-page PDF</a> is the thing to '
+       'of it, since the forty-five questions are mostly on those, and the exam 1 and exam 2 sheets go '
+       'in alongside this one with the older terms on them. The last block is the critical response '
+       'written out at 600 words. <a href="PHI2394%20final%20cheat%20sheet.pdf">The one-page PDF</a> is the thing to '
        'print, and <a href="PHI2394%20final%20cheat%20sheet.docx">the Word version</a> is beside it '
        'for editing.</p>',mid,flags=re.S)
     mid=re.sub(r'<section>\s*<h2 id="map">.*?</section>','',mid,flags=re.S)

@@ -23,7 +23,7 @@ BAND = {"w8a":"1A6450","w8b":"1A6450","w10a":"8A5D12","w10b":"8A5D12",
 CHIP = {"w8a":"C4E3D4","w8b":"C4E3D4","w10a":"F0E2C6","w10b":"F0E2C6",
         "w11a":"E2D8F2","w11b":"E2D8F2","w12a":"F2D8EC","w12b":"F2D8EC",
         "old":"D4E4F0","q3":"F3D7DC"}
-P = float(os.environ.get("PT", "6.4"))
+P = float(os.environ.get("PT", "6.25"))
 
 def shade(p, fill):
     el = OxmlElement("w:shd"); el.set(qn("w:val"),"clear")
@@ -97,6 +97,12 @@ def build():
                     bar(rp, BAND[gid])
                     runs(rp, key + "  ", P + 0.2, DEEP, bold=True)
                     runs(rp, val[0].upper() + val[1:] if val[:1].isalpha() else val, P, SOFT)
+                continue
+            if not term:
+                pp = para(doc, after=1.2)
+                pp.paragraph_format.left_indent = Pt(5)
+                bar(pp, BAND[gid])
+                runs(pp, body, P, SOFT)
                 continue
             tp = para(doc, after=1.2)
             runs(tp, " " + term + " ", P + 0.7, DEEP, bold=True, fill=CHIP[gid])
