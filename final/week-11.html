@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHI2394 Week 11 Final Practice</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231F6B57'/%3E%3Cpath%20d='M22%2024a10%2010%200%200%201%2020%200c0%206-7%207-9%2012'%20fill='none'%20stroke='%23fff'%20stroke-width='6'%20stroke-linecap='round'/%3E%3Ccircle%20cx='32'%20cy='48'%20r='4'%20fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{--paper:#EDEFEC;--surface:#F6F7F4;--sunk:#E3E6E1;--ink:#191D1A;--ink-soft:#414944;
+    --muted:#6E766F;--rule:#D2D8D1;--rule-soft:#E1E5DF;--accent:#1F6B57;--accent-wash:#CFE3DA;
+    --good:#1F6B57;--good-wash:#D6E9E0;--bad:#9B2C2C;--bad-wash:#F2DCDC;--hot:#8E6318;--hot-wash:#F0E4CB;
+    --display:"Newsreader",Georgia,serif;--body:"Source Sans 3",-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono","SF Mono",Menlo,monospace;color-scheme:light}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --paper:#141815;--surface:#1B201D;--sunk:#10130F;--ink:#E4E8E3;--ink-soft:#B4BCB6;--muted:#8B948D;
+    --rule:#2C332E;--rule-soft:#232925;--accent:#64BFA1;--accent-wash:#214136;--good:#64BFA1;
+    --good-wash:#1E3A30;--bad:#E08080;--bad-wash:#3B2222;--hot:#D9A957;--hot-wash:#352C1C;color-scheme:dark}}
+  :root[data-theme="dark"]{--paper:#141815;--surface:#1B201D;--sunk:#10130F;--ink:#E4E8E3;
+    --ink-soft:#B4BCB6;--muted:#8B948D;--rule:#2C332E;--rule-soft:#232925;--accent:#64BFA1;
+    --accent-wash:#214136;--good:#64BFA1;--good-wash:#1E3A30;--bad:#E08080;--bad-wash:#3B2222;
+    --hot:#D9A957;--hot-wash:#352C1C;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;
+       line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:72px}
+  .shell{max-width:1120px;margin:0 auto;padding:32px 24px 80px;display:grid;gap:30px}
+  @media (min-width:1040px){.shell{grid-template-columns:166px minmax(0,1fr);gap:40px;align-items:start}}
+  .wrap{display:flex;flex-direction:column;gap:26px;min-width:0}
+  a{color:var(--accent)}
+  .site{position:sticky;top:0;z-index:70;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .site .in{max-width:1120px;margin:0 auto;padding:0 24px;height:50px;display:flex;align-items:center;
+            justify-content:space-between;gap:14px}
+  .site a,.site .cur{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .site a{text-decoration:none;color:var(--accent)}
+  .site .cur{color:var(--muted)}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(31px,5.2vw,44px);line-height:1.07;
+     letter-spacing:-.015em;margin:10px 0 0;text-wrap:balance}
+  .standfirst{font-family:var(--display);font-size:clamp(17px,2.3vw,19.5px);line-height:1.5;
+              color:var(--ink-soft);max-width:60ch;margin:13px 0 0}
+  p{margin:0;max-width:74ch}
+  .when{background:var(--hot-wash);border-left:3px solid var(--hot);padding:13px 17px;font-size:15.5px;
+        color:var(--ink-soft);display:flex;flex-direction:column;gap:6px}
+  .when b{color:var(--ink)}
+
+  ol.quiz{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px;background:var(--rule)}
+  li.q{background:var(--surface);padding:21px 22px 17px;display:flex;flex-direction:column;gap:13px;
+       border-left:3px solid transparent;scroll-margin-top:64px}
+  li.q.ok{border-left-color:var(--good)} li.q.no{border-left-color:var(--bad)}
+  li.pbreak{background:var(--paper);padding:0;scroll-margin-top:64px}
+  .pb{background:var(--accent);color:var(--paper);padding:15px 22px;display:flex;flex-direction:column;gap:4px}
+  .pb .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.82}
+  .pb h2{margin:0;font-family:var(--display);font-size:23px;font-weight:600;line-height:1.15}
+  .pb p{font-size:14.5px;opacity:.88;max-width:72ch}
+  .topic{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+         display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+  .src-tag{border:1px solid var(--rule);padding:1px 6px;letter-spacing:.07em}
+  .src-tag.r{color:var(--muted)} .src-tag.l{color:var(--hot);border-color:var(--hot)}
+  .stem{font-size:18px;line-height:1.45;max-width:68ch}
+  .stem .n{font-family:var(--mono);font-size:12px;color:var(--accent);margin-right:9px;font-weight:500}
+  .write{font-size:14.5px;color:var(--muted);max-width:68ch}
+
+  ol.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  ol.opts>li{display:flex;flex-direction:column}
+  button.opt{display:flex;gap:11px;width:100%;text-align:left;font:inherit;font-size:16px;color:var(--ink);
+             background:var(--paper);border:1px solid var(--rule);padding:10px 13px;cursor:pointer;
+             line-height:1.4;align-items:flex-start}
+  button.opt:hover:not(:disabled){border-color:var(--accent)}
+  button.opt .lt{font-family:var(--mono);font-size:13px;color:var(--muted);flex:none;padding-top:1px}
+  li.q.done button.opt{cursor:default}
+  li.q.done button.opt.pick-right{background:var(--good-wash);border-color:var(--good)}
+  li.q.done button.opt.pick-right .lt{color:var(--good)}
+  li.q.done button.opt.pick-wrong{background:var(--bad-wash);border-color:var(--bad)}
+  li.q.done button.opt.pick-wrong .lt{color:var(--bad)}
+  .why{display:none}
+  .verdict{display:none;flex-direction:column;gap:9px;font-size:15.5px;line-height:1.5;padding:13px 16px;
+           max-width:70ch;border-left:3px solid var(--rule);background:var(--sunk)}
+  li.q.done .verdict{display:flex}
+  li.q.done.ok .verdict{border-left-color:var(--good)}
+  li.q.done.no .verdict{border-left-color:var(--bad)}
+  .verdict p{margin:0;color:var(--ink-soft);max-width:68ch} .verdict b{color:var(--ink)}
+  .verdict .head{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+  li.q.ok .verdict .head{color:var(--good)} li.q.no .verdict .head{color:var(--bad)}
+  .verdict .yours{padding-top:3px;border-top:1px solid var(--rule)}
+
+  .tools{display:flex;gap:8px;flex-wrap:wrap}
+  button.tool{display:inline-flex;align-items:center;gap:7px;font:inherit;font-family:var(--mono);
+              font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+              background:none;border:1px solid var(--rule);padding:6px 11px;cursor:pointer}
+  button.tool:hover{color:var(--ink)} button.tool svg{width:14px;height:14px;flex:none}
+  button.tool.on{color:var(--accent);border-color:var(--accent)}
+  button.t-clear{display:none}
+  li.q.done button.t-clear,li.q.ok button.t-clear,li.q.no button.t-clear{display:inline-flex}
+  .panel{display:none;font-size:15.5px;line-height:1.5;padding:12px 15px;max-width:72ch}
+  .panel.open{display:block}
+  .panel ul.terms{margin:0 0 9px;padding-left:17px;display:flex;flex-direction:column;gap:5px;font-size:15px}
+  .panel ul.terms li{line-height:1.4} .panel ul.terms b{color:var(--ink)}
+  .panel .nudge{margin:0}
+  .panel ul.terms + .nudge{padding-top:9px;border-top:1px solid var(--rule)}
+  .hint{background:var(--hot-wash);color:var(--ink-soft);border-left:3px solid var(--hot)}
+  .model{background:var(--sunk);color:var(--ink-soft);border-left:3px solid var(--accent)}
+  .model b{color:var(--ink)}
+  .mark{display:none;gap:9px;align-items:center;flex-wrap:wrap}
+  li.q.sa.shown .mark{display:flex}
+  .mark .q2{font-size:14.5px;color:var(--muted)}
+  button.mk{font:inherit;font-size:14.5px;color:var(--ink-soft);background:var(--paper);
+            border:1px solid var(--rule);padding:6px 12px;cursor:pointer}
+  button.mk:hover{border-color:var(--accent)}
+  li.q.sa.ok button.mk[data-v="1"]{background:var(--good-wash);border-color:var(--good);color:var(--good)}
+  li.q.sa.no button.mk[data-v="0"]{background:var(--bad-wash);border-color:var(--bad);color:var(--bad)}
+
+  nav.qrail{display:none}
+  @media (min-width:1040px){
+    nav.qrail{display:block;position:sticky;top:74px;align-self:start;max-height:calc(100vh - 100px);
+              overflow-y:auto;scrollbar-width:thin}
+    nav.qrail .k{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;
+                 color:var(--muted);margin-bottom:8px}
+    nav.qrail .k.pt{margin-top:13px;color:var(--accent)}
+    nav.qrail .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+    nav.qrail a{display:flex;align-items:center;justify-content:center;height:27px;font-family:var(--mono);
+                font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--rule);
+                background:var(--paper)}
+    nav.qrail a:hover{border-color:var(--accent);color:var(--ink)}
+    nav.qrail a.ok{background:var(--good-wash);border-color:var(--good);color:var(--good)}
+    nav.qrail a.no{background:var(--bad-wash);border-color:var(--bad);color:var(--bad)}
+    nav.qrail a.sa{border-style:dashed}
+    nav.qrail .legend{margin-top:13px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+    nav.qrail .legend span{display:flex;align-items:center;gap:8px}
+    nav.qrail .legend i{width:11px;height:11px;border:1px solid var(--rule);display:block;flex:none}
+    nav.qrail .legend i.ok{background:var(--good-wash);border-color:var(--good)}
+    nav.qrail .legend i.no{background:var(--bad-wash);border-color:var(--bad)}
+    nav.qrail .legend i.sa{border-style:dashed}
+  }
+  .finish{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  button.big{font:inherit;font-size:16px;color:var(--paper);background:var(--accent);border:none;
+             padding:13px 26px;cursor:pointer;font-weight:600}
+  button.big:hover{opacity:.9}
+  .result{display:none;flex-direction:column;gap:9px;width:100%}
+  .result.open{display:flex}
+  .result .big-score{font-family:var(--display);font-size:38px;line-height:1.1;color:var(--ink)}
+  .result .note{font-size:15.5px;color:var(--ink-soft)}
+  .result .jump{display:flex;gap:8px;flex-wrap:wrap}
+  .result .jump a{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-decoration:none;
+                  color:var(--bad);border:1px solid var(--bad);padding:5px 9px}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--surface);
+       border-top:1px solid var(--rule);height:52px;display:flex;align-items:center}
+  .bar .in{max-width:1120px;margin:0 auto;padding:0 24px;width:100%;display:flex;align-items:center;
+           justify-content:space-between;gap:16px}
+  .bar .tick{font-family:var(--mono);font-size:13px;color:var(--ink)}
+  .bar .tick i{font-style:normal;color:var(--muted)}
+  .bar button{font:inherit;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+              color:var(--accent);background:none;border:1px solid var(--rule);padding:7px 13px;cursor:pointer}
+  .bar button:hover{border-color:var(--accent)}
+  @media (max-width:560px){.shell{padding:24px 15px 70px}li.q{padding:17px 15px 14px}.pb{padding:13px 15px}}
+</style>
+<header class="site"><div class="in">
+  <a href="./">Final practice</a><span class="cur">Week 11</span>
+</div></header>
+<div class="shell">
+  <nav class="qrail" aria-label="Questions">
+    <div class="k">Questions</div>
+    <div id="qrail"></div>
+    <div class="legend">
+      <span><i class="ok"></i>right</span><span><i class="no"></i>wrong</span>
+      <span><i></i>not yet</span><span><i class="sa"></i>short answer</span>
+    </div>
+  </nav>
+  <main class="wrap">
+    <div>
+      <div class="eyebrow">PHI 2394 B00 &middot; final practice &middot; week 11</div>
+      <h1>Week 11: how do we know an animal has a mind</h1>
+      <p class="standfirst">Andrews chapter 1, with Descartes&#8217;s Meditation One and Aristotle&#8217;s Metaphysics A1. Multiple choice only, with the source of every question marked.</p>
+    </div>
+    <div class="when"><b>Two classes, and only the first has posted notes.</b> Monday 23 November was her own walk through Andrews chapter 1, and the notes follow its headings down to the four arguments, so part A is where the weight is. Wednesday 25 November was the guest lecture by Dr Mark Migotti of Calgary, and all that was posted for it is a four-line outline, with Descartes and Aristotle named in parts three and four.</div>
+    <ol class="quiz"><li class="pbreak" id="part-a"><div class="pb"><div class="k">Andrews chapter 1</div><h2>Other minds</h2><p>The 23 November class, which followed the chapter's headings in order.</p></div></li><li class="q" id="q1" data-k="a5d3d21c" data-part="a" data-a="3"><p class="topic">The problem of other minds &middot; what it asks <span class="src-tag l">from the lecture</span></p><p class="stem"><span class="n">1</span> The problem of other minds is the question of:</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>Whether other people are conscious in the same way you are, which is a question about similarity.</span></button><p class="why">Similarity is what the argument from analogy uses. The problem is prior to that.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>Whether animals have the same kinds of minds as humans.</span></button><p class="why">That is the animal question, which the chapter reaches second and treats as a version of the general one.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>What justifies inferring from somebody&#8217;s behaviour that they have a mind, given that a mind cannot be observed.</span></button><p class="why">The general problem. Andrews notes that there are justifications for believing in other human minds, and the chapter&#8217;s work is to ask whether they extend to animals.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>Whether your own mind exists.</span></button><p class="why">That is the one thing the classical statement grants.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">The problem exists because of what you can and cannot observe.</p></div><div class="verdict"></div></li><li class="q" id="q2" data-k="9a2cb610" data-part="a" data-a="2"><p class="topic">Andrews on animism &middot; which way the human default runs <span class="src-tag r">from the reading</span></p><p class="stem"><span class="n">2</span> Andrews argues that the psychological evidence changes which task is the hard one. How?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>People under-attribute mind, so the task is to add minds back where they belong.</span></button><p class="why">The evidence runs the other way.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>People over-attribute mind by default, animating shapes, weather and machines, so the real work is subtraction rather than addition.</span></button><p class="why">Animism as the default. It reframes the project: scepticism about animal minds is not the cautious starting position it looks like.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>People attribute minds accurately, so no correction is needed.</span></button><p class="why">Then the chapter would have nothing to discuss.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>People attribute minds only to things that resemble them physically.</span></button><p class="why">Shapes on a screen do not resemble us, and people animate those too.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">Think about what people do with a cartoon of two moving triangles.</p></div><div class="verdict"></div></li><li class="q" id="q3" data-k="ad479b8f" data-part="a" data-a="1"><p class="topic">Neurodiversity and plasticity &middot; why she denies there is such a thing as the animal mind <span class="src-tag l">from the lecture</span></p><p class="stem"><span class="n">3</span> Andrews writes that despite the title of the book there is no such thing as the animal mind, and adds that there is not such a thing as the human mind either. What supports the second claim?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>Neurodiversity, that differences in neural function between humans are natural variation in the species, and plasticity, that the brain changes in development and after trauma and that the functions of brain areas can shift.</span></button><p class="why">Her two reasons. The conclusion is that there is no one right way of being minded, which is what licenses asking about similarities and differences instead.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>That no two humans have the same number of neurons.</span></button><p class="why">Not an argument she makes, and counting neurons is not what either term is about.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>That human minds are unknowable to each other.</span></button><p class="why">That is the other minds problem, which is a different claim.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>That the human mind is a cultural construct with no biological basis.</span></button><p class="why">Far stronger than anything in the chapter, and plasticity is a biological claim.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">Her argument makes the same move about humans first.</p></div><div class="verdict"></div></li><li class="q" id="q4" data-k="f43805e0" data-part="a" data-a="4"><p class="topic">Nagel &middot; what the bat essay establishes <span class="src-tag l">from the lecture</span></p><p class="stem"><span class="n">4</span> Why is Thomas Nagel&#8217;s &quot;What Is It Like to Be a Bat?&quot; the standard reference for the limit on all of this?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>Because it proves that bats have no conscious experience.</span></button><p class="why">He assumes they do, which is what makes the problem sharp.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>Because it shows that echolocation can be simulated by humans.</span></button><p class="why">Simulation of the sense is not what is at issue.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>Because it establishes that only mammals are conscious.</span></button><p class="why">No such restriction appears in the essay.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>Because we can imagine what it would be like for us to behave like a bat, and that is a different thing from knowing what it is like for the bat.</span></button><p class="why">The hard problem of consciousness in one sentence. The third-person facts can be complete and the first-person question stays open.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">The gap is between two things that sound alike and are not.</p></div><div class="verdict"></div></li><li class="q" id="q5" data-k="64045429" data-part="a" data-a="2"><p class="topic">Monism and dualism &middot; where the line is drawn <span class="src-tag l">from the lecture</span></p><p class="stem"><span class="n">5</span> What divides a monist from a dualist?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>The monist holds that only physical things exist and the dualist holds that only mental things exist.</span></button><p class="why">A monist can hold either, which is why the notes say only physical or only ideas, like Platonic forms.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>The dualist holds that the mental and the physical are two equally real and separate domains; the monist holds that there is only one domain.</span></button><p class="why">The division as the notes state it. Physicalists are one kind of monist.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>The monist holds that mind is in the brain and the dualist holds that it is in the body.</span></button><p class="why">Both of those are monist positions.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>The dualist studies animals and the monist studies humans.</span></button><p class="why">Nothing in either position concerns species.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">The split is about how many kinds of thing there are, and not about which kind.</p></div><div class="verdict"></div></li><li class="q" id="q6" data-k="282b3fbd" data-part="a" data-a="3"><p class="topic">The four positions &middot; which one is friendliest to animal minds <span class="src-tag l">from the lecture</span></p><p class="stem"><span class="n">6</span> Fish feel pain with a nervous system that has no neocortex. Which position makes that straightforward, and why?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>Substance dualism, because the mind is separate from the body anyway.</span></button><p class="why">It would, and it breaks the causal closure of the physical world, which is why Andrews sets it aside.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>Identity theory, because mental states are brain states.</span></button><p class="why">It makes the fish case harder, since the fish lacks the brain structure the human state is identified with.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>Functionalism, because a mental state is defined by the role it plays and its material is left open, so it is multiply realisable.</span></button><p class="why">The majority view and the one most hospitable to minds built differently from ours. The fish runs the same process on different hardware.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>Behaviourism, because only behaviour counts.</span></button><p class="why">Not one of the four positions set out, and it denies the inner state rather than allowing it in a new material.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">The useful phrase is multiply realisable.</p></div><div class="verdict"></div></li><li class="q" id="q7" data-k="dce90743" data-part="a" data-a="1"><p class="topic">Enactivism &middot; what it denies <span class="src-tag l">from the lecture</span></p><p class="stem"><span class="n">7</span> Enactivism differs from the other physicalist positions by holding that:</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>Mind depends on the whole living body and its environment, as a continuing interaction with the world, so it is no property of a brain alone.</span></button><p class="why">Its distinctive claim. The notes put it as a dynamic physical relationship between individuals and environments.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>Mind is a separate substance that acts on the body.</span></button><p class="why">That is substance dualism.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>Mind is identical with the brain and nothing else.</span></button><p class="why">That is identity theory, which enactivism is arguing against.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>Mind is a useful fiction with no real existence.</span></button><p class="why">Eliminativism, and it belongs to chapter 2.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">The disagreement is about where to draw the boundary of the mind.</p></div><div class="verdict"></div></li><li class="q" id="q8" data-k="30a9df37" data-part="a" data-a="4"><p class="topic">Cognition &middot; the definition in the notes <span class="src-tag l">from the lecture</span></p><p class="stem"><span class="n">8</span> Cognition, as Andrews defines it, refers to:</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>Conscious thought, as distinct from unconscious processing.</span></button><p class="why">Consciousness is a separate question, and the definition does not mention it.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>Reasoning and language only, which is why they are the hard cases.</span></button><p class="why">They are examples, and the list is longer.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>Anything an animal does that looks intelligent to an observer.</span></button><p class="why">Not a definition, and the observer is not the criterion.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>The processes that mediate between sensory inputs and behaviour, including memory, problem solving, navigation, reasoning and language, often defined in terms of information processing.</span></button><p class="why">The definition word for word. It covers recognising a face and skiing down a hill as well as reliving a memory.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">The definition is about position in a chain, and not about complexity.</p></div><div class="verdict"></div></li><li class="q" id="q9" data-k="9ce42189" data-part="a" data-a="2"><p class="topic">The argument from analogy &middot; why it is weak <span class="src-tag l">from the lecture</span></p><p class="stem"><span class="n">9</span> The argument from analogy runs: I have property M and I have a mind; that creature has M; so it probably has a mind. What is the objection?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>That it is deductively invalid, so it proves nothing.</span></button><p class="why">It is inductive and never meant to be valid, so invalidity is no objection to it.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>That the reference class is one case, your own, which is as weak as an induction gets, and the similarities run out fast for distant species.</span></button><p class="why">Both halves of the standard objection. It works least well exactly where it is most needed.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>That other humans might be lying about having minds.</span></button><p class="why">Deceit is not the problem the argument faces.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>That property M can never be observed.</span></button><p class="why">The properties used are behavioural and physical, and those are observable.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">Count how many cases you have of a thing you are reasoning from.</p></div><div class="verdict"></div></li><li class="q" id="q10" data-k="cf55502a" data-part="a" data-a="1"><p class="topic">Evolutionary parsimony &middot; what it says and where it fails <span class="src-tag l">from the lecture</span></p><p class="stem"><span class="n">10</span> Evolutionary parsimony says that similar behaviour in closely related species should first be assumed to have the same cause. What limits it?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>Convergent evolution, where the same trait arises independently in separate lineages, as with the wing of a bat and the wing of a bee, so similar behaviour need not have a shared origin.</span></button><p class="why">The limit. The rule is methodological and defeasible, and convergence is how it gets defeated.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>That evolution is not accepted by all biologists.</span></button><p class="why">It is, and the objection is not about the theory&#8217;s standing.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>That closely related species never behave similarly.</span></button><p class="why">They very often do, which is why the rule has any use.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>That parsimony is always a bad principle in science.</span></button><p class="why">Andrews does not say that, and the objection here is specific.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">The counterexample is a trait that two unrelated lineages both hit on.</p></div><div class="verdict"></div></li><li class="q" id="q11" data-k="cdb507fc" data-part="a" data-a="3"><p class="topic">The scala naturae &middot; what Andrews accuses the simplicity arguments of <span class="src-tag r">from the reading</span></p><p class="stem"><span class="n">11</span> Andrews argues that arguments from cognitive simplicity smuggle in the scala naturae. What is that?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>The principle that the simplest explanation is the best one.</span></button><p class="why">That is parsimony, and it is the thing she says has the ladder hidden inside it.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>The classification of species by shared descent.</span></button><p class="why">That is phylogeny, which is the thing the ladder is not.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>The great chain of being, a hierarchy with God at the top and animals ranked below humans, which Darwin left no room for.</span></button><p class="why">Her charge. Calling one process lower than another is a ranking, and the only ranking on offer is the pre-Darwinian one.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>The ladder of sensation, memory and experience that Aristotle sets out.</span></button><p class="why">Aristotle&#8217;s ladder is the week&#8217;s other text and is a scale of capacities, which Darwin does not rule out.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">The ladder she names has God at the top of it.</p></div><div class="verdict"></div></li><li class="q" id="q12" data-k="31cdf126" data-part="a" data-a="4"><p class="topic">Inference to the best explanation &middot; the condition on it <span class="src-tag l">from the lecture</span></p><p class="stem"><span class="n">12</span> Inference to the best explanation generates candidate explanations and keeps the one with the most predictive and explanatory power. What is the standing worry about it?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>That it is circular, since you have to know the answer to pick the best explanation.</span></button><p class="why">Not the objection, and it would defeat the method everywhere in science.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>That explanatory power cannot be measured at all.</span></button><p class="why">It can be compared, imperfectly, and that is not the objection raised.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>That it works only for closely related species.</span></button><p class="why">Nothing in the method restricts it by taxon.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>That it is only as strong as the rivals considered, so an explanation nobody thought of leaves the conclusion unsupported.</span></button><p class="why">The objection, and it is the one worth having because it applies to every experiment in the next two chapters.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">The method compares candidates, so something about the candidates matters.</p></div><div class="verdict"></div></li><li class="q" id="q13" data-k="0aed74d7" data-part="a" data-a="2"><p class="topic">The direct perception argument &middot; what it refuses <span class="src-tag l">from the lecture</span></p><p class="stem"><span class="n">13</span> The direct perception argument, also called the non-inferential argument, holds that:</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>The inference from behaviour to mind is strong enough to be treated as certain.</span></button><p class="why">It denies there is an inference, which is stronger than calling one strong.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>Mindedness is perceived in interaction, so there is no inference standing in need of justification, and Jamieson treats the problem of other minds as a leftover of dualism.</span></button><p class="why">The position. If the problem only arises once you have built a private inner theatre, dissolving the dualism dissolves the problem.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>Minds can be perceived with instruments if the instruments are good enough.</span></button><p class="why">No version of the argument appeals to instruments.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>Only trained observers can perceive mindedness.</span></button><p class="why">Expertise matters for reading particular species, and the argument does not rest on it.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">It denies that a step is being taken at all.</p></div><div class="verdict"></div></li><li class="q" id="q14" data-k="f69f27b3" data-part="a" data-a="1"><p class="topic">Andrews&#8217;s own verdict on the four arguments <span class="src-tag l">from the lecture</span></p><p class="stem"><span class="n">14</span> What does Andrews conclude about the four arguments for other minds?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>That each is broken on its own and that they are stronger used together than individually.</span></button><p class="why">Her verdict in the notes. The case for familiar animals rests on the convergence of four imperfect arguments.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>That the direct perception argument alone succeeds and the other three can be dropped.</span></button><p class="why">She keeps all four.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>That all four fail, so there is no justification for believing in animal minds.</span></button><p class="why">That would make the rest of the book pointless.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>That the argument from analogy is the strongest of them.</span></button><p class="why">It is the one she treats as weakest, since its reference class is one.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">Her conclusion is about what the four do together.</p></div><div class="verdict"></div></li><li class="q" id="q15" data-k="e724be67" data-part="a" data-a="3"><p class="topic">Cross-modal perception &middot; what it is <span class="src-tag l">from the lecture</span></p><p class="stem"><span class="n">15</span> Cross-modal perception, which the notes list early, is:</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>Perceiving the same object from two different angles.</span></button><p class="why">That is one sense used twice.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>Perceiving another animal&#8217;s emotional state.</span></button><p class="why">That is closer to empathy, and it is not what the term names.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>Recognising through one sense something known through another, such as identifying by sight an object you have only touched.</span></button><p class="why">The definition. It is evidence that the animal holds a representation of the object that is not tied to one sense channel.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>Perceiving something that is not there.</span></button><p class="why">That is a hallucination.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">The word modal here means a sense.</p></div><div class="verdict"></div></li><li class="pbreak" id="part-b"><div class="pb"><div class="k">Descartes and Aristotle</div><h2>The guest lecture, 25 November</h2><p>Dr Mark Migotti on theory and practice, with Meditations One and Two and Metaphysics Book One in parts three and four.</p></div></li><li class="q" id="q16" data-k="93a59f9b" data-part="b" data-a="2"><p class="topic">Descartes &middot; why he discards merely doubtful beliefs <span class="src-tag r">from the reading</span></p><p class="stem"><span class="n">16</span> Descartes resolves to throw out beliefs that are doubtful, even though doubtful is not the same as false. What is his reason?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>That doubtful beliefs are usually false in the long run.</span></button><p class="why">He makes no statistical claim of that kind.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>That one false belief condemns everything resting on it, so he withholds assent from anything not entirely certain exactly as he would from something plainly false, and demolishes the foundations so the rest falls.</span></button><p class="why">His opening move. The rule is deliberately too strict for ordinary life, and he says so elsewhere.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>That he wishes to prove that nothing can be known.</span></button><p class="why">He is after certainty and never scepticism for its own sake.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>That the church required him to doubt them.</span></button><p class="why">The reverse of his situation.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">The rule he adopts treats two different things in the same way on purpose.</p></div><div class="verdict"></div></li><li class="q" id="q17" data-k="557c43a5" data-part="b" data-a="4"><p class="topic">Meditation One &middot; what the dream and the deceiver are for <span class="src-tag r">from the reading</span></p><p class="stem"><span class="n">17</span> Meditation One deploys the dream argument and then an all-powerful deceiver. Why does the second one have to be added?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>Because the dream argument had already been refuted in his time.</span></button><p class="why">It had not, and he keeps it.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>Because the deceiver argument is about other people lying to him.</span></button><p class="why">The deceiver is not another person giving testimony.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>Because dreams occur only at night, which limits the argument.</span></button><p class="why">Nothing in the argument turns on time of day.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>Because the dream argument touches what the senses report and leaves arithmetic and geometry standing, so a further doubt is needed to reach those.</span></button><p class="why">The structure of the Meditation. Each doubt reaches a class of belief the last one could not.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">The two attack different classes of belief.</p></div><div class="verdict"></div></li><li class="q" id="q18" data-k="25500eb5" data-part="b" data-a="1"><p class="topic">Descartes on animals &middot; the commitment and what it does to evidence <span class="src-tag r">from the reading</span></p><p class="stem"><span class="n">18</span> Descartes holds that a creature without language is a machine. Andrews uses the disagreement with Voltaire to make a structural point. What is it?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>That a theoretical commitment decides in advance what counts as evidence, so it would not matter if the canary composed flute tunes, and a prior commitment that disqualifies the data cannot be refuted by data.</span></button><p class="why">The trap the course keeps returning to. Voltaire and Descartes are disagreeing about two separate things at once, a theoretical claim about what mind requires and an empirical claim about what animals do.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>That Descartes had never observed animals closely, so better observation would have changed his view.</span></button><p class="why">Better observation could not change it, which is exactly the point.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>That Voltaire and Descartes agree about the theory and differ only about the facts.</span></button><p class="why">They differ about both, and the tangle is what makes the case instructive.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>That language is in fact present in animals, so Descartes was simply wrong.</span></button><p class="why">Andrews does not settle it that way, and the structural point is independent of it.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">Ask what observation could possibly refute his view.</p></div><div class="verdict"></div></li><li class="q" id="q19" data-k="cb0b837e" data-part="b" data-a="3"><p class="topic">Three denials &middot; who gave which ground <span class="src-tag r">from the reading</span></p><p class="stem"><span class="n">19</span> Aquinas, Kant and Descartes each denied animals a mind on a different ground. Which set is right?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>Aquinas, no language; Kant, no reason; Descartes, no soul.</span></button><p class="why">The grounds are shuffled.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>Aquinas, no memory; Kant, no language; Descartes, no reason.</span></button><p class="why">Memory is not Aquinas&#8217;s ground, and Andrews places Aristotle on memory instead.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>Aquinas, no reason; Kant, no reasoning about reasons; Descartes, no language.</span></button><p class="why">The three, with the opposing three being Aristotle on degrees, Voltaire on looking at the behaviour, and Hume saying it is obvious.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>All three gave the same ground, which is the absence of a soul.</span></button><p class="why">They are distinguished on purpose, and an exam can ask which belongs to whom.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">Learn them as three against three, with the ground attached to each name.</p></div><div class="verdict"></div></li><li class="q" id="q20" data-k="7f320a00" data-part="b" data-a="2"><p class="topic">Hume &middot; his position on animal reason <span class="src-tag r">from the reading</span></p><p class="stem"><span class="n">20</span> Where does Hume stand?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>He suspends judgment, since the evidence is inconclusive.</span></button><p class="why">Suspension is the opposite of what he writes.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>He refuses to argue, writing that no truth appears more evident than that beasts are endowed with thought and reason as well as man, and that the arguments are so obvious they never escape the most stupid and ignorant.</span></button><p class="why">His line, which is why Andrews groups him with Aristotle and Voltaire.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>He holds that animals have sensation but no reason.</span></button><p class="why">That is closer to Aquinas.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>He holds that the question is meaningless.</span></button><p class="why">Not his view, and the quotation settles it.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">He treats the question as already settled, and says so with some force.</p></div><div class="verdict"></div></li><li class="q" id="q21" data-k="fbf840b1" data-part="b" data-a="4"><p class="topic">Aristotle &middot; the five rungs <span class="src-tag r">from the reading</span></p><p class="stem"><span class="n">21</span> Metaphysics A1 sets out a ladder. In order, it is:</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>Sensation, reason, language, art, wisdom.</span></button><p class="why">Language is not one of Aristotle&#8217;s rungs, and it is Descartes&#8217;s criterion.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>Memory, sensation, experience, art, science.</span></button><p class="why">The first two are the wrong way round. Sensation comes by birth and memory is built on it.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>Sensation, memory, experience, language, wisdom.</span></button><p class="why">Learning by hearing is the rung that belongs between memory and experience.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>Sensation, memory, learning by hearing, experience, art and science.</span></button><p class="why">Every animal has sensation from birth, some have memory, being taught needs memory and hearing, experience is many memories fusing, and art is the universal judgement.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">The order runs from what every animal has to what lets you teach.</p></div><div class="verdict"></div></li><li class="q" id="q22" data-k="bb837780" data-part="b" data-a="1"><p class="topic">Aristotle &middot; the bee, which is his awkward case <span class="src-tag r">from the reading</span></p><p class="stem"><span class="n">22</span> Why is the bee Aristotle&#8217;s awkward case?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>It has memory, which makes it intelligent, and no hearing, which makes it unteachable, so two of his rungs come apart.</span></button><p class="why">His own example, and it shows the ladder is not a single clean sequence.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>It has hearing and no memory, so it can be taught and remembers nothing.</span></button><p class="why">The two are the other way round.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>It has experience but no sensation.</span></button><p class="why">Impossible on his scheme, since experience is built out of memories of what was sensed.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>It reaches the top rung, which contradicts his ranking of humans.</span></button><p class="why">He never places the bee near art or science.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">The bee has one of the two things a teachable animal needs.</p></div><div class="verdict"></div></li><li class="q" id="q23" data-k="f270e556" data-part="b" data-a="3"><p class="topic">Aristotle &middot; his test for the top rung <span class="src-tag r">from the reading</span></p><p class="stem"><span class="n">23</span> How does Aristotle tell the man of experience from the man of art?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>The man of art works faster.</span></button><p class="why">Speed is never the criterion.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>The man of experience has seen more cases.</span></button><p class="why">That is what makes him a man of experience, and it is not the distinction being drawn.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>The man of experience knows that the thing is so and the man of art knows why, and the sign of real knowledge is being able to teach it.</span></button><p class="why">Which is why he ranks the master builder above the labourer, who acts by habit, like fire burning.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>The man of art relies on sensation and the man of experience on memory.</span></button><p class="why">Both are above those rungs by this stage.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">The master builder is ranked above the labourer for a stated reason.</p></div><div class="verdict"></div></li><li class="q" id="q24" data-k="1d286a4b" data-part="b" data-a="2"><p class="topic">Ladder against wall &middot; why the difference matters <span class="src-tag r">from the reading</span></p><p class="stem"><span class="n">24</span> What does Aristotle&#8217;s picture settle that Descartes&#8217;s does not?</p><ol class="opts"><li><button type="button" class="opt"><span class="lt">A</span><span>It settles that animals are conscious.</span></button><p class="why">Consciousness in the modern sense is not what either text argues about.</p></li><li><button type="button" class="opt"><span class="lt">B</span><span>It makes every difference a difference of degree, so asking how much experience a species has is a question evidence can answer, where a difference in kind cannot be crossed by any amount of clever behaviour.</span></button><p class="why">The reason Andrews groups Aristotle with Hume and Voltaire. His ranking is unflattering and it keeps animals on the same scale.</p></li><li><button type="button" class="opt"><span class="lt">C</span><span>It settles that animals should be treated well.</span></button><p class="why">Neither text draws an ethical conclusion here, and that is chapter 9.</p></li><li><button type="button" class="opt"><span class="lt">D</span><span>It settles that animals have language.</span></button><p class="why">Aristotle does not claim this.</p></li></ol><div class="tools"><button type="button" class="tool t-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button><button type="button" class="tool t-clear">Clear</button></div><div class="panel hint"><p class="nudge">Think about what evidence could do under each picture.</p></div><div class="verdict"></div></li></ol>
+    <div class="finish">
+      <button type="button" class="big" id="check">Show my score</button>
+      <div class="result" id="result">
+        <div class="big-score" id="bigscore"></div>
+        <p class="note" id="resnote"></p>
+        <div class="jump" id="jump"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="bar"><div class="in">
+  <span class="tick" id="tick"></span>
+  <button type="button" id="reset">Start over</button>
+</div></div>
+<script>
+(function(){
+  var KEY='phi2394-fin-w11-v1', L='ABCD', OLD=["a5d3d21c", "9a2cb610", "ad479b8f", "f43805e0", "64045429", "282b3fbd", "dce90743", "30a9df37", "9ce42189", "cf55502a", "cdb507fc", "31cdf126", "0aed74d7", "f69f27b3", "e724be67", "93a59f9b", "557c43a5", "25500eb5", "cb0b837e", "7f320a00", "fbf840b1", "bb837780", "f270e556", "1d286a4b"], CLEAR=[];
+  var qs=[].slice.call(document.querySelectorAll('li.q'));
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+  // Answers used to be stored against a question's position in the list, so inserting
+  // one anywhere moved every answer after it onto the wrong question. They are stored
+  // against the question itself now. OLD is the previous order, so an existing store
+  // gets carried across once; an answer whose question is gone is dropped.
+  (function migrate(){
+    var num=false, k;
+    for(k in state){ if(/^\d+$/.test(k)) num=true; }
+    if(!num) return;
+    var out={};
+    for(k in state){
+      if(!/^\d+$/.test(k)) { out[k]=state[k]; continue; }
+      var id=OLD[+k];
+      if(id!=null && state[k]!=null) out[id]=state[k];
+    }
+    state=out;
+    try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+  })();
+  // questions named for a one-time clear, where an edit left an answer that cannot be trusted
+  (function clearOnce(){
+    if(!CLEAR.length) return;
+    var tag='_c:'+CLEAR.join(',');
+    if(state[tag]) return;
+    CLEAR.forEach(function(k){ delete state[k]; });
+    state[tag]=1;
+    try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+  })();
+  function kof(q){return q.dataset.k;}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function answered(){var n=0;qs.forEach(function(q){if(state[kof(q)]!=null)n++;});return n;}
+  function clearOne(q,i){
+    delete state[kof(q)]; save();
+    q.classList.remove('shown','ok','no','done');
+    q.querySelectorAll('.panel').forEach(function(p){p.classList.remove('open');});
+    q.querySelectorAll('.tool').forEach(function(t){t.classList.remove('on');});
+    paint(q,i); tick();
+  }
+  function correct(){var n=0;qs.forEach(function(q){var v=state[kof(q)];
+    if(v==null)return;
+    if(q.classList.contains('sa')){ if(v===1)n++; }
+    else if(v===+q.dataset.a)n++; });return n;}
+
+  var cells=[];
+  (function rail(){
+    var host=document.getElementById('qrail'); if(!host)return;
+    var part=null, grid=null;
+    qs.forEach(function(q,i){
+      if(q.dataset.part!==part){
+        part=q.dataset.part;
+        var lab=document.createElement('div'); lab.className='k pt';
+        lab.textContent=document.querySelector('#part-'+part+' .k').textContent;
+        host.appendChild(lab);
+        grid=document.createElement('div'); grid.className='grid'; host.appendChild(grid);
+      }
+      var a=document.createElement('a'); a.href='#'+q.id; a.textContent=String(i+1);
+      if(q.classList.contains('sa')) a.classList.add('sa');
+      grid.appendChild(a); cells.push(a);
+    });
+  })();
+  function paintRail(){
+    cells.forEach(function(a,i){
+      var q=qs[i], v=state[kof(q)], right;
+      if(v==null){a.classList.remove('ok','no');return;}
+      right = q.classList.contains('sa') ? v===1 : v===+q.dataset.a;
+      a.classList.toggle('ok',right); a.classList.toggle('no',!right);
+    });
+  }
+  function tick(){
+    var n=answered();
+    document.getElementById('tick').innerHTML = n
+      ? n+' of '+qs.length+' done <i>&middot; '+correct()+' right</i>'
+      : 'Pick an option to begin';
+    paintRail();
+  }
+  function verdict(q,i){
+    var p=state[kof(q)], a=+q.dataset.a, v=q.querySelector('.verdict');
+    var whys=[].slice.call(q.querySelectorAll('p.why')).map(function(w){return w.innerHTML;});
+    if(p==null){v.innerHTML='';return;}
+    var h='';
+    if(p===a){ h+='<p class="head">Correct &middot; '+L[a-1]+'</p><p>'+whys[a-1]+'</p>'; }
+    else{ h+='<p class="head">Not quite &middot; the answer is '+L[a-1]+'</p>';
+          h+='<p><b>'+L[a-1]+'.</b> '+whys[a-1]+'</p>';
+          h+='<p class="yours"><b>Why '+L[p-1]+' fails.</b> '+whys[p-1]+'</p>'; }
+    v.innerHTML=h;
+  }
+  function paint(q,i){
+    var v=state[kof(q)];
+    if(q.classList.contains('sa')){
+      q.classList.toggle('ok',v===1); q.classList.toggle('no',v===0);
+      return;
+    }
+    var a=+q.dataset.a, done=v!=null;
+    q.querySelectorAll('button.opt').forEach(function(b,k){
+      b.classList.remove('pick-right','pick-wrong'); b.disabled=done;
+      if(!done)return;
+      if(k+1===a)b.classList.add('pick-right'); else if(k+1===v)b.classList.add('pick-wrong');
+    });
+    q.classList.toggle('done',done);
+    q.classList.toggle('ok',done&&v===a); q.classList.toggle('no',done&&v!==a);
+    verdict(q,i);
+  }
+  qs.forEach(function(q,i){
+    q.querySelectorAll('button.opt').forEach(function(b,k){
+      b.addEventListener('click',function(){
+        if(state[kof(q)]!=null)return; state[kof(q)]=k+1; save(); paint(q,i); tick();
+      });
+    });
+    q.querySelectorAll('button.mk').forEach(function(b){
+      b.addEventListener('click',function(){ state[kof(q)]=+b.dataset.v; save(); paint(q,i); tick(); });
+    });
+    var h=q.querySelector('.hint'), m=q.querySelector('.model');
+    var hb=q.querySelector('.t-hint');
+    if(hb) hb.addEventListener('click',function(){
+      h.classList.toggle('open'); this.classList.toggle('on',h.classList.contains('open'));
+    });
+    var cb=q.querySelector('.t-clear');
+    if(cb) cb.addEventListener('click',function(){ clearOne(q,i); });
+    var mb=q.querySelector('.t-model');
+    if(mb) mb.addEventListener('click',function(){
+      m.classList.toggle('open'); this.classList.toggle('on',m.classList.contains('open'));
+      q.classList.toggle('shown',m.classList.contains('open'));
+    });
+    paint(q,i);
+  });
+  tick();
+  document.getElementById('check').addEventListener('click',function(){
+    var n=correct(), un=qs.length-answered();
+    document.getElementById('bigscore').textContent=n+' out of '+qs.length;
+    var msg='That is '+Math.round(n/qs.length*100)+' per cent. ';
+    if(un>0) msg+=un+' question'+(un===1?' is':'s are')+' still open. ';
+    msg+= n===qs.length?'Nothing left here.':'The jumps below go to the ones you missed.';
+    document.getElementById('resnote').textContent=msg;
+    var j=document.getElementById('jump'); j.innerHTML='';
+    qs.forEach(function(q,i){
+      var v=state[kof(q)], right = q.classList.contains('sa') ? v===1 : v===+q.dataset.a;
+      if(right)return;
+      var a=document.createElement('a'); a.href='#'+q.id; a.textContent='Q'+(i+1); j.appendChild(a);
+    });
+    document.getElementById('result').classList.add('open');
+    document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    state={}; save();
+    qs.forEach(function(q,i){
+      paint(q,i); q.classList.remove('shown','ok','no','done');
+      q.querySelectorAll('.panel').forEach(function(p){p.classList.remove('open');});
+      q.querySelectorAll('.tool').forEach(function(t){t.classList.remove('on');});
+    });
+    document.getElementById('result').classList.remove('open');
+    tick(); window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</html>
