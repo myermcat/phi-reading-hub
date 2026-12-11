@@ -62,18 +62,12 @@ if __name__=="__main__":
     mid=read('_cheat_mid.html').replace('  </nav>','',1)
     mid=re.sub(r'<div class="eyebrow">.*?</div>',
        '<div class="eyebrow">PHI 2394 B00 &middot; final &middot; 12 December</div>',mid,flags=re.S)
-    mid=re.sub(r'<h1>.*?</h1>','<h1>What to carry into the final</h1>',mid,flags=re.S)
+    mid=re.sub(r'<h1>.*?</h1>','<h1>Cheat sheet</h1>',mid,flags=re.S)
     mid=re.sub(r'<p class="standfirst">.*?</p>',
-       '<p class="standfirst">The names, the years, who said what, and the chains, which are the '
-       'things that cannot be worked out in the room. Reasoning that can be done on the spot is left off, '
-       'because the sheet is one side.</p>',mid,flags=re.S,count=1)
-    mid=re.sub(r'<p class="standfirst" style="margin-top:9px.*?</p>',
-       '<p class="standfirst" style="margin-top:9px;font-size:16px">Weeks 8, 10, 11 and 12 carry most '
-       'of it, since the forty-five questions are mostly on those, and the exam 1 and exam 2 sheets go '
-       'in alongside this one with the older terms on them. The last block is the critical response '
-       'written out at 600 words. <a href="PHI2394%20final%20cheat%20sheet.pdf">The one-page PDF</a> is the thing to '
-       'print, and <a href="PHI2394%20final%20cheat%20sheet.docx">the Word version</a> is beside it '
-       'for editing.</p>',mid,flags=re.S)
+       '<p class="standfirst"><a href="PHI2394%20final%20cheat%20sheet.pdf">Open the PDF</a>, '
+       'which is the one to print, or <a href="PHI2394%20final%20cheat%20sheet.docx">the Word '
+       'version</a> to edit.</p>',mid,flags=re.S,count=1)
+    mid=re.sub(r'<p class="standfirst" style="margin-top:9px.*?</p>','',mid,flags=re.S)
     mid=re.sub(r'<section>\s*<h2 id="map">.*?</section>','',mid,flags=re.S)
     page=head+nav()+mid+body()+read('_cheat_tail.html')
     p=os.path.join(REPO,'final','cheat-sheet.html')
