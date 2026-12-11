@@ -56,6 +56,9 @@
     a.set{flex-direction:column;align-items:flex-start;gap:14px}
     .prog{justify-items:start}.prog .num{font-size:40px}}
   .aside{font-size:14.5px;color:var(--muted)}
+  a.set.full{border-left-color:var(--accent);background:var(--sunk)}
+  a.set.full .prog{color:var(--accent)}
+  a.set.full .prog .lab{color:var(--accent)}
 </style>
 
 <header class="site"><div class="in">
@@ -81,7 +84,6 @@
         <div class="txt">
           <div class="n">One A4 side &middot; PDF</div>
           <h3>Cheat sheet</h3>
-          <p>Weeks 8 to 13 and the critical response, on one A4 side.</p>
         </div>
       </a>
       <a class="set" href="part-3.html">
@@ -137,13 +139,15 @@
   document.querySelectorAll('a.set[data-key]').forEach(function(card){
     var n = +card.dataset.n, done = 0, state = {};
     try{ state = JSON.parse(localStorage.getItem(card.dataset.key)||'{}')||{}; }catch(e){ state = {}; }
-    for (var k in state) if (state[k] != null) done++;
+    for (var k in state) if (k.charAt(0) !== '_' && state[k] != null) done++;
     if (done > n) done = n;
     var box = card.querySelector('.prog');
     box.classList.toggle('none', done === 0);
+    card.classList.toggle('full', done === n);
     box.querySelector('.num').innerHTML = done === 0
       ? '<span class="of">0/' + n + '</span>'
       : done + '<span class="of">/' + n + '</span>';
+    box.querySelector('.lab').textContent = done === n ? 'done' : 'answered';
   });
 })();
 </script>
