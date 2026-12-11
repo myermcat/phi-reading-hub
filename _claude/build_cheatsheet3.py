@@ -1,0 +1,58 @@
+# -*- coding: utf-8 -*-
+"""The final cheat sheet web page, from the same glossary3.py the printed one reads."""
+import os, re, sys
+HERE=os.path.dirname(os.path.abspath(__file__)); REPO=os.path.dirname(HERE)
+sys.path.insert(0,HERE)
+from glossary3 import GROUPS
+
+def read(n): return open(os.path.join(HERE,n),encoding='utf-8').read()
+
+def slug(t):
+    s=re.sub(r"<[^>]+>","",t).lower(); s=re.sub(r"&[a-z]+;","",s)
+    return "t-"+re.sub(r"[^a-z0-9]+","-",s).strip("-")
+
+def nav():
+    out=['  <nav class="rail" aria-label="On this page">','    <div class="k">On this page</div>']
+    for gid,title,_ in GROUPS:
+        out.append('    <a href="#%s">%s</a>'%(gid,title))
+    out.append('  </nav>')
+    return "\n".join(out)+"\n"
+
+def body():
+    out=[]
+    for gid,title,rows in GROUPS:
+        out.append('    <section class="gl">')
+        out.append('      <h3 id="%s">%s</h3>'%(gid,title))
+        out.append('      <dl>')
+        for term,who,txt in rows:
+            w='<span class="who">%s</span>'%who if who else ''
+            t=txt[0].upper()+txt[1:] if txt[0].isalpha() else txt
+            out.append('        <div><dt id="%s">%s%s</dt><dd>%s</dd></div>'%(slug(term),term,w,t))
+        out.append('      </dl>'); out.append('    </section>'); out.append('')
+    return "\n".join(out)
+
+if __name__=="__main__":
+    head=read('_cheat_head.html')
+    head=head.replace('PHI2394 Exam 1 Cheat Sheet','PHI2394 Final Cheat Sheet')
+    head=head.replace('<a href="./">Exam 1 practice</a>','<a href="./">Final practice</a>')
+    head=head.replace('</style>','  dl dt[id]{scroll-margin-top:96px}\n</style>',1)
+    mid=read('_cheat_mid.html').replace('  </nav>','',1)
+    mid=re.sub(r'<div class="eyebrow">.*?</div>',
+       '<div class="eyebrow">PHI 2394 B00 &middot; final &middot; 12 December</div>',mid,flags=re.S)
+    mid=re.sub(r'<h1>.*?</h1>','<h1>What to carry into the final</h1>',mid,flags=re.S)
+    mid=re.sub(r'<p class="standfirst">.*?</p>',
+       '<p class="standfirst">The names, the years, who said what, and the chains, which are the '
+       'things that cannot be worked out in the room. Reasoning that can be done on the spot is left off, '
+       'because the sheet is one side.</p>',mid,flags=re.S,count=1)
+    mid=re.sub(r'<p class="standfirst" style="margin-top:9px.*?</p>',
+       '<p class="standfirst" style="margin-top:9px;font-size:16px">Weeks 8, 10, 11 and 12 carry most '
+       'of it, since the forty-five questions are mostly on those. Weeks 1 to 7 get one block of the '
+       'terms the older questions keep returning to, and the last block is the spine of the critical '
+       'response. <a href="PHI2394%20final%20cheat%20sheet.pdf">The one-page PDF</a> is the thing to '
+       'print, and <a href="PHI2394%20final%20cheat%20sheet.docx">the Word version</a> is beside it '
+       'for editing.</p>',mid,flags=re.S)
+    mid=re.sub(r'<section>\s*<h2 id="map">.*?</section>','',mid,flags=re.S)
+    page=head+nav()+mid+body()+read('_cheat_tail.html')
+    p=os.path.join(REPO,'final','cheat-sheet.html')
+    open(p,'w',encoding='utf-8').write(page)
+    print('built final/cheat-sheet.html,',sum(len(g[2]) for g in GROUPS),'terms,',len(page),'bytes')

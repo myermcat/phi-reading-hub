@@ -1,0 +1,99 @@
+# -*- coding: utf-8 -*-
+"""The final cheat sheet as a Word document: A4, ONE side, three columns, in colour.
+
+One page is the whole specification, so to_pdf asserts it.
+"""
+import os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from glossary3 import GROUPS
+
+from docx import Document
+from docx.shared import Pt, Mm, RGBColor
+from docx.oxml.ns import qn
+from docx.oxml import OxmlElement
+
+GREEN = RGBColor(0x1A, 0x64, 0x50); DEEP = RGBColor(0x0C, 0x3F, 0x31)
+INK   = RGBColor(0x17, 0x20, 0x1B); SOFT = RGBColor(0x30, 0x3C, 0x35)
+MUTE  = RGBColor(0x6D, 0x7A, 0x72); WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+
+BAND = {"w8a":"1A6450","w8b":"1A6450","w10":"8A5D12","w11":"5B3F86","w12":"5B3F86",
+        "old":"2D5C7A","q3":"8A2F3F"}
+CHIP = {"w8a":"C4E3D4","w8b":"C4E3D4","w10":"F0E2C6","w11":"E2D8F2","w12":"E2D8F2",
+        "old":"D4E4F0","q3":"F3D7DC"}
+P = float(os.environ.get("PT", "6.6"))
+
+def shade(p, fill):
+    el = OxmlElement("w:shd"); el.set(qn("w:val"),"clear")
+    el.set(qn("w:color"),"auto"); el.set(qn("w:fill"),fill)
+    p._p.get_or_add_pPr().append(el)
+
+def chip(run, fill):
+    el = OxmlElement("w:shd"); el.set(qn("w:val"),"clear")
+    el.set(qn("w:color"),"auto"); el.set(qn("w:fill"),fill)
+    run._r.get_or_add_rPr().append(el)
+
+def columns(section, n, space=170):
+    c = section._sectPr.xpath("./w:cols")[0]
+    c.set(qn("w:num"), str(n)); c.set(qn("w:space"), str(space)); c.set(qn("w:equalWidth"),"1")
+
+TOKEN = re.compile(r"(<b>|</b>|<i>|</i>)")
+def runs(p, html, size, colour=SOFT, bold=False, ital=False, fill=None):
+    import html as _h
+    html = _h.unescape(html); b0, i0 = bold, ital
+    for part in TOKEN.split(html):
+        if part == "<b>":  bold = True;  continue
+        if part == "</b>": bold = b0;    continue
+        if part == "<i>":  ital = True;  continue
+        if part == "</i>": ital = i0;    continue
+        part = re.sub(r"<[^>]+>", "", part)
+        if not part: continue
+        r = p.add_run(part)
+        r.font.size = Pt(size); r.font.bold = bold; r.font.italic = ital
+        r.font.color.rgb = colour; r.font.name = "Calibri"
+        if fill: chip(r, fill)
+
+def para(doc, after=0, before=0, keep=True, with_next=False):
+    p = doc.add_paragraph(); f = p.paragraph_format
+    f.space_after = Pt(after); f.space_before = Pt(before)
+    f.line_spacing = 0.96; f.keep_together = keep; f.keep_with_next = with_next
+    return p
+
+def build():
+    doc = Document()
+    st = doc.styles["Normal"]; st.font.name = "Calibri"; st.font.size = Pt(P)
+    s = doc.sections[0]
+    s.page_width, s.page_height = Mm(210), Mm(297)
+    for m in ("top_margin","bottom_margin","left_margin","right_margin"):
+        setattr(s, m, Mm(6))
+    columns(s, 3)
+
+    h = para(doc, after=2.5)
+    runs(h, "PHI2394 · final · 12 December", P + 2.0, GREEN, bold=True)
+
+    for gid, title, rows in GROUPS:
+        hp = para(doc, before=2.6, after=1.6, with_next=True); shade(hp, BAND[gid])
+        runs(hp, " " + re.sub(r"&middot;", "·", re.sub(r"<[^>]+>","",title)),
+             P + 1.0, WHITE, bold=True)
+        for term, who, body in rows:
+            tp = para(doc, after=1.6)
+            runs(tp, " " + term + " ", P + 0.7, DEEP, bold=True, fill=CHIP[gid])
+            runs(tp, " ", P)
+            if who: runs(tp, who + "  ", P - 0.7, MUTE, ital=True)
+            runs(tp, body[0].upper() + body[1:] if body[0].isalpha() else body, P, SOFT)
+
+    out = os.path.join(REPO, "final", "PHI2394 final cheat sheet.docx")
+    doc.save(out); return out
+
+def to_pdf(path, want=1):
+    import subprocess
+    subprocess.run(["soffice","--headless","--convert-to","pdf","--outdir",
+                    os.path.dirname(path), path], check=True, capture_output=True)
+    pdf = path[:-5] + ".pdf"
+    n = len(re.findall(rb"/Type\s*/Page[^s]", open(pdf,"rb").read()))
+    assert n == want, "the sheet came out as %d pages at %.2fpt" % (n, P)
+    return pdf, n
+
+if __name__ == "__main__":
+    p = build(); print("docx", os.path.getsize(p), "bytes, %.2fpt" % P)
+    pdf, n = to_pdf(p); print("pdf", os.path.getsize(pdf), "bytes,", n, "page")
