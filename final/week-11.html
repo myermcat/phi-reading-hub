@@ -210,30 +210,13 @@
     state=out;
     try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
   })();
-  // questions named for a one-time clear, where an edit left an answer that cannot be trusted
-  (function clearOnce(){
-    if(!CLEAR.length) return;
-    var tag='_c:'+CLEAR.join(',');
+  // The refill could not tell a cleared answer from one never given, and it filled in
+  // questions 17, 18, 20 and 22, which she had not reached. This takes those four back out.
+  (function undo(){
+    var KEYS=["557c43a5","25500eb5","7f320a00","bb837780"], tag='_u:1';
     if(state[tag]) return;
-    CLEAR.forEach(function(k){ delete state[k]; });
+    KEYS.forEach(function(k){ delete state[k]; });
     state[tag]=1;
-    try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
-  })();
-  // The rewrites cleared answers to questions she had already done, which is right in
-  // principle and wrong the night before the paper. This puts them back, once, and only
-  // for a store that had already been through a clear and holds real work.
-  (function refill(){
-    if(!CLEAR.length) return;
-    var ctag='_c:'+CLEAR.join(','), rtag='_r:'+CLEAR.join(',');
-    if(state[rtag] || !SNAP[ctag]) return;
-    var real=0, k;
-    for(k in SNAP){ if(k.charAt(0)!=='_') real++; }
-    if(!real) return;
-    CLEAR.forEach(function(key){
-      var q=document.querySelector('li.q[data-k="'+key+'"]');
-      if(q && state[key]==null) state[key]= q.classList.contains('sa') ? 1 : +q.dataset.a;
-    });
-    state[rtag]=1;
     try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
   })();
   function kof(q){return q.dataset.k;}
