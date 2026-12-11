@@ -153,7 +153,7 @@ GROUPS = [
  ("animism", "Heider and Simmel, 1944",
   "attributing mind to things that have none. Two triangles and a circle on film, and everybody sees a bully and a rescue. The human default is <b>over</b>-attribution, so the work is subtraction."),
  ("anthropomorphism", "",
-  "reading a human mental state into an animal. <b>Anthropofabulation</b>: comparing an animal against an inflated picture of what humans do. <b>Anecdotal anthropomorphism</b> is Romanes's method: accept a story, then read the state off it by analogy with your own."),
+  "reading a human mental state into an animal. <b>Anthropofabulation</b>: comparing an animal against an inflated picture of what humans do. <b>Anecdotal anthropomorphism</b> is Romanes's two-step method: accept a story, then read the state off it by analogy with your own."),
  ("calibration", "",
   "checking a reading against a case where the answer is already known, then carrying it across to the case you cannot check."),
  ("confabulation", "Nisbett and Wilson",
@@ -174,10 +174,12 @@ GROUPS = [
   ("moral agent", "can act rightly or wrongly and be <b>held responsible</b>. <b>Korsgaard's</b> bar: acting <b>from</b> a reason, where merely acting <b>according to</b> one falls short"),
   ("moral subject", "<b>Rowlands</b>: acts <b>from</b> a moral emotion without being responsible for it. The middle term"),
  ]),
- ("behaviourism", "",
-  "keep only what two observers can both see: stimulus and response, no mental states. It threw out the mind with the bad evidence for it."),
- ("law of effect", "Thorndike, 1890s",
-  "behaviour followed by a satisfying result is repeated. From the <b>puzzle box</b>: time to escape falls <b>gradually</b>, which is trial and error, where insight would show as a drop to near zero. <b>Skinner</b> restates it as <b>operant conditioning</b> to cover behaviour the animal emits on its own."),
+ ("the laboratory turn, in order", "each one a cure for the last", [
+  ("Romanes, 1880s", "stories, with the state read off by analogy with his own, and no count of the times nothing happened"),
+  ("law of effect", "<b>Thorndike, 1890s</b>. Many cats, many trials, all recorded. Escape time falls <b>gradually</b>, which is trial and error; insight would be a drop to near zero. Response binds when it brought <b>satisfaction</b>"),
+  ("operant conditioning", "<b>Skinner</b>. Nobody sees satisfaction, so out it goes: a <b>reinforcer</b> is whatever makes a behaviour more frequent, a <b>punishment</b> whatever makes it less. Same finding, measurable words"),
+  ("behaviourism", "the position those two built: keep only what two observers can both see. It threw out the mind with the bad evidence for it, and the cognitive turn had to put it back"),
+ ]),
  ("Morgan's Canon, and what replaced it", "1890s onward", [
   ("the Canon", "do not read an animal as using complex human-like reasoning if a simpler mental process explains the behaviour. His words: no activity read as a <b>higher</b> psychological process if it can fairly be read as one <b>lower in the scale</b>, and the objection is about that word. <b>Tony the fox terrier</b> lifting the latch: perception of a liftable thing, or reasoning about latches"),
   ("Morgan's Challenge", "he meant the Canon to apply to <b>humans too</b>, which means watching your own mind work below self-aware reflection"),
@@ -187,7 +189,7 @@ GROUPS = [
  ("naive normativity", "Andrews's move",
   "dropping the yes-or-no agency question for the question which capacities an animal has for recognising and enforcing a norm."),
  ("the restrainer experiment", "rats",
-  "a free rat opens a tube holding a trapped one. Given chocolate chips too, it still opens and <b>shares</b>, ruling out the chocolate explanation. <b>Desert ants</b> rescue too, on a few hundred thousand neurons, so behaviour alone does not settle whether anything is felt. <b>de Waal</b>: the moral emotions are evolutionarily ancient."),
+  "a free rat opens a tube holding a trapped one. Given chocolate chips too, it still opens and <b>shares</b>, ruling out the chocolate explanation. <b>Desert ants</b> rescue too, on a few hundred thousand neurons, so behaviour alone does not settle whether anything is felt. <b>de Waal</b>: the moral emotions are ancient."),
 ]),
 
 ("old", "Weeks 1 to 7 · the terms the old questions use", [
