@@ -142,8 +142,8 @@ GROUPS = [
 ("w12a", "Weeks 12 and 13 · reading an animal", [
  ("Dennett's three stances", "ways of predicting what a thing will do", [
   ("physical", "predict from <b>physics and chemistry</b>, what it is made of. Exact, slow, useless for a chess program"),
-  ("design", "predict from <b>what it was built or evolved to do</b>, without opening it up. The alarm clock will ring at seven"),
-  ("intentional", "predict by treating it as a <b>rational agent with beliefs and desires</b>. The chess program takes your queen because that is the best move. <b>Vervet monkeys</b> run for cover at a recorded alarm call with no predator in sight"),
+  ("design", "predict from <b>what it was built or evolved to do</b>, without opening it up. The chess program will make legal moves and try to win. It does not tell you <b>which</b> move"),
+  ("intentional", "predict by treating it as a <b>rational agent</b> and working out what it ought to believe and want <b>in this position</b>. It takes your queen because that is the best move available. <b>Vervet monkeys</b>: three calls, three different escapes, each fitting its predator"),
  ]),
  ("the three terms, widest to narrowest", "2 December notes", [
   ("folk psychology", "reading others as <b>agents with goals</b>: identify the goal, predict the behaviour. Need <b>not</b> know what causes it. Four routes: theorising, direct perception, behaviour reading, situation reading"),
@@ -176,12 +176,14 @@ GROUPS = [
  ]),
  ("behaviourism", "",
   "keep only what two observers can both see: stimulus and response, no mental states. It threw out the mind with the bad evidence for it."),
- ("evidentialism", "Fitzpatrick",
-  "endorse neither explanation when the evidence gives no reason to prefer it, <b>whichever is supposed to be the higher</b>. Offered in place of the Canon."),
  ("law of effect", "Thorndike, 1890s",
   "behaviour followed by a satisfying result is repeated. From the <b>puzzle box</b>: time to escape falls <b>gradually</b>, which is trial and error, where insight would show as a drop to near zero. <b>Skinner</b> restates it as <b>operant conditioning</b> to cover behaviour the animal emits on its own."),
- ("Morgan's Canon", "page 58",
-  "no animal activity read as a <b>higher</b> psychological process if it can fairly be read as one <b>lower in the scale</b>. <b>Tony the fox terrier</b> lifting the latch: perception of a liftable thing, or reasoning about latches. <b>The objection</b> (Sober, de Waal, Fitzpatrick, Allen-Hermanson): nobody can say which process is lower without the word primitive. <b>Morgan's Challenge</b>: he meant it to apply to humans too."),
+ ("Morgan's Canon, and what replaced it", "1890s onward", [
+  ("the Canon", "no animal activity read as a <b>higher</b> psychological process if it can fairly be read as one <b>lower in the scale</b>. <b>Tony the fox terrier</b> lifting the latch: perception of a liftable thing, or reasoning about latches"),
+  ("Morgan's Challenge", "he meant the Canon to apply to <b>humans too</b>, which means watching your own mind work below self-aware reflection"),
+  ("the objection", "nobody can say which of two processes is <b>lower</b> without using the word primitive, so the Canon licenses whichever answer you already wanted"),
+  ("evidentialism", "<b>Fitzpatrick's</b> replacement: endorse neither explanation when the evidence gives no reason to prefer it, whichever is supposed to be the higher"),
+ ]),
  ("naive normativity", "Andrews's move",
   "dropping the yes-or-no agency question for the question which capacities an animal has for recognising and enforcing a norm."),
  ("the restrainer experiment", "rats",
