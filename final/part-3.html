@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHI2394 Part 3</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231F6B57'/%3E%3Cpath%20d='M22%2024a10%2010%200%200%201%2020%200c0%206-7%207-9%2012'%20fill='none'%20stroke='%23fff'%20stroke-width='6'%20stroke-linecap='round'/%3E%3Ccircle%20cx='32'%20cy='48'%20r='4'%20fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{--paper:#EDEFEC;--surface:#F6F7F4;--sunk:#E3E6E1;--ink:#191D1A;--ink-soft:#414944;
+    --muted:#6E766F;--rule:#D2D8D1;--accent:#1F6B57;--hot:#8E6318;--hot-wash:#F0E4CB;
+    --display:"Newsreader",Georgia,serif;--body:"Source Sans 3",-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono","SF Mono",Menlo,monospace;color-scheme:light}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --paper:#191E1B;--surface:#232924;--sunk:#141916;--ink:#D3DAD4;--ink-soft:#A9B2AB;--muted:#848D86;
+    --rule:#333A35;--accent:#64BFA1;--hot:#D9A957;--hot-wash:#352C1C;color-scheme:dark}}
+  :root[data-theme="dark"]{--paper:#191E1B;--surface:#232924;--sunk:#141916;--ink:#D3DAD4;
+    --ink-soft:#A9B2AB;--muted:#848D86;--rule:#333A35;--accent:#64BFA1;--hot:#D9A957;
+    --hot-wash:#352C1C;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;
+       line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:830px;margin:0 auto;padding:34px 24px 90px;display:flex;flex-direction:column;gap:30px}
+  a{color:var(--accent)}
+  .site{position:sticky;top:0;z-index:70;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .site .in{max-width:830px;margin:0 auto;padding:0 24px;height:50px;display:flex;align-items:center;
+            justify-content:space-between;gap:14px}
+  .site a,.site .cur{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .site a{text-decoration:none;color:var(--accent)} .site .cur{color:var(--muted)}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(32px,5.4vw,46px);line-height:1.06;
+     letter-spacing:-.015em;margin:10px 0 0;text-wrap:balance}
+  .standfirst{font-family:var(--display);font-size:clamp(17px,2.3vw,20px);line-height:1.5;
+              color:var(--ink-soft);max-width:60ch;margin:13px 0 0}
+  p{margin:0;max-width:74ch}
+  h2{font-family:var(--display);font-weight:600;font-size:25px;margin:0;letter-spacing:-.01em}
+  section{display:flex;flex-direction:column;gap:15px}
+  .sets{display:flex;flex-direction:column;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  a.set{background:var(--surface);padding:22px 24px;display:flex;align-items:center;gap:26px;text-decoration:none;color:inherit;
+        border-left:3px solid transparent;transition:border-color .15s,background .15s}
+  a.set .txt{display:grid;gap:7px;flex:1 1 auto;min-width:0}
+  a.set:hover{border-left-color:var(--accent);background:var(--sunk)}
+  a.set .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+  a.set h3{margin:0;font-family:var(--display);font-size:23px;font-weight:600;line-height:1.18}
+  a.set p{font-size:15.5px;color:var(--ink-soft);max-width:62ch}
+  .prog{flex:0 0 auto;display:grid;justify-items:center;gap:2px;font-family:var(--display);
+        font-variant-numeric:tabular-nums;line-height:1;color:var(--accent)}
+  .prog .num{font-size:clamp(34px,6.4vw,52px);font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+  .prog .num .of{color:var(--muted);font-weight:500}
+  .prog .lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .prog.none{color:var(--muted)}
+  .soon{background:var(--surface);padding:22px 24px;display:grid;gap:7px;border-left:3px solid transparent;opacity:.62}
+  .soon .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+  .soon h3{margin:0;font-family:var(--display);font-size:23px;font-weight:600;line-height:1.18}
+  .soon p{font-size:15.5px;color:var(--ink-soft)}
+  @media (max-width:560px){.wrap{padding:26px 15px 70px}
+    a.set{flex-direction:column;align-items:flex-start;gap:14px}
+    .prog{justify-items:start}.prog .num{font-size:40px}}
+</style>
+
+<style>
+  .lede{background:var(--surface);border-left:3px solid var(--accent);padding:18px 22px;display:grid;gap:9px}
+  .lede .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+  .lede p{font-size:17px}
+  .essay{background:var(--surface);border:1px solid var(--rule);padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+  .essay p{font-family:var(--display);font-size:17.5px;line-height:1.62;max-width:68ch}
+  .count{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  table{border-collapse:collapse;width:100%;font-size:15.5px}
+  th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--rule)}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
+  td:first-child{white-space:nowrap;font-weight:600}
+  .moves{display:flex;flex-direction:column;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .move{background:var(--surface);padding:16px 20px;display:grid;gap:6px}
+  .move .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+  .move h3{margin:0;font-family:var(--display);font-size:19px;font-weight:600}
+  .move p{font-size:15.5px;color:var(--ink-soft)}
+  @media (max-width:560px){.essay{padding:20px 17px}td:first-child{white-space:normal}}
+</style>
+
+<header class="site"><div class="in">
+  <a href="./">Final practice</a><span class="cur">Part 3</span>
+</div></header>
+
+<div class="wrap">
+  <div>
+    <div class="eyebrow">PHI 2394 B00 &middot; part 3 &middot; critical response &middot; 15 marks</div>
+    <h1>Write the critical response</h1>
+    <p class="standfirst">State a question, state the framework, then 300 to 600 words of analysis.
+      The graders stop reading at 700 words, so there is no room for an introduction announcing
+      what the answer will argue or a conclusion restating it.</p>
+  </div>
+
+  <section>
+    <h2>Item 1, the question</h2>
+    <div class="lede">
+      <div class="n">One to two sentences</div>
+      <p>Women are still a small minority at the top of the sciences. My question is whether their
+        absence damages what science is able to know.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Item 2, the framework</h2>
+    <div class="lede">
+      <div class="n">One to two sentences</div>
+      <p>I will use Helen Longino&#8217;s contextual empiricism, which makes objectivity a property
+        of a community and sets four conditions on it, together with Kristen Intemann&#8217;s
+        argument for why diversity of social position matters to what a community can find out.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Item 3, the analysis</h2>
+    <div class="essay">
+      <div class="count">600 words</div>
+      <p>Women are still a small minority at the top of the sciences. Most people explain this as unfairness: fewer jobs, fewer grants, less credit. I want to ask whether science itself loses something when they are missing.</p>
+      <p>Helen Longino argues that objectivity belongs to a community. One researcher cannot check her own assumptions, because she cannot see them, and a method does not either (run a badly designed experiment twice and it gives you the same wrong answer twice). Only people who do not share an assumption can find it. So Longino puts four conditions on a community: there are public places to criticise, criticism actually changes something, everyone judges claims by shared standards, and intellectual authority is spread with tempered equality.</p>
+      <p>My case is about the fourth one.</p>
+      <p>Sismondo describes an unofficial PhD programme running beside the official one: study groups, informal mentoring, talk in the corridor. He quotes a woman doctoral student. They all went to parties together and drank beer on Friday, and if someone came in asking what drying agent to use to clean up THF, they would never ask her.</p>
+      <p>Nobody ever put a chemistry question to her, so she never got to say the thing that would have been wrong, and nobody found out whether she would have caught it. Longino needs criticism to be made and then taken up. Here it was never made, and the reason it was never made is that the people in the corridor did not think of her as somebody who would know. Sismondo adds the part that compounds: women are further from the networks that carry unpublished work, so they are reading in June what the men discussed in January, and arriving late to an argument is the easiest way to be dismissed.</p>
+      <p>Everyone in that chemistry department behaved normally. They invited her, they drank with her, and over four years not one of them asked her anything about chemistry. The Swedish Medical Research Council scored applicants for fellowships, and a woman had to publish about three papers for every one a man published just to be scored as his equal.</p>
+      <p>Longino says the community has to be diverse and does not say in what respect. Intemann&#8217;s answer is that people in different social positions notice different things, so who gets hired into a field decides which questions anybody thinks to ask, and a question nobody asks collects no data. The langurs are the case. Men had watched langurs for years and counted conceptions, which made a female mating with several males look like waste. Hrdy and the women with her watched the females instead, and found that a male who might be the father does not kill her infant, so a female who mates with four males has four males with a reason to leave her baby alone.</p>
+      <p>Someone will object that this makes truth depend on who is in the room. It does not. The langurs behaved the same way before anyone watched them and after, and the data were lying there. What the composition of the field decided was which question anybody thought to ask.</p>
+      <p>This is also my objection to the pipeline. A pipe leaks at its joints, so the metaphor sends everyone to count the women who left. The Friday conversation leaks nobody. She stayed, she finished her doctorate, and the chemistry she might have corrected was lost all the same.</p>
+      <p>So the answer is yes. Keeping women out of the informal life of a laboratory wrongs them, and it also costs the laboratory the criticism its objectivity is built out of.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The shape, if it has to be rebuilt in the room</h2>
+    <div class="moves">
+      <div class="move"><div class="n">Move 1 &middot; Name the question, about 40 words</div><h3>Women are a minority at the top of the sciences, and the usual explanation is unfairness. Say that the question here is a different one.</h3></div>
+      <div class="move"><div class="n">Move 2 &middot; Longino&#8217;s four conditions, about 110 words</div><h3>Objectivity belongs to a community, because one person cannot see her own assumptions and running a bad experiment twice gives the same wrong answer twice. Then the four conditions, named.</h3></div>
+      <div class="move"><div class="n">Move 3 &middot; The case, about 130 words</div><h3>The THF quotation, then the diagnosis. Criticism has to be made and then taken up, and here it was never made, because nobody in the corridor thought of her as somebody who would know.</h3></div>
+      <div class="move"><div class="n">Move 4 &middot; Why it survives with nobody doing anything wrong, about 90 words</div><h3>Everyone behaved normally. Cumulative advantage, and the Swedish number, which ends the argument about whether this is imagined.</h3></div>
+      <div class="move"><div class="n">Move 5 &middot; Intemann, about 90 words</div><h3>Diverse in what respect. Social position decides which questions get asked, and the langurs are the worked case. Now the exclusion is an epistemic defect.</h3></div>
+      <div class="move"><div class="n">Move 6 &middot; The objection and the reply, about 70 words</div><h3>Relativism. The langurs behaved the same either way, so evidence still decides, and what changes is which criticisms get made. Then the pipeline, and why it points at the wrong place.</h3></div>
+      <div class="move"><div class="n">Close &middot; About 50 words</div><h3>Answer the question from move 1, in those words.</h3></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The vocabulary this runs on</h2>
+    <table>
+      <tbody>
+        <tr><td>Longino</td><td>Objectivity is a property of a community. Four norms: 1 public venues for criticism, 2 uptake of criticism, 3 publicly recognised standards, 4 tempered equality of intellectual authority.</td></tr>
+        <tr><td>tempered equality</td><td>Norm 4. Authority is spread across qualified people, and it is tempered because expertise still counts. The woman in the laboratory is qualified and is never treated as an authority.</td></tr>
+        <tr><td>Intemann</td><td>Longino says be diverse and does not say in what respect. Diversity of social position, because people in different positions notice different things.</td></tr>
+        <tr><td>Sismondo</td><td>The unofficial PhD programme, and cumulative advantage: steps too small to call unfair, compounding into a gap nobody can deny.</td></tr>
+        <tr><td>the Swedish number</td><td>Peer review at the Medical Research Council. A woman needed about 2.5 times the productivity of a man for the same competence score.</td></tr>
+        <tr><td>the langurs</td><td>Men counted conceptions and saw a female mating with several males as waste. Hrdy watched the females: a male who might be the father does not kill her infant.</td></tr>
+        <tr><td>the pipeline</td><td>Leakage at the joints, so everyone counts the women who left. Sismondo&#8217;s objection: nobody looks at intake or at the filters, and the filter is in the corridor.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+</html>

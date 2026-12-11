@@ -214,15 +214,4 @@ GROUPS = [
  ("the value-free ideal", "VFI",
   "non-epistemic values may pick the question and apply the result, never justify. <b>Intemann</b>: five entry points where they get in anyway."),
 ]),
-
-("q3", "Part 3 · the critical response", [
- ("the question", "1 or 2 sentences",
-  "women are a small minority at the top of the sciences. Does their absence also damage <b>what science knows</b>?"),
- ("the framework", "1 or 2 sentences",
-  "Longino's contextual empiricism, with <b>Intemann</b> on diversity."),
- ("the spine", "300 to 600 words",
-  "<b>1</b> the case: a woman invited to every Friday drink for four years, never asked a chemistry question. <b>2</b> the four norms one by one: norm 1 looks met, <b>norm 4 fails</b> (her authority is not recognised), which drags <b>norm 2</b> down, since criticism never solicited is never made and so never taken up. <b>3</b> cumulative advantage, with the Swedish Medical Research Council number: a woman needed about <b>2.5×</b> the productivity for the same competence score. <b>4</b> Intemann: diverse <b>in what respect</b>? Social position decides what evidence a field can reach, so the exclusion is an <b>epistemic defect</b>. The langurs. <b>5</b> objection, relativism. Reply: evidence still decides, and what changes is which criticisms get made. <b>6</b> the pipeline watches the leaks and misses the filter. <b>7</b> answer the question in its own words."),
- ("hold throughout", "",
-  "every paragraph names a <b>person</b> and a <b>claim</b>, and the Longino vocabulary does the diagnosing in every move."),
-]),
 ]
