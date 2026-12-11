@@ -23,7 +23,7 @@ BAND = {"w8a":"1A6450","w8b":"1A6450","w10a":"8A5D12","w10b":"8A5D12",
 CHIP = {"w8a":"C4E3D4","w8b":"C4E3D4","w10a":"F0E2C6","w10b":"F0E2C6",
         "w11a":"E2D8F2","w11b":"E2D8F2","w12a":"F2D8EC","w12b":"F2D8EC",
         "old":"D4E4F0","q3":"F3D7DC"}
-P = float(os.environ.get("PT", "6.2"))
+P = float(os.environ.get("PT", "6.4"))
 
 def shade(p, fill):
     el = OxmlElement("w:shd"); el.set(qn("w:val"),"clear")
@@ -55,6 +55,14 @@ def runs(p, html, size, colour=SOFT, bold=False, ital=False, fill=None):
         r.font.color.rgb = colour; r.font.name = "Calibri"
         if fill: chip(r, fill)
 
+def bar(p, hexcol):
+    """A thin rule down the left of a table's rows, so they read as one block."""
+    pPr = p._p.get_or_add_pPr()
+    bdr = OxmlElement("w:pBdr"); left = OxmlElement("w:left")
+    left.set(qn("w:val"),"single"); left.set(qn("w:sz"),"6")
+    left.set(qn("w:space"),"3"); left.set(qn("w:color"),hexcol)
+    bdr.append(left); pPr.append(bdr)
+
 def para(doc, after=0, before=0, keep=True, with_next=False):
     p = doc.add_paragraph(); f = p.paragraph_format
     f.space_after = Pt(after); f.space_before = Pt(before)
@@ -78,6 +86,18 @@ def build():
         runs(hp, " " + re.sub(r"&middot;", "·", re.sub(r"<[^>]+>","",title)),
              P + 1.0, WHITE, bold=True)
         for term, who, body in rows:
+            if isinstance(body, list):
+                cap = para(doc, after=0.8, with_next=True)
+                runs(cap, " " + term + " ", P + 0.7, DEEP, bold=True, fill=CHIP[gid])
+                if who: runs(cap, "  " + who, P - 0.7, MUTE, ital=True)
+                for k, (key, val) in enumerate(body):
+                    rp = para(doc, after=0.8 if k == len(body) - 1 else 0.4,
+                              with_next=(k < len(body) - 1))
+                    rp.paragraph_format.left_indent = Pt(5)
+                    bar(rp, BAND[gid])
+                    runs(rp, key + "  ", P + 0.2, DEEP, bold=True)
+                    runs(rp, val[0].upper() + val[1:] if val[:1].isalpha() else val, P, SOFT)
+                continue
             tp = para(doc, after=1.2)
             runs(tp, " " + term + " ", P + 0.7, DEEP, bold=True, fill=CHIP[gid])
             runs(tp, " ", P)

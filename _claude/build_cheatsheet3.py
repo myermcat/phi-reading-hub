@@ -23,19 +23,37 @@ def body():
     for gid,title,rows in GROUPS:
         out.append('    <section class="gl">')
         out.append('      <h3 id="%s">%s</h3>'%(gid,title))
-        out.append('      <dl>')
+        open_dl=False
         for term,who,txt in rows:
+            if isinstance(txt,list):
+                if open_dl: out.append('      </dl>'); open_dl=False
+                out.append('      <p class="tcap"><b>%s</b>%s</p>'%(term,(' '+who) if who else ''))
+                out.append('      <dl class="mini">')
+                for key,val in txt:
+                    v=val[0].upper()+val[1:] if val[:1].isalpha() else val
+                    out.append('        <div><dt id="%s">%s</dt><dd>%s</dd></div>'%(slug(key),key,v))
+                out.append('      </dl>')
+                continue
+            if not open_dl: out.append('      <dl>'); open_dl=True
             w='<span class="who">%s</span>'%who if who else ''
             t=txt[0].upper()+txt[1:] if txt[0].isalpha() else txt
             out.append('        <div><dt id="%s">%s%s</dt><dd>%s</dd></div>'%(slug(term),term,w,t))
-        out.append('      </dl>'); out.append('    </section>'); out.append('')
+        if open_dl: out.append('      </dl>')
+        out.append('    </section>'); out.append('')
     return "\n".join(out)
 
 if __name__=="__main__":
     head=read('_cheat_head.html')
     head=head.replace('PHI2394 Exam 1 Cheat Sheet','PHI2394 Final Cheat Sheet')
     head=head.replace('<a href="./">Exam 1 practice</a>','<a href="./">Final practice</a>')
-    head=head.replace('</style>','  dl dt[id]{scroll-margin-top:96px}\n</style>',1)
+    head=head.replace('</style>','''  dl dt[id]{scroll-margin-top:96px}
+  .tcap{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+        color:var(--muted);margin:4px 0 -6px}
+  .tcap b{color:var(--accent);font-weight:500}
+  dl.mini{border-color:var(--accent-wash)}
+  dl.mini>div{background:var(--sunk)}
+  dl.mini dt{color:var(--accent)}
+</style>''',1)
     mid=read('_cheat_mid.html').replace('  </nav>','',1)
     mid=re.sub(r'<div class="eyebrow">.*?</div>',
        '<div class="eyebrow">PHI 2394 B00 &middot; final &middot; 12 December</div>',mid,flags=re.S)
