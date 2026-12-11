@@ -17,11 +17,13 @@ GREEN = RGBColor(0x1A, 0x64, 0x50); DEEP = RGBColor(0x0C, 0x3F, 0x31)
 INK   = RGBColor(0x17, 0x20, 0x1B); SOFT = RGBColor(0x30, 0x3C, 0x35)
 MUTE  = RGBColor(0x6D, 0x7A, 0x72); WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 
-BAND = {"w8a":"1A6450","w8b":"1A6450","w10":"8A5D12","w11":"5B3F86","w12":"5B3F86",
+BAND = {"w8a":"1A6450","w8b":"1A6450","w10a":"8A5D12","w10b":"8A5D12",
+        "w11a":"5B3F86","w11b":"5B3F86","w12a":"7A3B6B","w12b":"7A3B6B",
         "old":"2D5C7A","q3":"8A2F3F"}
-CHIP = {"w8a":"C4E3D4","w8b":"C4E3D4","w10":"F0E2C6","w11":"E2D8F2","w12":"E2D8F2",
+CHIP = {"w8a":"C4E3D4","w8b":"C4E3D4","w10a":"F0E2C6","w10b":"F0E2C6",
+        "w11a":"E2D8F2","w11b":"E2D8F2","w12a":"F2D8EC","w12b":"F2D8EC",
         "old":"D4E4F0","q3":"F3D7DC"}
-P = float(os.environ.get("PT", "6.6"))
+P = float(os.environ.get("PT", "6.2"))
 
 def shade(p, fill):
     el = OxmlElement("w:shd"); el.set(qn("w:val"),"clear")
@@ -33,7 +35,7 @@ def chip(run, fill):
     el.set(qn("w:color"),"auto"); el.set(qn("w:fill"),fill)
     run._r.get_or_add_rPr().append(el)
 
-def columns(section, n, space=170):
+def columns(section, n, space=130):
     c = section._sectPr.xpath("./w:cols")[0]
     c.set(qn("w:num"), str(n)); c.set(qn("w:space"), str(space)); c.set(qn("w:equalWidth"),"1")
 
@@ -56,7 +58,7 @@ def runs(p, html, size, colour=SOFT, bold=False, ital=False, fill=None):
 def para(doc, after=0, before=0, keep=True, with_next=False):
     p = doc.add_paragraph(); f = p.paragraph_format
     f.space_after = Pt(after); f.space_before = Pt(before)
-    f.line_spacing = 0.96; f.keep_together = keep; f.keep_with_next = with_next
+    f.line_spacing = 0.94; f.keep_together = keep; f.keep_with_next = with_next
     return p
 
 def build():
@@ -65,18 +67,18 @@ def build():
     s = doc.sections[0]
     s.page_width, s.page_height = Mm(210), Mm(297)
     for m in ("top_margin","bottom_margin","left_margin","right_margin"):
-        setattr(s, m, Mm(6))
+        setattr(s, m, Mm(5))
     columns(s, 3)
 
     h = para(doc, after=2.5)
     runs(h, "PHI2394 · final · 12 December", P + 2.0, GREEN, bold=True)
 
     for gid, title, rows in GROUPS:
-        hp = para(doc, before=2.6, after=1.6, with_next=True); shade(hp, BAND[gid])
+        hp = para(doc, before=2.0, after=1.2, with_next=True); shade(hp, BAND[gid])
         runs(hp, " " + re.sub(r"&middot;", "·", re.sub(r"<[^>]+>","",title)),
              P + 1.0, WHITE, bold=True)
         for term, who, body in rows:
-            tp = para(doc, after=1.6)
+            tp = para(doc, after=1.2)
             runs(tp, " " + term + " ", P + 0.7, DEEP, bold=True, fill=CHIP[gid])
             runs(tp, " ", P)
             if who: runs(tp, who + "  ", P - 0.7, MUTE, ital=True)
