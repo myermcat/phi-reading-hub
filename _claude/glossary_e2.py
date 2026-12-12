@@ -24,7 +24,7 @@ GROUPS = [
   ("creating phenomena", "Knorr Cetina. Materials arrive purified and standardised and the objects studied are manufactured there, so nature is excluded from the laboratory"),
   ("heterogeneous engineering", "Law. Building an artefact and building the environment it can work in are one job"),
   ("co-production", "the criteria for good climate science are shaped by policy while the criteria for good policy are shaped by climate science"),
-  ("nominalism", "kinds are human impositions and only individual objects are real. Its opposite is realism about kinds"),
+  ("nominalism", "kinds are human impositions and only individual objects are real. Its opposite is realism about kinds. <n>An ostrich is real. Bird is made up.</n>"),
   ("rejected", "the neo-Kantian sense, where agreement makes a claim true. It needs representation to act at a distance with no causal connection"),
  ]),
 ]),
@@ -120,7 +120,7 @@ GROUPS = [
   ("the two camps", "speculative natural philosophy reasons from principles about how things must be, experimental philosophy builds from experiment. By the 1690s the experimental side had hardened into opposition to hypotheses altogether, which she refused"),
   ("her four constraints", "a hypothesis must generate experiments; one well-established contrary observation rules it out; its further consequences must come out right; and it can be true in one part and false in another. The second is falsification two centuries early, and the fourth she turns on the winning side"),
   ("Scholastics", "the medieval university philosophers, settling questions from Aristotle and established authority. Their explanations name a power and stop: opium puts you to sleep because it has a sleep-making virtue"),
-  ("a priori, a posteriori", "knowable without checking the world, and knowable only by checking it. Every bachelor is unmarried against the Earth being flattened at the poles, which took the 1736 Lapland expedition"),
+  ("a priori, a posteriori", "knowable without checking the world, and knowable only by checking it. Every bachelor is unmarried against the Earth being flattened at the poles, which took the 1736 Lapland expedition. <n>How do you get there? By thinking, or by going and looking. Thinking will never get you water boiling at 100.</n>"),
  ]),
 ]),
 

@@ -23,6 +23,10 @@ CHIP = {"w4":"D4E4F0","w5":"C4E3D4","w6a":"E2D8F2","w6b":"F0E2C6",
         "w7a":"F2D8EC","w7b":"C4E3D4","w7c":"F3D7DC"}
 P = float(os.environ.get("PT", "5.9"))
 
+NOTE = RGBColor(0x8A, 0x2F, 0x3F)
+UNDER = {"nominalism", "the pipeline", "standpoint theory", "S knows that p",
+         "agnotology", "a priori, a posteriori"}
+
 def shade(p, fill):
     el = OxmlElement("w:shd"); el.set(qn("w:val"),"clear")
     el.set(qn("w:color"),"auto"); el.set(qn("w:fill"),fill)
@@ -37,19 +41,22 @@ def columns(section, n, space=130):
     c = section._sectPr.xpath("./w:cols")[0]
     c.set(qn("w:num"), str(n)); c.set(qn("w:space"), str(space)); c.set(qn("w:equalWidth"),"1")
 
-TOKEN = re.compile(r"(<b>|</b>|<i>|</i>)")
-def runs(p, html, size, colour=SOFT, bold=False, ital=False, fill=None):
+TOKEN = re.compile(r"(<b>|</b>|<i>|</i>|<n>|</n>)")
+def runs(p, html, size, colour=SOFT, bold=False, ital=False, fill=None, under=False):
     import html as _h
-    html = _h.unescape(html); b0, i0 = bold, ital
+    html = _h.unescape(html); b0, i0, c0 = bold, ital, colour
     for part in TOKEN.split(html):
         if part == "<b>":  bold = True;  continue
         if part == "</b>": bold = b0;    continue
         if part == "<i>":  ital = True;  continue
         if part == "</i>": ital = i0;    continue
+        if part == "<n>":  colour = NOTE; bold = True; continue
+        if part == "</n>": colour = c0;   bold = b0;   continue
         part = re.sub(r"<[^>]+>", "", part)
         if not part: continue
         r = p.add_run(part)
         r.font.size = Pt(size); r.font.bold = bold; r.font.italic = ital
+        r.font.underline = under
         r.font.color.rgb = colour; r.font.name = "Calibri"
         if fill: chip(r, fill)
 
@@ -86,14 +93,14 @@ def build():
         for term, who, body in rows:
             if isinstance(body, list):
                 cap = para(doc, after=0.8, with_next=True)
-                runs(cap, " " + term + " ", P + 0.7, DEEP, bold=True, fill=CHIP[gid])
+                runs(cap, " " + term + " ", P + 0.7, DEEP, bold=True, fill=CHIP[gid], under=(term in UNDER))
                 if who: runs(cap, "  " + who, P - 0.7, MUTE, ital=True)
                 for k, (key, val) in enumerate(body):
                     rp = para(doc, after=0.8 if k == len(body) - 1 else 0.4,
                               with_next=(k < len(body) - 1))
                     rp.paragraph_format.left_indent = Pt(5)
                     bar(rp, BAND[gid])
-                    runs(rp, key + "  ", P + 0.2, DEEP, bold=True)
+                    runs(rp, key + "  ", P + 0.2, DEEP, bold=True, under=(key in UNDER))
                     runs(rp, val[0].upper() + val[1:] if val[:1].isalpha() else val, P, SOFT)
                 continue
             if not term:
@@ -103,7 +110,7 @@ def build():
                 runs(pp, body, P, SOFT)
                 continue
             tp = para(doc, after=1.2)
-            runs(tp, " " + term + " ", P + 0.7, DEEP, bold=True, fill=CHIP[gid])
+            runs(tp, " " + term + " ", P + 0.7, DEEP, bold=True, fill=CHIP[gid], under=(term in UNDER))
             runs(tp, " ", P)
             if who: runs(tp, who + "  ", P - 0.7, MUTE, ital=True)
             runs(tp, body[0].upper() + body[1:] if body[0].isalpha() else body, P, SOFT)
